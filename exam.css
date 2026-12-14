@@ -1,0 +1,55 @@
+body main .gardenPanel .modes .examEntry{background:#ffe99b;color:#80501a;box-shadow:0 4px #ebc05c}
+body main .gardenPanel .modes button:last-child{grid-column:auto}
+@media(max-width:760px),(min-width:761px) and (orientation:portrait){body main .gardenPanel .modes .examEntry{grid-row:1;grid-column:1/-1;flex-direction:row}}
+body main .stage:has(.exam){margin-top:12px;padding:20px}
+.examIntro{padding:16px 10px 28px;background:#e6f5de;border-radius:24px;margin:18px 0 28px}
+.examIntro h2{margin:2px auto;color:#256248}
+.exam p{font-size:16px;line-height:1.6;margin:12px 0}
+.exam .start{font-size:21px;padding:12px 24px}
+.exam .reportRow,.answerLine{display:flex;justify-content:space-between;text-align:left;width:100%;margin:12px 0;padding:14px 18px;background:#eff6e7;border-radius:16px}
+.reportRow small{display:block;font-size:14px;margin-top:6px;font-weight:400}
+.reportRow strong{font-size:22px}
+.answerLine{display:block;font-size:17px;line-height:1.75}
+.answerLine.incorrect{background:#ffead9;color:#90401e}
+.grade{font-size:46px;color:#348458;font-weight:bold;margin:18px 0 6px}
+.exam progress{width:100%;height:14px;accent-color:#45a766;margin:12px 0 6px}
+.exam h3{margin:14px 0 8px}
+.examPrompt{display:grid;place-items:center;min-height:80px;font-size:48px;line-height:1.2}
+.examPrompt .pic{font-size:68px}
+.examPrompt button{background:#d8f1ff;font-size:19px}
+.examPrompt .examSound{font-size:32px}
+.exam .choices{margin:15px auto;max-width:520px}
+.exam .choices button{padding:8px 0;font-size:clamp(44px,7vw,68px)}
+.exam button[aria-pressed=true]{background:#fff0ae;border-color:#ecaa2a}
+.examNav button:disabled{opacity:.4}
+.exam .submit{background:#ffda68}
+.checkPaper{background:#fff2ce;border-radius:14px;padding:12px;margin:8px 0;font-size:17px}
+.indexGrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:16px auto}
+.indexGrid button{padding:0;height:44px;margin:0;font-size:16px;border-radius:14px;border:2px solid #e2e3cc}
+.indexGrid .answered{background:#d6f4dc}
+.indexGrid [aria-current=true]{border-color:#398a63}
+@media(max-width:600px){
+ body main .stage:has(.exam){padding:12px 8px}
+ .exam .row b{font-size:16px}
+ .exam .row small{padding:6px}
+ .exam .row button,.examNav button{padding:12px 9px;font-size:14px}
+ .exam .row{gap:0}
+ .indexGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .exam .reportRow{font-size:15px}
+}
+.rules{margin:0 0 22px;text-align:left;font-size:16px;color:#396a53}
+.rules summary{cursor:pointer;padding:8px}
+@media(max-width:760px){body main:has(.gardenPanel) .meadow{bottom:478px}}
+.examKinds{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:16px auto}
+.examKinds span{border-radius:20px;background:#fafbf6;color:#666c65;font-size:14px;padding:5px 10px}
+.examKinds .ready{background:#357453;color:white}
+.examTiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:370px;margin:auto}
+.examTiles button{font-size:46px;min-height:82px;transition:opacity .25s,transform .25s}
+.examTiles button.vanish{opacity:0;transform:scale(.05)}
+.examTiles button[aria-pressed=true]{background:#ffdb83}
+.exam .pairClue button{font-size:34px;border:3px solid #7fc7e6}
+.exam .pairClue span{font-size:32px}
+.exam .choices button:disabled{opacity:.68}
+.stage .strokeAnswers button{font-size:clamp(17px,3.3vw,26px);min-height:76px}
+.stepLabel{font-size:32px}
+.exam .choices .pic{font-size:52px}

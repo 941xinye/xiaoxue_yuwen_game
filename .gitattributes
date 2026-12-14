@@ -1,0 +1,5 @@
+*.wav binary
+*.java text eol=lf
+*.ps1 text eol=crlf
+public/strokes/*.TXT -text
+public/strokes/*.txt -text

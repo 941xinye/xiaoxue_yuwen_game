@@ -1,0 +1,39 @@
+html{background:#bde66e;-webkit-tap-highlight-color:transparent}
+body main{min-height:100vh;min-height:100dvh}
+button{-webkit-user-select:none;user-select:none}
+@media(min-width:761px) and (max-width:1500px) and (orientation:landscape){
+ body main{padding:12px 4% 22px}
+ body main:has(.gardenPanel) .hero,body main .hero{min-height:calc(100vh - 445px);padding-top:0}
+ body main:has(.gardenPanel) .rabbit,body main .rabbit{max-width:clamp(235px,calc(118vh - 530px),480px)}
+ body main .gardenPanel{margin-top:6px;padding:14px 24px 18px}
+ body main .gardenPanel .modes{margin-bottom:14px;gap:10px}
+ body main .meadow,body main:has(.gardenPanel) .meadow{bottom:300px;height:290px}
+ body main .stage{margin-top:12px}
+ body main .levels{margin-top:12px}
+ body main .copy p{margin:15px 0 21px}
+ body main .hero .start{padding:10px 33px}
+ body main .watering{width:min(320px,40vh)}
+ body main .charStrip button,body main .steps button,body main .transport button{min-height:46px}
+}
+@media(min-width:761px) and (orientation:portrait){
+ body main{padding:22px 4%}
+ body main .hero,body main:has(.gardenPanel) .hero{min-height:clamp(290px,calc(100vh - 710px),590px)}
+ body main .meadow,body main:has(.gardenPanel) .meadow{bottom:535px}
+ body main .levels{grid-template-columns:repeat(3,1fr)}
+ body main .gardenPanel .modes{grid-template-columns:repeat(3,1fr)}
+ body main .gardenPanel .modes button{min-height:60px;font-size:20px}
+ body main .gardenPanel .modes button:last-child{grid-column:auto}
+ body main .stage{margin-top:5vh}
+ body main .stage button{min-height:52px}
+ body main .tiles button{min-height:126px}
+ body main .writing{width:min(350px,36vh)}
+ body main .copy h1{font-size:6.6vw}
+}
+@media(pointer:coarse){button:enabled:hover{transform:none}body button{touch-action:manipulation}body .modes button{min-height:48px}}
+@media(max-height:660px) and (min-width:761px){
+ body main .stage{padding-block:12px}
+ body main .levels button{padding:4px 0}
+ body main .gardenPanel .modes button{padding:6px 0}
+ body main .tiles button{min-height:75px}
+}
+@media(max-width:760px) and (orientation:landscape){main .hero{padding-top:8px}main .rabbit{width:180px}}

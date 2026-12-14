@@ -1,0 +1,242 @@
+[
+  {
+    "id": "hz001",
+    "level": 1,
+    "char": "日",
+    "pinyin": "rì",
+    "word": "日出",
+    "sentence": "红日挂在天上。"
+  },
+  {
+    "id": "hz002",
+    "level": 1,
+    "char": "月",
+    "pinyin": "yuè",
+    "word": "月亮",
+    "sentence": "今晚的月亮真圆。"
+  },
+  {
+    "id": "hz003",
+    "level": 1,
+    "char": "星",
+    "pinyin": "xīng",
+    "word": "星星",
+    "sentence": "星星在闪光。"
+  },
+  {
+    "id": "hz004",
+    "level": 1,
+    "char": "云",
+    "pinyin": "yún",
+    "word": "白云",
+    "sentence": "白云飘过来。"
+  },
+  {
+    "id": "hz005",
+    "level": 1,
+    "char": "雨",
+    "pinyin": "yǔ",
+    "word": "下雨",
+    "sentence": "下雨了。"
+  },
+  {
+    "id": "hz006",
+    "level": 2,
+    "char": "山",
+    "pinyin": "shān",
+    "word": "高山",
+    "sentence": "山上有树。"
+  },
+  {
+    "id": "hz007",
+    "level": 2,
+    "char": "水",
+    "pinyin": "shuǐ",
+    "word": "河水",
+    "sentence": "河水清清。"
+  },
+  {
+    "id": "hz008",
+    "level": 2,
+    "char": "土",
+    "pinyin": "tǔ",
+    "word": "泥土",
+    "sentence": "小手沾了土。"
+  },
+  {
+    "id": "hz009",
+    "level": 2,
+    "char": "石",
+    "pinyin": "shí",
+    "word": "石头",
+    "sentence": "这块石头很圆。"
+  },
+  {
+    "id": "hz010",
+    "level": 2,
+    "char": "火",
+    "pinyin": "huǒ",
+    "word": "火苗",
+    "sentence": "火苗在跳舞。"
+  },
+  {
+    "id": "hz011",
+    "level": 3,
+    "char": "花",
+    "pinyin": "huā",
+    "word": "红花",
+    "sentence": "花开了。"
+  },
+  {
+    "id": "hz012",
+    "level": 3,
+    "char": "草",
+    "pinyin": "cǎo",
+    "word": "小草",
+    "sentence": "小草绿了。"
+  },
+  {
+    "id": "hz013",
+    "level": 3,
+    "char": "树",
+    "pinyin": "shù",
+    "word": "大树",
+    "sentence": "树下很凉快。"
+  },
+  {
+    "id": "hz014",
+    "level": 3,
+    "char": "叶",
+    "pinyin": "yè",
+    "word": "叶子",
+    "sentence": "叶子落下来。"
+  },
+  {
+    "id": "hz015",
+    "level": 3,
+    "char": "竹",
+    "pinyin": "zhú",
+    "word": "竹子",
+    "sentence": "熊猫爱吃竹子。"
+  },
+  {
+    "id": "hz016",
+    "level": 4,
+    "char": "猫",
+    "pinyin": "māo",
+    "word": "小猫",
+    "sentence": "小猫在睡觉。"
+  },
+  {
+    "id": "hz017",
+    "level": 4,
+    "char": "狗",
+    "pinyin": "gǒu",
+    "word": "小狗",
+    "sentence": "小狗摇尾巴。"
+  },
+  {
+    "id": "hz018",
+    "level": 4,
+    "char": "鸟",
+    "pinyin": "niǎo",
+    "word": "小鸟",
+    "sentence": "小鸟在唱歌。"
+  },
+  {
+    "id": "hz019",
+    "level": 4,
+    "char": "鱼",
+    "pinyin": "yú",
+    "word": "小鱼",
+    "sentence": "小鱼游走了。"
+  },
+  {
+    "id": "hz020",
+    "level": 4,
+    "char": "兔",
+    "pinyin": "tù",
+    "word": "兔子",
+    "sentence": "兔子爱吃草。"
+  },
+  {
+    "id": "hz021",
+    "level": 5,
+    "char": "手",
+    "pinyin": "shǒu",
+    "word": "小手",
+    "sentence": "我举起手。"
+  },
+  {
+    "id": "hz022",
+    "level": 5,
+    "char": "足",
+    "pinyin": "zú",
+    "word": "足印",
+    "sentence": "雪地上有一串足印。"
+  },
+  {
+    "id": "hz023",
+    "level": 5,
+    "char": "口",
+    "pinyin": "kǒu",
+    "word": "张口",
+    "sentence": "我喝了一口水。"
+  },
+  {
+    "id": "hz024",
+    "level": 5,
+    "char": "耳",
+    "pinyin": "ěr",
+    "word": "耳朵",
+    "sentence": "兔子的耳朵很长。"
+  },
+  {
+    "id": "hz025",
+    "level": 5,
+    "char": "目",
+    "pinyin": "mù",
+    "word": "目光",
+    "sentence": "我的目光跟着小鸟。"
+  },
+  {
+    "id": "hz026",
+    "level": 6,
+    "char": "门",
+    "pinyin": "mén",
+    "word": "大门",
+    "sentence": "门开了。"
+  },
+  {
+    "id": "hz027",
+    "level": 6,
+    "char": "车",
+    "pinyin": "chē",
+    "word": "小车",
+    "sentence": "小车跑得快。"
+  },
+  {
+    "id": "hz028",
+    "level": 6,
+    "char": "书",
+    "pinyin": "shū",
+    "word": "看书",
+    "sentence": "我爱看书。"
+  },
+  {
+    "id": "hz029",
+    "level": 6,
+    "char": "笔",
+    "pinyin": "bǐ",
+    "word": "铅笔",
+    "sentence": "我用笔画画。"
+  },
+  {
+    "id": "hz030",
+    "level": 6,
+    "char": "包",
+    "pinyin": "bāo",
+    "word": "书包",
+    "sentence": "我背上书包。"
+  }
+]

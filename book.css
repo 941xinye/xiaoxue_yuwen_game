@@ -1,0 +1,33 @@
+.modes .bookEntry{background:#daf4cb;color:#357040;box-shadow:0 4px #add995}
+.modes button:nth-child(2){background:#d7f2ff;color:#26658c;box-shadow:0 4px #acdbee}
+.modes button:nth-child(3){background:#e9e1ff;color:#664898;box-shadow:0 4px #cfbdf4}
+.stage:has(.bookList,.bookRead){margin-top:12px;padding:22px}
+.edition{font-size:15px;margin:6px 0 10px;text-align:left;color:#576f68}
+.units,.wordGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0 22px}
+.units button,.wordGrid button{margin:0;padding:12px 0;font-size:16px;border-radius:16px}
+.units [aria-pressed=true],.continueBook{background:#397953;color:white}
+.stage .lesson{width:100%;margin:0 0 10px;border-radius:16px;padding:10px 14px;text-align:left;background:#e9f6df}
+.lesson span{flex:1}
+.lesson small{display:block;font-size:15px;font-weight:400;margin-top:4px;color:#496b50}
+.bookList>small{font-size:13px}
+.wordGrid button{position:relative;flex-direction:column;gap:1px;border:2px solid #f0e9d4;background:white}
+.wordGrid button[aria-pressed=true]{background:#fff3bf;border-color:#ffbe48}
+.wordGrid svg{position:absolute;top:4px;right:2px;color:#4da26c}
+.wordGrid strong{font-size:46px;color:#392e26}
+.wordGrid small{color:#347c62;font-size:18px}
+.wordGrid span{font-size:15px}
+.bookRead .start{font-size:21px}
+.bookGame .prompt{background:#d6f2ff}
+.bookFinish{padding-top:50px}
+@media(max-width:760px){
+ .modes{gap:5px}.modes button{font-size:clamp(12px,3.55vw,15px)}
+ .stage:has(.bookList,.bookRead){padding:12px 8px}
+ .wordGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .units{gap:6px}.units button{font-size:14px}
+ .stage .toc{padding:10px;font-size:14px;gap:3px}
+ .bookGame .row,.bookRead .row{gap:3px}
+ .bookRead .row b,.bookGame .row b{font-size:16px}
+ .bookRead .row small,.bookGame .row small{padding:7px}
+ .lesson small{font-size:14px}
+ .wordGrid strong{font-size:38px}
+}

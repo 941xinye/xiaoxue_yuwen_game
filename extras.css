@@ -1,0 +1,54 @@
+.modes{display:flex;justify-content:center;gap:14px;margin:0 auto 20px}
+.modes button{position:relative;flex:1;font-size:19px;border-radius:18px;color:#26658c;background:#d7f2ff;box-shadow:0 4px #acdbee}
+.modes button:nth-child(3){background:#e9e1ff;color:#664898;box-shadow:0 4px #cfbdf4}
+.modes button:last-child,.newMedal{background:#ffedbd;color:#90501b;box-shadow:0 4px #f4ce7e}
+.modes i{position:absolute;right:7px;top:6px;border-radius:50%;background:#f57952;width:9px;height:9px}
+.newMedal{margin:12px auto;display:flex;width:fit-content;align-items:center;gap:6px;padding:8px 18px;border-radius:20px;font-size:17px;font-weight:bold}
+.medals,.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px auto}
+.medals article,.themes button{background:#eaf6df;border-radius:22px;padding:15px 4px;display:flex;align-items:center;flex-direction:column;gap:6px}
+.themes button{position:relative;margin:0}
+.themes button>svg:not(.soil){position:absolute;top:10px;right:10px;background:#49ae74;color:white;border-radius:50%}
+.medals article{font-size:17px;background:#eef1ed;color:#62756b}
+.medals .earned{background:#fff0c3;color:#855228}
+.medals small{font-size:13px}
+.coin{display:grid;place-items:center;background:#d8dfdb;color:#6d8078;width:64px;height:64px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px #c7d0ca;margin-bottom:5px}
+.coin svg{width:34px;height:34px}
+.earned .coin{background:linear-gradient(140deg,#ffea80,#ffac31);box-shadow:0 4px #d98928;color:#92480f}
+.pic{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-style:normal;line-height:1.2}
+.soil{width:1em;height:1em}
+.themes .pic,.themes .soil{font-size:52px}
+.bigPic{font-size:100px;width:1.65em;min-height:1.45em;background:#e0f4ff;border-radius:30%;display:grid;place-items:center;margin:14px auto}
+.notice{color:#407951;min-height:32px;font-weight:bold;font-size:18px}
+.pairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px auto}
+.pairs button{background:#fff;border:3px solid #e1dfcc;border-radius:18px;padding:0;aspect-ratio:1;margin:0;position:relative;font-size:clamp(28px,7vw,56px)}
+.pairs [aria-pressed=true]{background:#fff2b6;border-color:#ffbb35;box-shadow:0 4px #f3a121;transform:translateY(-5px)}
+.pairs .matched,.pairs [aria-pressed]:disabled{background:#d6f3bf;border-color:#b4da95;color:#438949}
+.pairs .lucide{background:#399962;color:white;position:absolute;width:20px;height:20px;right:-5px;top:-6px;border-radius:50%}
+.pairs .miss{opacity:.35}
+.pairs .lit{background:#ffeb9d;border-color:#f7b930}
+.tools{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.bonusWin{padding-top:40px}
+@media(prefers-reduced-motion:no-preference){.earned .coin,.newMedal,.bigPic{animation:bloom .45s}}
+@media(min-width:761px){
+ main:has(.gardenPanel) .hero{min-height:clamp(325px,calc(100dvh - 455px),680px)}
+ main:has(.gardenPanel) .meadow{bottom:268px}
+ main:has(.gardenPanel) .rabbit{max-width:min(478px,54vh)}
+}
+@media(max-width:760px){
+ .modes{gap:6px;margin-bottom:16px}
+ .modes button{flex-direction:column;font-size:14px;padding:7px 0;gap:3px;border-radius:14px}
+ .modes svg{width:21px;height:21px}
+ main:has(.gardenPanel) .meadow{bottom:310px}
+ main:has(.gardenPanel) .rabbit{max-width:min(290px,25vh)}
+ .medals,.themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .medals article{font-size:15px;padding:9px 2px;gap:4px}
+ .coin{height:48px;width:48px}.coin svg{width:25px;height:25px}
+ .pairs{gap:5px}.pairs button{border-radius:12px;border-width:2px;font-size:clamp(26px,8.5vw,48px)}
+ .pairs .lucide{width:16px;height:16px}
+ .tools button{padding:12px;font-size:15px}
+ .bigPic{font-size:80px}
+ .themes button{padding:9px 0}
+}
+main{overflow:clip}
+.pairs button{width:100%;min-width:0}
+@media(max-width:760px){.gardenPanel{margin-top:16px}.modes{margin-bottom:12px}}

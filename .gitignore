@@ -1,0 +1,17 @@
+node_modules/
+dist/
+release/
+test-results/
+playwright-report/
+/*.png
+*.tgz
+*.apk
+*.idsig
+*.p12
+*.jks
+*.keystore
+*.dpapi
+*.pem
+.env
+.env.*
+__pycache__/

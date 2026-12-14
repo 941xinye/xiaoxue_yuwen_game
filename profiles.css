@@ -1,0 +1,24 @@
+header .who{padding:9px 16px;min-height:48px;color:#265a43;max-width:55%}
+.who span,.activeName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:13em}
+.who svg,.person svg{flex:none}
+.who small{color:#507854;font-weight:500}
+.activeName{font-size:17px;max-width:45vw}
+.profiles{max-width:490px;margin:auto}
+.profiles p{font-size:16px;margin:12px 0 24px}
+.profiles .person{display:flex;margin:12px 0;align-items:stretch}
+.person button:first-child{flex:1;min-width:0;justify-content:flex-start}
+.person button:first-child span{overflow-wrap:anywhere;text-align:left}
+.person button[aria-pressed=true]{background:#d5efbd}
+.profiles .add,.profiles button[type=submit]{background:#ffda72}
+.profiles form{background:#edf5e2;margin:18px 0;padding:16px 6px;border-radius:18px}
+.profiles label{display:block;font-weight:bold;font-size:17px}
+.profiles input{display:block;width:90%;margin:12px auto;padding:12px;border:2px solid #83bb7a;border-radius:14px;font:inherit}
+.profiles [role=alert]{margin:14px auto;color:#a23b27;font-size:16px}
+.profiles small{font-size:14px}
+@media(max-width:600px){
+ header .who{padding:8px;gap:4px;max-width:53%}
+ header .who span{max-width:6em}
+ .who small{font-size:12px;white-space:nowrap}
+ .profiles .person button{font-size:15px;padding:10px}
+ .profiles h2{margin-top:6px}
+}
