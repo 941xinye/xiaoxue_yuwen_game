@@ -1,4 +1,4 @@
-import {finishExam} from './exam-test-utils.js'
+import {finishMatch,finishExam} from './exam-test-utils.js'
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
 const py=JSON.parse(readFileSync('wordPinyin.json'))
@@ -36,7 +36,7 @@ test('到达终点',async({page})=>{
 })
 
 async function openGift(page){
- await finishExam(page,17)
+ await finishMatch(page)
  await page.getByText('游戏大礼包').click()
  await page.getByText('泡泡消词').click()
 }
@@ -46,7 +46,7 @@ test('80 分及以下没有礼包',async({page})=>{
 })
 test('历史高分没有礼包',async({page})=>{
  await finishExam(page,20)
- await expect(page.getByText('游戏大礼包')).toBeVisible()
+ await expect(page.locator('.gameGift')).toHaveCount(0)
  await page.getByRole('button',{name:'考试记录'}).click()
  await page.locator('.reportRow').first().click()
  await expect(page.locator('.grade')).toHaveText('100 分')

@@ -1,3 +1,4 @@
+import {GameGift} from './gift'
 import React,{useState} from 'react'
 import {Check,RotateCcw,Star,Volume2} from 'lucide-react'
 import chars from './characters.json'
@@ -108,7 +109,7 @@ export function Match({mode,board,log,commit,play}:Props&{mode:Mode,board:Board,
   commit({...board,gone:solved,pick:undefined,miss:undefined},log)
  }
  function again(){hint(false);commit(create(mode,board),log)}
- if(gone.length===ids.length)return <div className="bookFinish"><Star fill="#ffce45" color="#ed9827" size={84}/><h2>{clear?'全部消掉啦！':combine?'四个字都拼出来啦！':'全部配对成功！'}</h2>{combine&&<Results gone={gone}/>}<p>完成 {ids.length} 对 · {board.errors?'再试了 '+board.errors+' 次':'一次全对！'}</p>
+ if(gone.length===ids.length)return <div className="bookFinish"><Star fill="#ffce45" color="#ed9827" size={84}/><h2>{clear?'全部消掉啦！':combine?'四个字都拼出来啦！':'全部配对成功！'}</h2>{combine&&<Results gone={gone}/>}<p>完成 {ids.length} 对 · {board.errors?'再试了 '+board.errors+' 次':'一次全对！'}</p><GameGift/>
  <button className="start" onClick={again}>再玩一轮</button></div>
  return <div className="match"><div className="row"><b>{labels[mode]}</b><small>{gone.length} / {ids.length} 对</small></div>
  <h3 aria-live="polite">{miss?'再找找，换一张试试':clear?'点图片和对应的字，消掉它们':combine?'上下各选一张，拼出目标字':'把拼音和汉字配成对'}</h3>
@@ -168,7 +169,7 @@ export function Notebook({log,play,save,silent}:Props&{save:(l:Log,m:Mistake)=>v
  }
  return <div className="notes"><div className="row"><b>错题集</b><select aria-label="题目来源" value={source} onChange={e=>filter(e.target.value)}><option value="">全部来源</option><option value="exam">考试错题</option>{Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></div>
  {[false,true].map(x=><button key={String(x)} aria-pressed={x===fixed} onClick={()=>{tab(x);say('')}}>{x?'已订正':'待订正'} {log.filter(m=>m.fixed===x&&(!source||m.source===source||source==='exam'&&m.exam)).length}</button>)}
- <div role="status">{message}</div>
+ <div role="status">{message}</div>{message.startsWith('已订正')&&<GameGift/>}
  {!list.length?<p>{fixed?'还没有订正记录':'这里没有待订正的题啦！'}</p>:<>
  <button className="practiceNow" onClick={()=>begin(list[list.length-1])}>{fixed?'再练一次':'开始订正'}</button>
  {list.map(m=>{const c=cards[m.id];return <div className="item" key={m.source+m.id}>

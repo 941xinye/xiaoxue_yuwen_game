@@ -1,3 +1,4 @@
+import {GameGift} from './gift'
 import React,{useState} from 'react'
 import {Award,BookHeart,Check,Flower2,Images,Puzzle,Sun,Volume2} from 'lucide-react'
 import chars from './characters.json'
@@ -58,7 +59,7 @@ export function ExtraGame({mode,extra,flowers,save,play}:Props&{mode:Mode}){
  if(result)return <div className="bonusWin"><div className="coach"><Bunny mode="happy"/></div>
  <h2>{titles[result.level]}完成啦！</h2>
  {result.medal&&<div className="newMedal"><Award/> 新勋章 · {result.medal}</div>}
- <p>独立完成 {result.score} / 5 {pairs?'对':'题'}</p>
+ <p>独立完成 {result.score} / 5 {pairs?'对':'题'}</p><GameGift/>
  <button onClick={()=>finish(undefined)}>换个主题</button><button onClick={()=>begin(result.level)}>再玩一次</button></div>
  if(!active)return <><h2>{labels[mode]}</h2><p>选一个喜欢的主题吧！</p><div className="themes">{titles.map((title,i)=>
  <button key={i} onClick={()=>begin(i)}><Pic id={i*5}/><span>{title}</span>{wins.includes(mode+i)&&<Check/>}</button>)}</div></>

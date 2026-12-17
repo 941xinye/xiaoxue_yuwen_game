@@ -31,7 +31,7 @@ try {
  if(!(Test-Path $store)){
   Invoke-CheckedProgram "$java\keytool.exe" -genkeypair -keystore $store -storetype PKCS12 '-storepass:env' GARDEN_PASSWORD -alias garden -keyalg RSA -keysize 3072 -validity 10000 -dname 'CN=Bunny Garden'
  }
- $apk="$root\release\BunnyGarden-1.4.1.apk"
+ $apk="$root\release\BunnyGarden-1.5.0.apk"
  Invoke-CheckedProgram "$java\java.exe" -jar "$bin\lib\apksigner.jar" sign --ks $store --ks-pass env:GARDEN_PASSWORD --out $apk "$out\aligned.apk"
  Invoke-CheckedProgram "$java\java.exe" -jar "$bin\lib\apksigner.jar" verify --verbose $apk
  Invoke-CheckedProgram "$bin\zipalign.exe" -c 4 $apk

@@ -17,3 +17,13 @@ export async function finishExam(page,correct){
  for(const name of ['继续考试','交卷','确认交卷'])await page.getByRole('button',{name,exact:true}).click()
  await expect(page.locator('.grade')).toHaveText(correct*5+' 分')
 }
+
+export async function finishMatch(page){
+ await page.goto('/')
+ await page.getByText('拼音配对',{exact:true}).click()
+ await expect(page.locator('.gameGift')).toHaveCount(0)
+ const {tiles,ids}=await page.evaluate(()=>JSON.parse(localStorage.getItem('rabbit-garden-v1')).boards.sound)
+ for(const id of ids){
+  for(const side of ['a','b'])await page.locator('.tiles button').nth(tiles.indexOf(side+id)).click()
+ }
+}

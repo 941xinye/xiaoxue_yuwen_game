@@ -1,0 +1,20 @@
+.moleGame{max-width:630px;margin:12px auto;background:#fffbeb;border:5px solid white;border-radius:30px;box-shadow:0 8px #49813244;overflow:hidden;font-weight:bold}
+.moleGame h2,.moleCue,.moleCue span{display:flex;align-items:center;justify-content:center;gap:8px}
+.moleGame h2{margin:10px;color:#734529}
+.moleGame button[aria-pressed]{padding:8px 16px;margin:0 4px;background:#e6f3dc}
+.moleGame button[aria-pressed=true]{background:#247853;color:white}
+.moleCue{margin:14px 0 6px}
+.moleCue span{flex:1}
+.moleCue strong{font:bold 42px/1.3 Arial;color:#7b3c18;background:#ffe495;width:110px;border-radius:18px}
+.burrows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 4px;background:radial-gradient(ellipse at 50% 100%,#93cd48,#cde983);margin-top:12px;padding:12px 2% 22px;border-radius:45% 45% 0 0 / 9% 9% 0 0}
+.burrows>div{position:relative;aspect-ratio:1;overflow:hidden;border-radius:0 0 50% 50% / 0 0 14% 14%}
+.burrows>div:before{content:"";position:absolute;inset:74% 3% 0;background:#543522;border-radius:50%;box-shadow:inset 0 7px #372818,0 -6px #bf8745}
+.burrows button{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;box-shadow:none;animation:moleRise .3s ease-out}
+.burrows svg{width:100%;margin-top:10%}
+.burrows button.missed{transform:translateY(85%)}
+.burrows button.bonk{animation:moleHit .54s forwards}
+.moleEnd{padding:48px 0;background:#e5f7bd;margin-top:20px}
+@keyframes moleRise{from{transform:translateY(100%)}}
+@keyframes moleHit{30%{transform:translateY(-5%) rotate(8deg)}100%{transform:translateY(100%)}}
+@media(max-height:750px){.moleGame{max-width:490px}}
+@media(max-width:480px){.moleGame{font-size:14px}.moleCue strong{width:90px}main:has(.moleGame) header{gap:4px}main:has(.moleGame) header button{padding:8px;gap:2px}}

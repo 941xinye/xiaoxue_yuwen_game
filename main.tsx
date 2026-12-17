@@ -1,5 +1,7 @@
+import {GameGift,GameContext,type Game} from './gift'
+import {Mole} from './mole'
 import {Flip} from './flip'
-import React,{useState} from 'react'
+import React,{useLayoutEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowLeft,Volume2,VolumeX,LockKeyhole,UsersRound,Play,Droplet,Flower2,RotateCcw,ChevronRight,BookOpen,UserRound,Images,Puzzle,Award,ClipboardCheck,NotebookPen,Languages,Blocks,Sparkles,PenLine} from 'lucide-react'
 import {WordTrail} from './WordTrail'
@@ -45,7 +47,15 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  const key=directory.active
  const who=directory.people.find(p=>p.id===key)!.name
  const [save,set]=useState(()=>read(key))
- const [page,go]=useState<'home'|'trail'|'sling'|'flip'|'phonics'|'words'|'game'|'win'|'parents'|'picture'|'pairs'|'badges'|'book'|'notes'|'exam'|'profiles'|'strokes'|Mode>('home')
+ const [game,setGame]=useState<Game>()
+ const stage=useRef<HTMLElement>(null)
+ useLayoutEffect(()=>{
+  if(game){window.scrollTo(0,0);return}
+  const gift=stage.current?.querySelector('.gameGift[open]')
+  gift?.querySelector('summary')?.focus({preventScroll:true})
+  gift?.scrollIntoView({block:'center'})
+ },[game])
+ const [page,go]=useState<'home'|'phonics'|'words'|'game'|'win'|'parents'|'picture'|'pairs'|'badges'|'book'|'notes'|'exam'|'profiles'|'strokes'|Mode>('home')
  const [letter,setLetter]=useState('水')
  const log=save.log??[]
  function startMatch(mode:Mode){
@@ -72,7 +82,7 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  }
  function sound(t:ReturnType<typeof round>){return chars[t.learn?group(t.l)[t.pos]:t.qs[t.pos].i].id+(t.learn?'learn':'')}
  function enter(t:ReturnType<typeof round>){if(t.learn)learn(save.exams!,"garden",sound(t).replace("learn",""));update({session:t});go('game');play(sound(t))}
- function home(){player.pause();player.onended=null;go('home');block(false);show('')}
+ function home(){setGame(undefined);player.pause();player.onended=null;go('home');block(false);show('')}
  function select(i:number){
   if(!s||!q||locked||s.wrong.includes(i))return
   if(i!==q.i){update({log:record(log,'garden',c.id),session:{...s,wrong:[...s.wrong,i]}});play('again',c.id);return}
@@ -94,9 +104,13 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  const next=save.done.length%6
  const start=(l:number)=>{if(s&&l===s.l&&!s.review)return enter(s);if(s&&!confirm('放弃当前这一轮，开始新的练习吗？'))return;enter(round(l))}
  const garden=page==='home'
+ function switchGame(next?:Game){
+  player.pause();player.onended=null;setGame(next)
+ }
  return <main>
  <Meadow/><div className="cloud"/><div className="cloud second"/>
  <header>{garden?<button className="who" onClick={()=>go('profiles')} aria-label={'切换用户，当前为'+who}><UserRound size={20}/><span>{who}</span><small>切换</small></button>:<button disabled={locked} onClick={home}><ArrowLeft/> 回花园</button>}
+ {game&&<button onClick={()=>switchGame()}>返回礼包</button>}
  <aside>{!garden&&<b className="activeName">{who}</b>}{garden&&<button aria-label={save.mute?'开启声音':'静音'} onClick={()=>{player.pause();update({mute:!save.mute})}}>{save.mute?<VolumeX/>:<Volume2/>}</button>}
  {garden&&<button onClick={()=>go('parents')}><UsersRound/>家长</button>}</aside></header>
  {temporary&&<div>当前进度只能临时保存</div>}
@@ -124,8 +138,10 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  <div className="levels">{titles.map((title,i)=><button key={i} disabled={i>save.done.length} onClick={()=>start(i)} className={i===save.done.length?'current':''}>
  <small>第 {i+1} 关</small>{save.done.includes(i)?<svg viewBox="-42 -40 84 110"><Flower n={i}/></svg>:<em>{icons[i]}</em>}
  {title}{i>save.done.length&&<LockKeyhole size={16}/>}</button>)}</div></section></>:
- page==='flip'?<Flip play={play}/>:page==='trail'?<WordTrail play={play}/>:page==='sling'?<Sling play={play}/>:<section className="panel stage">
- {page==='profiles'?<Profiles directory={directory} apply={d=>{home();change(d)}}/>:page==='exam'?<Exam openGame={go} v={save} update={update} play={play} stop={()=>{player.pause();player.onended=null}} blocked={blocked} notes={()=>go('notes')}/>:page==='strokes'?<Strokes onLearn={onStroke} initial={letter}/>:page==='notes'?<Notebook log={log} silent={!!save.mute||blocked} play={play} save={(next,m)=>{
+ <GameContext.Provider value={switchGame}>
+ {game==='flip'?<Flip play={play}/>:game==='trail'?<WordTrail play={play}/>:game==='sling'?<Sling play={play}/>:game==='mole'?<Mole play={play}/>:null}
+ <section ref={stage} className="panel stage" style={game?{display:'none'}:undefined}>
+ {page==='profiles'?<Profiles directory={directory} apply={d=>{home();change(d)}}/>:page==='exam'?<Exam v={save} update={update} play={play} stop={()=>{player.pause();player.onended=null}} blocked={blocked} notes={()=>go('notes')}/>:page==='strokes'?<Strokes onLearn={onStroke} initial={letter}/>:page==='notes'?<Notebook log={log} silent={!!save.mute||blocked} play={play} save={(next,m)=>{
  const id=m.id.slice(5),book=save.book??{},fixed=next[0].fixed
  const dates={...save.dates}
  if(m.source==='garden'&&fixed)dates[chars.findIndex(c=>c.id===m.id)]=[today]
@@ -142,7 +158,7 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  <p>仅保存在本机浏览器。静音时按拼音或字形跟练。</p><button onClick={()=>{if(confirm('仅清除「'+who+'」的学习进度、考试记录、花朵和勋章？')&&confirm('清除后无法恢复，确定吗？')){update({...blank,exams:undefined,log:[],boards:undefined,book:undefined,extra:undefined,session:undefined,last:undefined,mute:false});home()}}}><RotateCcw/> 清空进度</button></>:
  page==='win'?<>{result.review?<div className="coach"><Bunny mode="happy"/></div>:<Watering level={result.l}/>} <h2>{result.review?'复习完成！':flowers[result.l]+(result.fresh?'开啦！':'又喝到水啦！')}</h2>
  {result.fresh&&[1,3,6].includes(save.done.length)&&<div className="newMedal"><Award/> 新勋章 · {({1:'初次开花',3:'阳光园丁',6:'花园小能手'} as Record<number,string>)[save.done.length]}</div>}
- <p>独立认出 {result.score} / {result.count} 个字</p><button className="start" onClick={home}>回花园</button></>:
+ <p>独立认出 {result.score} / {result.count} 个字</p><GameGift/><button className="start" onClick={home}>回花园</button></>:
  s&&q&&<><div className="row"><b>{s.review?'错字复习':titles[s.l]}</b><span>{s.pos+1} / {s.qs.length}</span></div>
  {s.learn?<><button className="learn" onClick={()=>play(c.id+'learn')}><em><Pic id={id!}/></em><div><span>{c.pinyin}</span><strong>{c.char}</strong></div><Volume2/></button>
  <button onClick={()=>write(c.char)}><PenLine size={18}/>看笔顺</button><h2>{c.word}</h2><p>{c.sentence}</p>
@@ -153,7 +169,7 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  <button disabled={locked} onClick={()=>play(c.id)}>{save.mute||blocked?c.pinyin+' · '+c.word:<><Volume2/>再听一次</>}</button>
  <div className="choices">{q.options.map(i=><button key={i} disabled={locked||s.wrong.includes(i)} className={(hint||locked)&&q.i===i?'lit':''} onClick={()=>select(i)}>{chars[i].char}</button>)}</div></>}
  {blocked&&<p>声音未能播放，请点卡片重试</p>}</>}
- </section>}
+ </section></GameContext.Provider>}
  </main>
 }
 createRoot(document.getElementById('root')!).render(<Root/>)

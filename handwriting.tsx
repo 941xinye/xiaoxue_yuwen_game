@@ -1,3 +1,4 @@
+import {GameGift} from './gift'
 import React,{useRef,useState} from 'react'
 import {Eye,EyeOff,Undo2,Eraser,Check,PenLine} from 'lucide-react'
 
@@ -44,6 +45,6 @@ export function Handwriting({char,strokes,back}:Props){
  <div className="handTools">
  <button disabled={!lines.length} onClick={()=>{setLines(lines.slice(0,-1));finish(false)}}><Undo2/>撤销</button>
  <button disabled={!lines.length} onClick={reset}><Eraser/>清空</button>
- {finished?<button onClick={reset}><PenLine/>再写一次</button>:<button disabled={!lines.length} onClick={()=>{finish(true);setGuide(true)}}><Check/>写完了</button>}</div>
+ {finished?<button onClick={reset}><PenLine/>再写一次</button>:<button disabled={!lines.length} onClick={()=>{finish(true);setGuide(true)}}><Check/>写完了</button>}</div>{finished&&<GameGift/>}
  </section>
 }

@@ -34,6 +34,8 @@
 | :---: | :---: | :---: |
 | ![按课学习](docs/images/lesson.png) | ![禾与火合成秋](docs/images/part.png) | ![水字的第二笔](docs/images/strokes.png) |
 
+完成练习后，展开「游戏大礼包」即可玩拼音打地鼠、泡泡消词、弹弓识字或识字翻翻乐。点击「返回礼包」可以换游戏，练习结果会保留。考试成绩页提供专注力训练。
+
 ## 考试与订正
 
 首页点击「识字考试」。如果题型旁显示「待练」，先完成对应练习，让系统有足够的已学内容可供组卷。
@@ -83,7 +85,7 @@ npm run dev
 
 ## 构建安卓安装包
 
-当前版本为 **1.4.1**。Android 应用标识为 `com.bunnygarden.literacy`，最低 API 24，目标 API 35。应用依赖系统 WebView，平板需支持安装 APK。
+当前版本为 **1.5.0**。Android 应用标识为 `com.bunnygarden.literacy`，最低 API 24，目标 API 35。应用依赖系统 WebView，平板需支持安装 APK。
 
 在 Windows 上安装 Node.js、Python 3、JDK 17、Android SDK Platform 35 和 Build Tools 35。先运行 `npm ci`，再核对 [android/build.ps1](android/build.ps1) 开头的路径。
 
@@ -100,7 +102,7 @@ npm run dev
 .\android\build.ps1
 ```
 
-脚本会构建网页、封装资源、签名并校验 APK。输出文件为 `release/BunnyGarden-1.4.1.apk`，不随源码提交。
+脚本会构建网页、封装资源、签名并校验 APK。输出文件为 `release/BunnyGarden-1.5.0.apk`，不随源码提交。
 
 **更新安装前请保留原签名。** 首次构建会在工具目录生成密钥库，密码受 Windows DPAPI 保护。请妥善备份密钥和可恢复的凭据。使用新密钥签名的 APK 无法覆盖原签名的安装版本。
 

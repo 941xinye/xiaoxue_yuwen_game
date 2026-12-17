@@ -1,3 +1,4 @@
+import {GameGift} from './gift'
 import React,{useState} from 'react'
 import {BookOpen,Check,ChevronRight,Volume2,Star} from 'lucide-react'
 import lessons from './textbook.json'
@@ -97,7 +98,7 @@ export function Book({phonics,wordsMode,onStroke,onRead,book,save,play,silent}:P
   const {lesson:i,pos,ids,wrong,missed,solved}=w
   const id=ids[pos],card=byId[id]
   if(!card)return <div className="bookFinish"><Star size={72} fill="#ffda54" color="#df971e"/>
-   <h2>《{title(i)}》{phonics?'选词':'组词'}完成！</h2><p>一次答对 {ids.length-missed.length} / {ids.length} 题</p>
+   <h2>《{title(i)}》{phonics?'选词':'组词'}完成！</h2><p>一次答对 {ids.length-missed.length} / {ids.length} 题</p><GameGift/>
    <div className="wordRecap">{ids.map(k=><button key={k} className={missed.includes(k)?'retryWord':''} onClick={()=>say(k)}>{phonics&&<small>{pronunciation[byId[k].word]}</small>}{byId[k].word}</button>)}</div>
    {missed.length>0&&<button className="continueBook" onClick={()=>startWords(i,missed)}>重练错题（{missed.length}）</button>}
    <button onClick={()=>startWords(i)}>再玩本课</button>
@@ -147,7 +148,7 @@ export function Book({phonics,wordsMode,onStroke,onRead,book,save,play,silent}:P
   <small>本轮独立认出 {q.score} 字</small></div>
  }
  if(screen==='finish')return <div className="bookFinish"><Star size={86} color="#e5a124" fill="#ffda54"/><h2>{title(lesson)}练完啦！</h2>
- <p>独立认出 {result.score} / {result.n} 字</p>
+ <p>独立认出 {result.score} / {result.n} 字</p><GameGift/>
  {mistakes.length>0&&<button onClick={()=>start(-1,mistakes.slice(0,5))}>复习错字</button>}
  {back}{lesson>=0&&lesson+1<lessons.length&&<button onClick={()=>{save({...book,unit:lessons[lesson+1].unit});open(lesson+1)}}>下一课<ChevronRight/></button>}</div>
  if(stroke)return <><button onClick={()=>write('')}>返回本课</button><Strokes onLearn={onStroke} initial={stroke}/></>

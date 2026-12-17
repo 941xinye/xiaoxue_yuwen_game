@@ -1,3 +1,4 @@
+import {GameGift} from './gift'
 import React,{useEffect,useState} from 'react'
 import {ChevronLeft,ChevronRight,Pause,Play,Search} from 'lucide-react'
 import {Handwriting} from './handwriting'
@@ -47,7 +48,7 @@ export function Strokes({initial='水',onLearn}:{initial?:string,onLearn:(id:str
  <div className="transport"><button disabled={!step} onClick={()=>go(step-1)}><ChevronLeft/>上一步</button>
  <button aria-pressed={auto} onClick={()=>{if(!anim&&step===data.names.length-1)show(0);animate(true);run(!auto)}}>{auto?<><Pause/>暂停</>:<><Play/>播放</>}</button>
  <button disabled={step===data.names.length-1} onClick={()=>go(step+1)}>下一步<ChevronRight/></button></div>
- <button className="tryWriting" onClick={()=>{go(step);write(true)}}>{step===data.names.length-1&&!auto?'学完啦，动手写一写':'手写练习'}</button>
+ <button className="tryWriting" onClick={()=>{go(step);write(true)}}>{step===data.names.length-1&&!auto?'学完啦，动手写一写':'手写练习'}</button>{step===data.names.length-1&&!auto&&<GameGift/>}
  <div className="steps">{data.names.map((name,i)=><button key={i} aria-pressed={i===step} onClick={()=>go(i)}>{i+1} {name}</button>)}</div>
  <button onClick={()=>delay(speed===1300?2200:1300)}>{speed===1300?'切换慢速':'恢复常速'}</button>
  </>:fail?'未能加载笔顺，请重新选字':'加载中…'}

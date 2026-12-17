@@ -1,0 +1,8 @@
+.gameGift{max-width:340px;margin:16px auto;background:#fff2c5;border:2px solid #ffc35c;border-radius:20px;box-shadow:0 4px #edaa43;color:#864509}
+.gameGift summary{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;font-size:21px;font-weight:bold;padding:12px}
+.gameGift summary::after{content:"＋"}
+.gameGift[open] summary::after{content:"−"}
+.gameGift .trailEntry{background:#7250bd;color:white;box-shadow:0 4px #503291;margin-bottom:16px}
+.gameGift .slingEntry{background:#bb4524;color:white;box-shadow:0 4px #873019;margin-bottom:16px}
+.gameGift .flipEntry{display:flex;margin:0 auto 16px;background:#09766a;color:white;box-shadow:0 4px #07564d}.stage .gameGift button{display:flex;margin:0 auto 14px;width:82%}
+.gameGift .moleEntry{background:#2475af;color:white;box-shadow:0 4px #17507b}

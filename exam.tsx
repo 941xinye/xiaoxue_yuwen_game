@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react'
-import {Gift,ArrowLeft,ClipboardCheck,History,Volume2} from 'lucide-react'
+import {ArrowLeft,ClipboardCheck,History,Volume2} from 'lucide-react'
 import {cards,pieces,syllable} from './practice'
 import {Pic} from './extras'
 import chars from './characters.json'
@@ -9,8 +9,8 @@ import './exam.css'
 import {FocusGames} from './focus'
 
 const date=(time:number)=>new Date(time).toLocaleString('zh-CN',{hour12:false})
-type Props={openGame:(game:'trail'|'sling'|'flip')=>void,v:Save,update:(p:Partial<Save>)=>void,play:(name:string)=>void,stop:()=>void,blocked:boolean,notes:()=>void}
-export function Exam({openGame,v,update,play,stop,blocked,notes}:Props){
+type Props={v:Save,update:(p:Partial<Save>)=>void,play:(name:string)=>void,stop:()=>void,blocked:boolean,notes:()=>void}
+export function Exam({v,update,play,stop,blocked,notes}:Props){
  const [page,view]=useState<'menu'|'paper'|'result'|'submitted'>('menu')
  const [review,inspect]=useState(0)
  const [confirming,confirm]=useState(false)
@@ -26,7 +26,7 @@ export function Exam({openGame,v,update,play,stop,blocked,notes}:Props){
  function store(p:Partial<NonNullable<typeof draft>>){
   update({exams:{...v.exams!,draft:{...draft!,...p}}})
  }
- if(page==='result'||page==='submitted')return <Review openGame={page==='submitted'?openGame:undefined} report={history[page==='submitted'?0:review]} back={menu} notes={notes} audio={{play,stop,muted:!!v.mute,blocked}}/>
+ if(page==='result'||page==='submitted')return <Review report={history[page==='submitted'?0:review]} back={menu} notes={notes} audio={{play,stop,muted:!!v.mute,blocked}}/>
  if(page==='paper'&&draft&&q){
   const {questions,index}=draft,c=cards[q.id]
   const count=questions.length,answered=questions.filter(x=>x.choice).length
@@ -70,7 +70,7 @@ export function Exam({openGame,v,update,play,stop,blocked,notes}:Props){
  {history.map((r,i)=><button className="reportRow" key={r.time} onClick={()=>result(i)}><span>第 {history.length-i} 次 · {r.questions.length} 题<small>{date(r.time)}</small></span><strong>{r.score} 分</strong></button>)}
  </div>
 }
-function Review({report:r,back,notes,audio,openGame}:{openGame?:Props['openGame'],audio:React.ComponentProps<typeof FocusGames>["audio"],report:Report,back:()=>void,notes:()=>void}){
+function Review({report:r,back,notes,audio}:{audio:React.ComponentProps<typeof FocusGames>["audio"],report:Report,back:()=>void,notes:()=>void}){
  const [only,filter]=useState(false)
  const [training,train]=useState(false)
  if(training)return <FocusGames audio={audio} back={()=>train(false)}/>
@@ -80,12 +80,6 @@ function Review({report:r,back,notes,audio,openGame}:{openGame?:Props['openGame'
  <div className="grade">{r.score} 分</div><div>{date(r.time)} · 答对 {r.questions.length-wrong} 题</div>
  {wrong?<><p>本次 {wrong} 道错题已收入错题集。</p>
  <button onClick={()=>filter(!only)}>{only?'显示全部':'只看错题'}</button><button onClick={notes}>去错题集</button></>:<h3>全部答对了！</h3>}
- {openGame&&r.score>80&&<details className="gameGift">
-  <summary><Gift size={24}/>游戏大礼包</summary>
-  <button className="trailEntry" onClick={()=>openGame('trail')}>泡泡消词</button>
-  <button className="slingEntry" onClick={()=>openGame('sling')}>弹弓识字</button>
-  <button className="flipEntry" onClick={()=>openGame('flip')}>识字翻翻乐</button>
- </details>}
  <div className="focusEntry"><button className="submit" onClick={()=>train(true)}>专注力训练</button></div>
  {r.questions.map((q,i)=>{
   const c=cards[q.id],right=answer(q)===q.choice

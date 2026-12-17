@@ -1,9 +1,9 @@
-import {finishExam} from './exam-test-utils.js'
+import {finishMatch} from './exam-test-utils.js'
 import {test,expect} from '@playwright/test'
 import dict from './wordPinyin.json' with {type:'json'}
 test('弹弓拖动、重试、结算和切换玩法',async({page:p})=>{
  await p.setViewportSize({width:390,height:844})
- await finishExam(p,17)
+ await finishMatch(p)
  await p.getByText('游戏大礼包').click()
  await p.locator('.slingEntry').click()
  const prompt=p.locator('.slingPrompt')
@@ -32,7 +32,7 @@ test('弹弓拖动、重试、结算和切换玩法',async({page:p})=>{
   await p.getByRole('button',{name:answer,exact:true}).click()
  }
  await expect(p.locator('.slingEnd strong')).toHaveText('一次答对 4 / 5')
- await p.getByText('再玩一轮').click()
+ await p.getByRole('button',{name:'再玩一轮'}).click()
  await p.getByText('组词',{exact:true}).click()
  const first=(await prompt.innerText())[0]
  const options=(await targets.allInnerTexts()).filter(c=>dict[first+c])
