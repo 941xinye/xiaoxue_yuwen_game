@@ -1,37 +1,57 @@
 import {test,expect} from '@playwright/test'
 import {finishExam} from './exam-test-utils.js'
-test('礼包翻牌、消除、换难度和重玩',async({page:p})=>{
+test('预览、提前开始、配对消除和重玩',async({page:p})=>{
  await p.setViewportSize({width:390,height:844})
  await finishExam(p,17)
  await p.getByText('游戏大礼包').click()
  await p.getByText('识字翻翻乐').click()
- const cards=p.locator('.flipGrid button')
- const flip=async i=>{
-  const card=p.locator('.flipGrid > *').nth(i)
-  await card.click()
-  return card.getAttribute('aria-label')
- }
- await expect(cards).toHaveCount(8)
- await flip(0)
- await flip(1)
+ const up=p.locator('.flipGrid .up')
+ const card=i=>p.locator('.flipGrid > *').nth(i)
+ const start=p.getByRole('button',{name:'开始',exact:true})
+ await expect(up).toHaveCount(8)
+ const labels=await up.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')))
+ await start.click()
+ await expect(up).toHaveCount(0)
+ await card(0).click()
+ await card(labels.findIndex(c=>c!==labels[0])).click()
  await expect(p.locator('.flipGrid button:enabled')).toHaveCount(0)
- await p.getByText('6 对',{exact:true}).click()
- await expect(cards).toHaveCount(12)
- await p.getByText('4 对',{exact:true}).click()
- const seen=new Map()
- async function pair(i,j){
-  const a=await flip(i),b=await flip(j)
-  await expect(p.locator('.up')).toHaveCount(0)
-  if(a!==b){
-   for(const [c,k] of [[a,i],[b,j]]){
-    if(seen.has(c))await pair(seen.get(c),k)
-    else seen.set(c,k)
-   }
-  }
+ await expect(up).toHaveCount(0)
+ for(const c of new Set(labels)){
+  await card(labels.indexOf(c)).click()
+  await card(labels.lastIndexOf(c)).click()
+  await expect(up).toHaveCount(0)
  }
- for(let i=0;i<8;i+=2)await pair(i,i+1)
  await expect(p.getByText('全部配对成功！')).toBeVisible()
  await p.getByText('再玩一轮').click()
- await expect(cards).toHaveCount(8)
+ await expect(up).toHaveCount(8)
+ await start.click()
  await expect(p.locator('.flipStats')).toContainText('尝试 0 次')
+})
+test('换难度重新预览，不同牌数在手机和平板上完整显示，5 秒后盖牌',async({page:p})=>{
+ await p.setViewportSize({width:360,height:667})
+ await finishExam(p,17)
+ await p.getByText('游戏大礼包').click()
+ await p.getByText('识字翻翻乐').click()
+ const up=p.locator('.flipGrid .up')
+ await p.clock.install()
+ await p.clock.pauseAt(new Date(Date.now()+1500))
+ for(const n of [6,10,16]){
+  await p.getByText(n+' 对',{exact:true}).click()
+  await expect(up).toHaveCount(2*n)
+  await expect(p.locator('.flipGrid button:enabled')).toHaveCount(0)
+  for(const [width,height] of [[320,568],[360,667],[390,844],[768,1024],[1173,708]]){
+   await p.setViewportSize({width,height})
+   const box=await p.locator('.flipGrid').boundingBox()
+   expect(box.y).toBeGreaterThanOrEqual(0)
+   expect.soft(box.y+box.height,n+' 对 '+width+'×'+height).toBeLessThanOrEqual(height)
+   expect(box.x+box.width).toBeLessThanOrEqual(width)
+  }
+ }
+ await p.getByRole('button',{name:'重新发牌'}).click()
+ await expect(p.locator('.flipPreview')).toContainText('5 秒')
+ await p.clock.runFor(4999)
+ await expect(p.locator('.flipPreview')).toContainText('1 秒')
+ await p.clock.runFor(1)
+ await expect(p.locator('.flipGrid button:enabled')).toHaveCount(32,{timeout:2000})
+ await expect(up).toHaveCount(0)
 })
