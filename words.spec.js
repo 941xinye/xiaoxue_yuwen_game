@@ -1,0 +1,32 @@
+import {test,expect} from '@playwright/test'
+import {readFileSync} from 'node:fs'
+const cards=JSON.parse(readFileSync('textbook.json')).flatMap(l=>l.cards)
+test('组词游戏续玩、错题和跨课',async({page:p})=>{
+ await p.setViewportSize({width:360,height:740})
+ const click=t=>p.getByText(t,{exact:true}).click()
+ const round=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('rabbit-garden-v1')).book.words)
+ async function solve(){
+  const w=await round()
+  const c=cards.find(c=>c.id===w.ids[w.pos])
+  await expect(p.locator('.blank span')).toHaveText(c.pinyin)
+  await p.locator('.wordPicks').getByText(c.char,{exact:true}).click()
+  await expect(p.locator('.wordSlots')).toContainText(c.word.replace(c.char,c.pinyin+c.char))
+  await click(w.pos+1===w.ids.length?'看成绩':'下一题')
+ }
+ await p.goto('/')
+ await click('组词游戏')
+ await click('天地人')
+ const w=await round()
+ await p.locator('.wordPicks button').nth(w.choices.findIndex(k=>k!==w.ids[0])).click()
+ await p.reload()
+ await click('组词游戏')
+ await p.locator('.continueBook').click()
+ await expect(p.locator('.wordPicks button:disabled')).toHaveCount(1)
+ for(let j=0;j<6;j++)await solve()
+ await expect(p.locator('.bookFinish')).toContainText('一次答对 5 / 6')
+ await click('重练错题（1）')
+ expect((await round()).ids).toEqual([w.ids[0]])
+ await solve()
+ await click('下一课')
+ expect((await round()).lesson).toBe(1)
+})

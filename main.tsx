@@ -1,6 +1,9 @@
+import {Flip} from './flip'
 import React,{useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowLeft,Volume2,VolumeX,LockKeyhole,UsersRound,Play,Droplet,Flower2,RotateCcw,ChevronRight,BookOpen,UserRound,Images,Puzzle,Award,ClipboardCheck,NotebookPen,Languages,Blocks,Sparkles,PenLine} from 'lucide-react'
+import {WordTrail} from './WordTrail'
+import {Sling} from './sling'
 import {Bunny,Meadow,Flower,Watering} from './art'
 import chars from './characters.json'
 import './style.css'
@@ -42,7 +45,7 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  const key=directory.active
  const who=directory.people.find(p=>p.id===key)!.name
  const [save,set]=useState(()=>read(key))
- const [page,go]=useState<'home'|'game'|'win'|'parents'|'picture'|'pairs'|'badges'|'book'|'notes'|'exam'|'profiles'|'strokes'|Mode>('home')
+ const [page,go]=useState<'home'|'trail'|'sling'|'flip'|'phonics'|'words'|'game'|'win'|'parents'|'picture'|'pairs'|'badges'|'book'|'notes'|'exam'|'profiles'|'strokes'|Mode>('home')
  const [letter,setLetter]=useState('水')
  const log=save.log??[]
  function startMatch(mode:Mode){
@@ -114,20 +117,22 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  <button onClick={()=>write(letter)}><PenLine/>笔画笔顺</button>
  <button onClick={()=>go('notes')}><NotebookPen/>错题集{log.some(m=>!m.fixed)&&<i/>}</button>
  <button className="examEntry" onClick={()=>go('exam')}><ClipboardCheck/>识字考试{save.exams?.draft&&<i/>}</button>
+ <button className="wordsEntry" onClick={()=>go('words')}><Blocks/>组词游戏{save.book?.words&&save.book.words.pos<save.book.words.ids.length&&<i/>}</button>
+ <button className="phonicsEntry" onClick={()=>go('phonics')}><Languages/>拼音选词{save.book?.phonics&&save.book.phonics.pos<save.book.phonics.ids.length&&<i/>}</button>
  <button onClick={()=>go('badges')}><Award/>我的勋章</button>
  </nav><div className="row"><b><Flower2 color="#f49751"/> 我的花园</b><small>已开花 {save.done.length} / 6</small></div>
  <div className="levels">{titles.map((title,i)=><button key={i} disabled={i>save.done.length} onClick={()=>start(i)} className={i===save.done.length?'current':''}>
  <small>第 {i+1} 关</small>{save.done.includes(i)?<svg viewBox="-42 -40 84 110"><Flower n={i}/></svg>:<em>{icons[i]}</em>}
  {title}{i>save.done.length&&<LockKeyhole size={16}/>}</button>)}</div></section></>:
- <section className="panel stage">
- {page==='profiles'?<Profiles directory={directory} apply={d=>{home();change(d)}}/>:page==='exam'?<Exam v={save} update={update} play={play} stop={()=>{player.pause();player.onended=null}} blocked={blocked} notes={()=>go('notes')}/>:page==='strokes'?<Strokes onLearn={onStroke} initial={letter}/>:page==='notes'?<Notebook log={log} silent={!!save.mute||blocked} play={play} save={(next,m)=>{
+ page==='flip'?<Flip play={play}/>:page==='trail'?<WordTrail play={play}/>:page==='sling'?<Sling play={play}/>:<section className="panel stage">
+ {page==='profiles'?<Profiles directory={directory} apply={d=>{home();change(d)}}/>:page==='exam'?<Exam openGame={go} v={save} update={update} play={play} stop={()=>{player.pause();player.onended=null}} blocked={blocked} notes={()=>go('notes')}/>:page==='strokes'?<Strokes onLearn={onStroke} initial={letter}/>:page==='notes'?<Notebook log={log} silent={!!save.mute||blocked} play={play} save={(next,m)=>{
  const id=m.id.slice(5),book=save.book??{},fixed=next[0].fixed
  const dates={...save.dates}
  if(m.source==='garden'&&fixed)dates[chars.findIndex(c=>c.id===m.id)]=[today]
  update({log:next,dates,book:m.source==='book'?{...book,mistakes:fixed?(book.mistakes??[]).filter(x=>x!==id):[...new Set([...(book.mistakes??[]),id])]}:save.book})
  }}/>:
  page==='sound'||page==='part'||page==='clear'?<Match mode={page} board={save.boards![page]!} log={log} play={play} commit={(board,log)=>update({boards:{...save.boards,[page]:board},log})}/>:
- page==='book'?<Book onStroke={onStroke} onRead={id=>{learn(save.exams!,'book','book/'+id);update({})}} book={save.book??{}} save={(book,id,fixed)=>update({book,log:id?record(log,'book','book/'+id,fixed):log})} play={play} silent={!!save.mute||blocked}/>:page==='badges'?<Badges extra={save.extra??{}} flowers={save.done.length}/>:
+ (page==='book'||page==='words'||page==='phonics')?<Book phonics={page==='phonics'} wordsMode={page!=='book'} onStroke={onStroke} onRead={id=>{learn(save.exams!,'book','book/'+id);update({})}} book={save.book??{}} save={(book,id,fixed)=>update({book,log:id?record(log,'book','book/'+id,fixed):log})} play={play} silent={!!save.mute||blocked}/>:page==='badges'?<Badges extra={save.extra??{}} flowers={save.done.length}/>:
  page==='picture'||page==='pairs'?<ExtraGame key={page} mode={page} extra={save.extra??{}} flowers={save.done.length} save={(extra,id)=>update({extra,log:id===undefined?log:record(log,page,chars[id].id)})} play={play}/>:
  page==='parents'?<><h2>学习记录</h2><button onClick={()=>go('profiles')}><UserRound/>切换用户</button><p>{save.last||'完成第一轮后，在这里查看记录。'}</p>
  <p>已开花 {save.done.length} 朵　跨天复认 {Object.values(save.dates).filter(d=>d.length>=2).length} 字</p>

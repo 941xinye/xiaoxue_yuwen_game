@@ -1,0 +1,21 @@
+.focusEntry{margin:12px auto 22px}
+.focusMenu,.focusGrid{display:grid;gap:12px;margin:8px auto 20px;max-width:470px}
+.focusMenu{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stage .focusMenu button,.stage .focusGrid button{margin:0;padding:5px 0;border:2px solid #d2e9d8;border-radius:18px;min-height:56px;background:#f6fff8}
+.stage .focusMenu button{flex-direction:column;gap:4px;min-height:88px;font-size:clamp(15px,4vw,19px)}
+.focusMenu button:nth-child(4n+2),.focusMenu button:nth-child(4n+3){background:#fff6da;border-color:#f8e3ac}
+.focusMenu span{font-size:30px}
+.focusStatus{min-height:58px;display:grid;place-items:center;color:#267653;font-size:17px}
+.focusStatus strong{color:#ae431d}
+.focusSample{font-size:clamp(16px,4.4vw,32px);background:#e5f5ff;border-radius:14px;padding:10px 0;white-space:nowrap}
+.focusBlocks{display:block;height:clamp(145px,28vh,240px);margin:auto}
+.focusGrid{max-width:380px;gap:9px}
+.stage .focusGrid button{font-size:clamp(24px,6vw,34px);white-space:nowrap}
+.stage .focusGrid[data-cols="2"] button{font-size:clamp(18px,5vw,31px);min-height:68px}
+.stage .focusGrid[data-cols="5"] button{font-size:22px;min-height:46px}
+.focusGrid button.miss{background:#ffe6da;border-color:#df7457}
+.focus .focusGrid button[aria-pressed=true]{background:#ccf2d8;border-color:#43a46b;box-shadow:none}
+.focusDot{height:34px;width:34px;border-radius:50%;box-shadow:inset 0 -4px #0001}
+.stage .focusRead{margin:0;padding:10px 14px;background:#e5f5ff;color:#215c76;font-size:inherit;line-height:1.45;max-width:100%}
+.focusRead svg{flex:none}
+.focusRead:disabled{color:#52666c;background:#eef2ed}

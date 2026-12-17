@@ -161,3 +161,68 @@ test('七类同卷、笔顺错题订正及消消乐重选',async({page:p})=>{
  await click(JSON.parse(readFileSync('strokeNames.json'))['水'][step])
  await expect(p.getByText('已订正 1')).toBeVisible()
 })
+
+test('交卷后完成八种专注力训练，返回原成绩',async({page:p})=>{
+ test.setTimeout(120000)
+ await p.setViewportSize({width:360,height:780})
+ const click=name=>p.getByRole('button',{name,exact:true}).click()
+ await p.addInitScript(()=>{
+  const play=HTMLMediaElement.prototype.play
+  HTMLMediaElement.prototype.play=function(){
+   const src=this.src
+   const result=play.call(this)
+   result.then(()=>window.lastPlayed=src,()=>{})
+   return result
+  }
+ })
+ await setup(p,{done:[0,1],dates:{}})
+ await click('开始考试')
+ await expect(p.getByText('专注力训练')).toHaveCount(0)
+ const questions=(await state(p)).exams.draft.questions
+ for(const [i,q] of questions.entries()){
+  await solve(p,q)
+  if(i<questions.length-1)await click('下一题')
+ }
+ await click('交卷');await click('确认交卷')
+ const saved=await state(p)
+ await click('专注力训练')
+ await expect(p.locator('.focusMenu button')).toHaveCount(8)
+ for(let game=0;game<8;game++){
+  await p.locator('.focusMenu button').nth(game).click()
+  for(let level=0;level<3;level++){
+   const tiles=p.locator('.focusGrid button')
+   const values=await tiles.allTextContents()
+   const ask=await p.locator('.focus h3').innerText()
+   const clip=JSON.parse(readFileSync('focus-voice.json','utf8'))[ask]
+   expect(clip).toBeTruthy()
+   await p.evaluate(()=>window.lastPlayed='')
+   await p.locator('.focusRead').click()
+   await expect.poll(()=>p.evaluate(()=>window.lastPlayed)).toContain('/audio/focus/'+clip+'.wav')
+   const sample=await p.locator('.focusSample').allTextContents()
+   const labels=await tiles.evaluateAll(nodes=>nodes.map(n=>n.firstChild.getAttribute?.('aria-label')))
+   const count=await p.locator('.focusBlocks g').count()
+   const parts=Array.from(sample[0]??'')
+   const category=['水果','动物','交通工具'].findIndex(s=>ask.includes(s))
+   const order=values.map((_,i)=>i)
+   if(game===0){
+    await click('2')
+    await expect(p.locator('.focusGrid .miss')).toHaveCount(1)
+    order.sort((i,j)=>Number(values[i])-Number(values[j]))
+   }
+   for(const i of order){
+    const v=values[i],copies=values.filter(x=>x===v).length
+    const correct=[true,copies===2,copies===1,
+     ['🍉🍎🍇🍌🍓🍐','🐶🐱🐰🐸🐼🐵','🚲🚗🚆🚢🚁🚀'][category]?.includes(v),
+     v===sample[0],ask.includes(labels[i]),Number(v)===count,
+     v===parts[parts.indexOf('？')-parts.length/3]][game]
+    if(correct)await tiles.nth(i).click()
+   }
+   if(level<2)await p.getByText('答对啦，下一关').click({timeout:5000})
+  }
+  await expect(p.locator('.examIntro p')).toContainText('点错 '+(game===0?3:0)+' 次')
+  await click('训练菜单')
+ }
+ await click('返回成绩')
+ await expect(p.locator('.grade')).toHaveText('100 分')
+ expect((await state(p)).exams).toEqual(saved.exams)
+})

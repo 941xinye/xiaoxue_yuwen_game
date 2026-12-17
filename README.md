@@ -83,7 +83,7 @@ npm run dev
 
 ## 构建安卓安装包
 
-当前版本为 **1.2.1**。Android 应用标识为 `com.bunnygarden.literacy`，最低 API 24，目标 API 35。应用依赖系统 WebView，平板需支持安装 APK。
+当前版本为 **1.4.0**。Android 应用标识为 `com.bunnygarden.literacy`，最低 API 24，目标 API 35。应用依赖系统 WebView，平板需支持安装 APK。
 
 在 Windows 上安装 Node.js、Python 3、JDK 17、Android SDK Platform 35 和 Build Tools 35。先运行 `npm ci`，再核对 [android/build.ps1](android/build.ps1) 开头的路径。
 
@@ -100,7 +100,7 @@ npm run dev
 .\android\build.ps1
 ```
 
-脚本会构建网页、封装资源、签名并校验 APK。输出文件为 `release/BunnyGarden-1.2.1.apk`，不随源码提交。
+脚本会构建网页、封装资源、签名并校验 APK。输出文件为 `release/BunnyGarden-1.4.0.apk`，不随源码提交。
 
 **更新安装前请保留原签名。** 首次构建会在工具目录生成密钥库，密码受 Windows DPAPI 保护。请妥善备份密钥和可恢复的凭据。使用新密钥签名的 APK 无法覆盖原签名的安装版本。
 

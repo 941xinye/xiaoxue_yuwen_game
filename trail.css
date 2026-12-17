@@ -1,0 +1,30 @@
+.trail{margin:8px auto;width:min(100%,1100px,calc(200dvh - 420px));color:#245752}
+.trailModes,.trailBar,.trailCover{display:flex;align-items:center;justify-content:center;gap:10px}
+.trailModes button[aria-pressed=true],.trailCover button{color:white;background:#087f72;box-shadow:0 4px #045e59}
+.trailBar{margin:12px 0 8px;background:#fffffff2;border-radius:24px;padding:5px 9px;font-weight:bold}
+.trailBar span{flex:1;font-size:18px}
+.trailBar button{padding:6px;box-shadow:none;background:#def6ed}
+.trailField{container-type:inline-size;position:relative;overflow:hidden;border:5px solid white;border-radius:32px;box-shadow:0 7px #468f8055;background:radial-gradient(circle,#ffffff61 2px,transparent 3px) 0 0/31px 31px,linear-gradient(#98e5d8,#d7f7cf 70%,#9fde97);--unit:1cqw}
+.trailField.tall{--unit:1.96cqw}
+.trailField>svg{display:block;position:absolute;inset:0}
+.trailField .trailBall,.trailAmmo{position:absolute;translate:-50% -50%;font-size:calc(3 * var(--unit));color:#203953;text-shadow:0 1px #ffffff94;line-height:1.1;white-space:nowrap}
+.trailField .trailBall{width:calc(10.8 * var(--unit));aspect-ratio:1;padding:0;border:calc(.38 * var(--unit)) solid white;border-radius:50%;box-shadow:inset 0 -.65em #57389218,0 .16em .2em #35573844;background-image:radial-gradient(ellipse 17% 8% at 34% 13%,#ffffffcc 65%,transparent 75%),linear-gradient(#ffffff73,transparent);flex-direction:column;gap:0;transition:none}
+.trailBall span{font:700 calc(2.74 * var(--unit))/1.13 Arial}
+.trailField .trailBall:enabled:hover{transform:scale(1.04);outline:3px solid #09867a}
+.trailAmmo{pointer-events:none;background:#ffdc65;border:3px solid white;border-radius:2em;box-shadow:0 4px #d38a29;padding:.3em .55em;font-size:calc(3.36 * var(--unit))}
+.trailAmmo.flying{animation:trailFly .25s ease-in both}
+@keyframes trailFly{from{transform:translate(var(--dx),var(--dy))}to{transform:scale(.65)}}
+.trailBall.pop{animation:trailPop .12s .2s forwards}
+@keyframes trailPop{to{opacity:0;transform:scale(1.45)}}
+.trailBall.miss{outline:5px solid tomato}
+.trailCover{position:absolute;inset:0;background:#fffdecf2;flex-direction:column;gap:20px}
+.trailCover h2{margin:0}
+@media(max-aspect-ratio:91/100){.trail{width:min(100%,calc(73dvh - 145px))}}
+@media(max-width:760px){
+ .trailBar{gap:4px;font-size:13px;padding:4px}
+ .trailBar span{font-size:13px}
+ .trailBar b{gap:2px}
+ .trailModes button{font-size:15px;padding:10px 14px}
+ .trailField{border-width:3px}
+}
+@media(max-height:540px) and (orientation:landscape){.trail{width:100%}}

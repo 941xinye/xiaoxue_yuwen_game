@@ -1,0 +1,44 @@
+body main .gardenPanel .modes .wordsEntry{background:#d5f6e6;color:#12694f;box-shadow:0 4px #90d5b7}
+@media(min-width:761px) and (orientation:landscape){
+ body main .gardenPanel .modes{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+ body main .gardenPanel .modes button{font-size:clamp(14px,1.6vw,17px)}
+}
+.wordTrack,.wordPicks,.wordSlots{display:flex;justify-content:center;gap:10px}
+.wordTrack{margin:16px auto;gap:4px}
+.wordTrack span{flex:1;background:#e1ebd7;border-radius:8px;height:9px}
+.wordPlay h2{font-size:clamp(20px,5vw,26px)}
+.wordSlots{margin:46px auto 14px}
+.wordSlots strong,.wordPicks button{
+ display:grid;place-items:center;width:clamp(54px,18vw,94px);aspect-ratio:1;
+ font-size:clamp(36px,11vw,58px);border-radius:18px;color:#493725;position:relative;
+ background:#fff0c6;border:2px solid #ffd678
+}
+.wordSlots strong span{position:absolute;bottom:105%;font-size:21px;color:#357352}
+.wordSlots .blank{border:3px dashed #e39726;background:#fff9e4;color:#b86a16}
+.wordPlay .listenWord{background:#daf2ff;color:#215f89;padding:9px 16px}
+.wordPicks{margin:16px auto 22px}
+.wordPicks button{margin:0;padding:0;background:white;border-color:#afdbea;box-shadow:0 5px #a4d4e5}
+.wordPicks button:disabled:not(.filled){opacity:.38;box-shadow:none}
+.wordPlay .filled{background:#9fe492;color:#155833;border-color:#66bc75;box-shadow:none}
+.wordPlay .start{font-size:19px;padding:8px 26px}
+.wordRecap{margin:12px auto 25px}
+.wordRecap button{background:#dff6d1}
+.wordRecap .retryWord{background:#ffe2b4}
+.wordPlay .row{gap:3px}
+.wordPlay .row b{font-size:clamp(15px,3.5vw,20px)}
+.wordPlay .row small{white-space:nowrap;padding:6px}
+.wordPlay .toc{flex-shrink:0}
+body main .gardenPanel .modes .phonicsEntry{background:#d7f2ff;color:#215f89;box-shadow:0 4px #9dd2ec}
+.syllables{display:flex;justify-content:center;gap:clamp(8px,3vw,24px);background:#fff0c6;border-radius:22px;margin:20px auto;padding:18px 4px;color:#814207;font:bold clamp(22px,7vw,42px) Arial,sans-serif}
+.syllables strong{display:block;margin-top:6px;color:#315c39}
+.phraseChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px auto}
+.phraseChoices button{margin:0;padding:14px 0;border:2px solid #afdbea;border-radius:18px;box-shadow:0 5px #a4d4e5;font-size:clamp(22px,5vw,34px)}
+.phraseChoices button:disabled:not(.filled){opacity:.45;box-shadow:none}
+.wordRecap button:has(small){flex-direction:column;gap:3px;font-size:22px}
+.wordRecap small{font-size:16px}
+@media(max-width:600px){
+ .phraseChoices{grid-template-columns:1fr}
+ .phraseChoices button{padding:8px;font-size:25px}
+ .stage:has(.phonics){margin-top:12px;padding-block:10px}
+}

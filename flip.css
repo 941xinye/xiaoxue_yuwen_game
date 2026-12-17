@@ -1,0 +1,18 @@
+.flipGame{position:relative;max-width:540px;margin:2vh auto;padding:clamp(10px,3vw,24px);border-radius:26px;background:#fffdf1;box-shadow:0 7px #83bb96;color:#145f55}
+.flipHead{display:flex;align-items:center;gap:6px}
+.flipHead strong{margin-right:auto;font-size:clamp(17px,4vw,26px)}
+.flipHead button,.flipWin button{padding:9px 11px;font-size:16px;background:#def4e5}
+.flipHead [aria-pressed=true],.flipWin>button{background:#09766a;color:white}
+.flipStats{margin:16px 0 6px;font-weight:bold}
+.flipHint{font-size:16px;color:#935115}
+.flipGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(7px,2vw,14px);margin-top:16px;grid-auto-rows:clamp(80px,17dvh,128px)}
+.flipGrid button{padding:0;gap:3px;flex-direction:column;border:3px solid white;border-radius:16px;background:linear-gradient(145deg,#43bfb0,#087567);color:white;box-shadow:0 4px #086a60,inset 0 0 0 3px #ffffff44;font:700 clamp(32px,8vw,52px)/1 KaiTi,serif}
+.flipGrid svg{width:48%;height:48%;color:#fff4bd}
+.flipGrid small{font:600 clamp(15px,3vw,20px)/1.1 sans-serif}
+.flipGrid .up{background:#fff4c2;color:#633a19;box-shadow:0 4px #e0ad4e;border-color:#ffc753;animation:flipIn .2s}
+.flipGrid .hit{background:#d4f8b7;border-color:#79c549;animation:flipOut .3s .35s forwards}
+.flipWin{display:grid;justify-items:center;gap:20px;padding:26px 0;font-size:24px}
+.flipWin button{margin:5px;font-size:20px}
+@keyframes flipIn{from{transform:rotateY(85deg)}}
+@keyframes flipOut{to{transform:scale(.4);opacity:0}}
+@media(max-width:540px){.flipGrid{grid-auto-rows:clamp(78px,24vw,115px)}.flipHead button{padding:9px}}

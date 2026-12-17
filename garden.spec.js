@@ -97,6 +97,7 @@ test('看图、配对、错选提示、续玩及勋章',async({page:p})=>{
  await expect(p.locator('.learn strong')).toHaveText('月')
 })
 test('全部十二组练习解锁最终勋章，重玩不重复计数',async({page:p})=>{
+ test.slow() // 完整走完 14 轮，包含两轮重复挑战
  await p.goto('/')
  const read=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('rabbit-garden-v1')).extra)
  for(const mode of ['picture','pairs']){
