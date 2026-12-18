@@ -75,10 +75,10 @@ public final class GardenActivity extends Activity {
                 String file=path.equals("/")?"index.html":path.substring(1);
                 String mime=file.endsWith(".js")?"application/javascript":file.endsWith(".css")?"text/css":
                     file.endsWith(".html")?"text/html":file.endsWith(".json")?"application/json":
-                    file.endsWith(".wav")?"audio/wav":"text/plain";
+                    file.endsWith(".webp")?"image/webp":file.endsWith(".wav")?"audio/wav":"text/plain";
                 try {
                     InputStream stream=getAssets().open(file);
-                    return new WebResourceResponse(mime,file.endsWith(".wav")?null:"UTF-8",200,"OK",
+                    return new WebResourceResponse(mime,(file.endsWith(".wav")||file.endsWith(".webp"))?null:"UTF-8",200,"OK",
                         Collections.singletonMap("Content-Length",Integer.toString(stream.available())),stream);
                 } catch(IOException e){return missing();}
             }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "导入识字花园习题册"
+  short_description: "将 PDF、扫描页或结构化题库导入识字花园，核对答案和学习进度"
+  default_prompt: "请用 $import-workbook 将所附习题册导入本项目，保留原书顺序，检查缺页、答案和续练。"

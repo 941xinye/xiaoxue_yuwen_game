@@ -1,3 +1,5 @@
+import wordCards from './wordCards26.json'
+import {SentencePage,sentenceBook,fallBook,type PageState} from './SentencePage'
 import {useState} from 'react'
 import {Library,Import,ChevronRight} from 'lucide-react'
 import lessons from './textbook.json'
@@ -7,10 +9,28 @@ import target from './workbook-9787572298127.json'
 import sample from './workbook-template.json'
 import './workbook.css'
 
-type Question={prompt:string,answer:string,choices?:string[]}
+type Question={prompt:string,answer:string,choices?:string[],examples?:string}
 type Sheet={unit:string,title:string,questions:Question[]}
 type Workbook={title:string,edition?:string,isbn?:string,sheets:Sheet[]}
-export type WorkbookProgress=Record<string,{next:number,wrong:number[]}>
+export type WorkbookProgress=Record<string,PageState>
+const wordsBook:Workbook={
+ title:'一年级上 · 生字组词课课贴',edition:'26新版 · 看拼音补字 · 100 个生字',
+ sheets:wordCards.map(({unit,title,questions})=>({unit,title,
+  questions:questions.map(({answer,pinyin,words})=>({
+   answer,prompt:pinyin,examples:words.join('　')
+  }))
+ }))
+}
+
+function WordTable({index}:{index:number}){
+ const [large,zoom]=useState(false)
+ const lesson=wordCards[index]
+ return <details className="wordTable">
+  <summary>查看原表 · 组词与笔顺</summary>
+  <button onClick={()=>zoom(!large)}>{large?'还原原表':'放大原表'}</button>
+  <div><img style={{minWidth:large?1024:0}} src={'./wordCards26/page-'+lesson.id+'.webp'} alt={lesson.title+'生字表'}/></div>
+ </details>
+}
 const starter:Workbook={
  title:'一年级上 · 教材同步默写',edition:'自编练习 · 根据花园课本生成',
  sheets:lessons.map(l=>({unit:'第'+l.unit+'单元',title:l.title,
@@ -18,13 +38,18 @@ const starter:Workbook={
 }
 const storage='garden.workbooks.v1'
 const valid=(s:unknown)=>typeof s==='string'&&!!s.trim()
-function parseBook(b:Workbook){
+function parseBook(b:Workbook,stored=false){
  if(!valid(b?.title)||!Array.isArray(b.sheets)||!b.sheets.length||
     [b.edition,b.isbn].some(v=>v!==undefined&&!valid(v)))throw Error('请检查书名、版本、书号和练习列表')
  b.sheets.forEach((s,i)=>{
   if(!valid(s?.unit)||!valid(s.title)||!Array.isArray(s.questions)||!s.questions.length)
    throw Error('第'+(i+1)+'练缺少单元、标题或题目')
   s.questions.forEach((q,j)=>{
+   if(q?.examples!==undefined&&typeof q.examples!=='string'){
+    // Older releases ignored this optional field in imported workbooks.
+    if(stored)delete q.examples
+    else throw Error('第'+(i+1)+'练第'+(j+1)+'题的组词提示必须是文本')
+   }
    const a=q?.choices
    if(!valid(q?.prompt)||!valid(q.answer)||q.answer!==q.answer.trim()||
      (a!==undefined&&(!Array.isArray(a)||a.length<2||!a.every(valid)||new Set(a).size!==a.length||!a.includes(q.answer))))
@@ -35,7 +60,7 @@ function parseBook(b:Workbook){
 }
 type Entry={id:string,book:Workbook}
 function load():Entry[]{
- try{return JSON.parse(localStorage.getItem(storage)??'[]').map((e:Entry)=>({id:e.id,book:parseBook(e.book)}))}
+ try{return JSON.parse(localStorage.getItem(storage)??'[]').map((e:Entry)=>({id:e.id,book:parseBook(e.book,true)}))}
  catch{return []}
 }
 
@@ -46,11 +71,13 @@ export function Workbooks({progress,save}:{progress:WorkbookProgress,save:(p:Wor
  const [index,open]=useState(-1)
  const [draft,edit]=useState<string>()
  const [error,warn]=useState('')
- const {book,id}=[...books,{id:'starter1',book:starter}][selected]
+ const shelf:Entry[]=[...books,{id:'sentences26',book:fallBook},{id:'sentences53',book:sentenceBook},{id:'wordCards26',book:wordsBook},{id:'starter1',book:starter}]
+ const {book,id}=shelf[selected]
+ const original=[fallBook,sentenceBook].find(b=>b===book)
  const units=[...new Set(book.sheets.map(s=>s.unit))]
  const sheet=book.sheets[index]
  const key=id+'/'+index
- const state=progress[key]??{next:0,wrong:[]}
+ const state:PageState=progress[key]??{next:0,wrong:[]}
  const q=sheet?.questions[state.next]
  function changeSheet(i:number){open(i);window.scrollTo(0,0)}
  function record(correct:boolean){
@@ -81,22 +108,24 @@ export function Workbooks({progress,save}:{progress:WorkbookProgress,save:(p:Wor
   <button onClick={()=>edit(JSON.stringify(sample,null,2))}>填入示例</button>
   <button className="primary" onClick={importBook}>确认导入</button>
  </div>
+ if(original&&sheet)return <SentencePage book={original} key={index} index={index} state={state} save={v=>save({...progress,[key]:v})} go={i=>{if(i>=0)pick(book.sheets[i].unit);changeSheet(i)}}/>
  if(!sheet)return <div className="workbooks">
   <div className="row"><h2><Library/> 习题册</h2><button onClick={()=>{warn('');edit('')}}><Import/>导入习题册</button></div>
   <select aria-label="切换习题册" value={selected} onChange={e=>{select(+e.target.value);pick('')}}>
-   {[...books,{id:'starter1',book:starter}].map(({id,book},i)=><option key={id} value={i}>{book.title}</option>)}
+   {shelf.map(({id,book},i)=><option key={id} value={i}>{book.title}</option>)}
   </select>
   <small>{book.edition} {book.isbn&&'ISBN '+book.isbn} · 共 {book.sheets.length} 练</small>
   <div className="units">{units.map(u=><button key={u} aria-pressed={(unit||units[0])===u} onClick={()=>pick(u)}>{u}</button>)}</div>
   {book.sheets.map((s,i)=>{
    const p=progress[id+'/'+i]
    return s.unit===(unit||units[0])&&<button className="sheet" key={i} onClick={()=>changeSheet(i)}>
-    <span>{s.title}</span><small>{p?.next===s.questions.length?'完成 · 对 '+(p.next-p.wrong.length):p?.next||0} / {s.questions.length}</small><ChevronRight/>
+    <span>{s.title}</span><small>{original?(p?.next?'已完成':p?.ink?.length||p?.text?'继续练习':'开始练习'):<>{p?.next===s.questions.length?'完成 · 对 '+(p.next-p.wrong.length):p?.next||0} / {s.questions.length}</>}</small><ChevronRight/>
    </button>
   })}
  </div>
  return <div className="workbooks dictation">
   <b>{sheet.unit} · {sheet.title}</b>
+  {book===wordsBook&&<WordTable key={index} index={index}/>}
   {q?<><div>第 {state.next+1} / {sheet.questions.length} 题</div>
    <Exercise key={state.next} q={q} back={()=>changeSheet(-1)} record={record}/></>:
    <><h2>完成啦！答对 {state.next-state.wrong.length} / {state.next} 题</h2>
@@ -111,7 +140,7 @@ function Exercise({q,back,record}:{q:Question,back:()=>void,record:(ok:boolean)=
  const [value,set]=useState('')
  const [checked,check]=useState(false)
  if(!q.choices&&/^\p{Script=Han}$/u.test(q.answer))return <Handwriting char={q.answer} back={back}
-  prompt={{pinyin:q.prompt,word:'',strokeCount:strokes[q.answer as keyof typeof strokes]?.length??0,
+  prompt={{pinyin:q.prompt,word:q.examples??'',strokeCount:strokes[q.answer as keyof typeof strokes]?.length??0,
    last:false,next:()=>record(true),exit:'返回目录',grade:record}}/>
  return <><h2>{q.prompt}</h2>
  {checked?<><p>{value===q.answer?'答对啦！':'你的答案是「'+value+'」，正确答案是「'+q.answer+'」'}</p>

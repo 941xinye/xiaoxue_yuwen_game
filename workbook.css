@@ -15,3 +15,19 @@
 .workbooks .units button{margin:0;padding-inline:2px}
 .workbooks .hand .row{justify-content:center}
 .workbooks .hand .writePrompt{font-size:clamp(22px,5vw,30px)}
+.sentencePage .pageViewport{overflow:auto;max-height:66vh;border:1px solid #ccdacf;border-radius:12px;background:white}
+.pageViewport img{display:block;width:100%;pointer-events:none}
+.pageViewport svg{position:absolute;inset:0;width:100%;height:100%}
+.sentenceAnswer{background:white;max-height:38vh;overflow:auto;border-radius:12px;margin:8px auto}
+.sentenceAnswer img{width:min(100%,380px)}
+.sentenceAnswer summary{font-size:15px;padding:10px}
+.stage .pageTools button{padding:10px 8px;font-size:15px;margin:5px 2px}
+.pageTools{background:#fffbea;padding:6px 0;position:sticky;top:0;z-index:2}
+.stage:has(.sentencePage){max-width:1000px}
+.workbooks .sheet span{min-width:0}
+.workbooks .sheet svg{flex-shrink:0}
+.wordTable{margin:10px auto;max-width:100%;background:#edf6e5;border-radius:14px;padding:6px}
+.wordTable summary{cursor:pointer;font-size:16px;padding:6px;color:#235c45}
+.wordTable>div{overflow-x:auto}
+.wordTable img{display:block;width:100%}
+.workbooks .wordTable~.hand .row b:last-child{width:100%;font-size:clamp(18px,4.7vw,25px);white-space:pre-wrap}
