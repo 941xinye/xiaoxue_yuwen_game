@@ -1,10 +1,12 @@
+import lessons from './textbook.json'
 import {useEffect,useRef,useState} from 'react'
 import {Pause,Play,RotateCcw,Star} from 'lucide-react'
 import dictionary from './wordPinyin.json'
 import './trail.css'
 
 const py:Record<string,string>=dictionary
-const pool=Object.keys(py).filter(w=>w.length===2)
+const audio=new Map(lessons.flatMap(l=>l.cards.map(c=>[c.word,'book/'+c.id] as const)))
+const pool=[...audio.keys()].filter(w=>w.length===2)
 const colors=['#ffac88','#8cdbff','#ffe079','#bda8ff','#99ecba','#ffa9c8']
 const pick=(a:string[])=>a[Math.floor(Math.random()*a.length)]
 function deal(){
@@ -20,7 +22,7 @@ export function WordTrail({play}:{play:(name:string)=>void}){
  const [reverse,switchMode]=useState(false)
  const [round,restart]=useState(0)
  return <section className="trail">
-  <div className="trailModes">{['拼音打词组','词组打拼音'].map((label,i)=>
+  <div className="trailModes">{['听音选词组','听音选拼音'].map((label,i)=>
    <button key={label} aria-pressed={reverse===!!i} onClick={()=>switchMode(!!i)}>{label}</button>)}</div>
   <Track key={round+Number(reverse)*.5} reverse={reverse} restart={()=>restart(round+1)} play={play}/>
  </section>
@@ -42,7 +44,9 @@ function Track({reverse,restart,play}:{reverse:boolean,restart:()=>void,play:(na
  const [length,measure]=useState(0)
  const moving=phase==='moving'
  const danger=time>=45000
- const label=reverse?ammo:py[ammo]
+ const replay=()=>play(audio.get(ammo)!)
+ const covered=phase==='paused'||phase==='won'||phase==='lost'
+ useEffect(()=>{if(!covered)replay()},[ammo,covered])
  useEffect(()=>{
   const adapt=()=>resize(innerWidth<innerHeight*.91)
   const hide=()=>{if(document.hidden)setPhase(p=>p==='moving'?'paused':p)}
@@ -68,12 +72,12 @@ function Track({reverse,restart,play}:{reverse:boolean,restart:()=>void,play:(na
   const timer=setTimeout(()=>{
    fire('')
    if(shot!==ammo){
-    count(0);tell(shot+' 读 '+py[shot]+'，再试试！');play('again')
+    count(0);tell(shot+' 读 '+py[shot]+'，再试试！');replay()
     return
    }
    const left=words.filter(x=>x!==shot)
    setWords(left);count(streak+1);tell(shot+' · '+py[shot]+'  ✓')
-   play(left.length?'good':'done')
+   if(!left.length)play('done')
    if(!left.length)setPhase('won')
    else {load(pick(left));tick(t=>Math.max(0,t-3000))}
   },320)
@@ -90,11 +94,10 @@ function Track({reverse,restart,play}:{reverse:boolean,restart:()=>void,play:(na
  const target=points[words.indexOf(shot)]
  const angle=target?Math.atan2(target.y-cy,target.x-cx)*180/Math.PI+90:0
  const position=(x:number,y:number)=>({left:x/w*100+'%',top:y/h*100+'%'})
- const covered=phase==='paused'||phase==='won'||phase==='lost'
  return <>
   <div className="trailBar">
    <b><Star fill="#ffcf4a" color="#ea9726"/>{8-words.length} / 8</b>
-   <span role="status">{danger&&moving?'快到终点啦！':message||'点击对应的泡泡发射'}</span>
+   <span role="status">{danger&&moving?'快到终点啦！':message||'听读音，点对应的泡泡'}</span>
    <button aria-label={moving?'暂停':'开始'} disabled={!!shot||covered} onClick={()=>setPhase(moving?'paused':'moving')}>{moving?<Pause/>:<Play/>}</button>
    <button aria-label="重新开始" onClick={restart}><RotateCcw/></button>
   </div>
@@ -138,8 +141,8 @@ function Track({reverse,restart,play}:{reverse:boolean,restart:()=>void,play:(na
      {reverse?py[word].split(' ').map((s,j)=><span key={j} style={s.length>5?{fontSize:"calc(2.25 * var(--unit))"}:undefined}>{s}</span>):word}
     </button>
    })}
-   <strong className="trailAmmo" style={position(cx,cy-12)}>{label}</strong>
-   {target&&<strong className="trailAmmo flying" style={{...position(target.x,target.y),'--dx':(cx-target.x)/w*100+'cqw','--dy':(cy-12-target.y)/w*100+'cqw'} as React.CSSProperties}>{label}</strong>}
+   <button className="trailAmmo" disabled={!!shot||covered} onClick={replay} style={{...position(cx,cy-12),pointerEvents:"auto",margin:0}}>再听一次</button>
+   {target&&<strong className="trailAmmo flying" style={{...position(target.x,target.y),'--dx':(cx-target.x)/w*100+'cqw','--dy':(cy-12-target.y)/w*100+'cqw'} as React.CSSProperties}>●</strong>}
    {covered&&<div className="trailCover">
     <h2>{phase==='paused'?'已暂停':phase==='won'?'全部消除啦！':'泡泡到终点啦'}</h2>
     <div>本轮消除 {8-words.length} 个词组</div>

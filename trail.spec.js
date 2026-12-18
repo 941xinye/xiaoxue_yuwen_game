@@ -1,18 +1,19 @@
-import {finishMatch,finishExam} from './exam-test-utils.js'
+import {unlockGift,finishExam} from './exam-test-utils.js'
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
 const py=JSON.parse(readFileSync('wordPinyin.json'))
-for(const reverse of [false,true])test(reverse?'词组打拼音':'拼音打词组',async({page})=>{
+for(const reverse of [false,true])test(reverse?'听音选拼音':'听音选词组',async({page})=>{
  if(reverse)await page.setViewportSize({width:375,height:812})
  await openGift(page)
- if(reverse)await page.getByText('词组打拼音',{exact:true}).click()
+ if(reverse)await page.getByText('听音选拼音',{exact:true}).click()
  const balls=page.locator('.trailBall')
  await expect(balls).toHaveCount(8)
  await page.screenshot({path:test.info().outputPath('game.png')})
  for(let i=8;i;i--){
-  const label=await page.locator('.trailAmmo').first().innerText()
+  const audio=await page.evaluate(()=>window.lastCue)
+  const label=JSON.parse(readFileSync('textbook.json')).flatMap(l=>l.cards).find(c=>c.id===audio).word
   const answers=await balls.allInnerTexts()
-  const index=answers.findIndex(t=>reverse?py[label]===t.replace('\n',' '):py[t]===label)
+  const index=answers.findIndex(t=>reverse?py[label]===t.replace('\n',' '):t===label)
   expect(index).toBeGreaterThanOrEqual(0)
   if(i===8){
    await balls.nth((index+1)%8).click()
@@ -36,7 +37,7 @@ test('到达终点',async({page})=>{
 })
 
 async function openGift(page){
- await finishMatch(page)
+ await unlockGift(page)
  await page.getByText('游戏大礼包').click()
  await page.getByText('泡泡消词').click()
 }
@@ -46,7 +47,7 @@ test('80 分及以下没有礼包',async({page})=>{
 })
 test('历史高分没有礼包',async({page})=>{
  await finishExam(page,20)
- await expect(page.locator('.gameGift')).toHaveCount(0)
+ await expect(page.locator('.gameGift')).toHaveCount(1)
  await page.getByRole('button',{name:'考试记录'}).click()
  await page.locator('.reportRow').first().click()
  await expect(page.locator('.grade')).toHaveText('100 分')

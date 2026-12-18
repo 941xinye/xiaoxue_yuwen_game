@@ -1,11 +1,10 @@
-import {GameGift} from './gift'
 import React,{useEffect,useState} from 'react'
 import {ChevronLeft,ChevronRight,Pause,Play,Search} from 'lucide-react'
 import {Handwriting} from './handwriting'
 import {library} from './practice'
 type Data={names:string[],strokes:string[],medians:number[][][]}
 const all=Array.from(new Set(library.map(c=>c.char)))
-export function Strokes({initial='水',onLearn}:{initial?:string,onLearn:(id:string)=>void}){
+export function Strokes({scope,initial='水',onLearn}:{scope?:string[],initial?:string,onLearn:(id:string)=>void}){
  const [char,pick]=useState(initial)
  const [query,type]=useState('')
  const [data,load]=useState<Data>()
@@ -34,7 +33,8 @@ export function Strokes({initial='水',onLearn}:{initial?:string,onLearn:(id:str
  },[data,step,auto,writing])
  function go(n:number){show(n);run(false);animate(false)}
  if(writing&&data)return <Handwriting char={char} strokes={data.strokes} back={()=>write(false)}/>
- const hits=query?all.filter(c=>query.includes(c)||library.some(x=>x.char===c&&x.pinyin.normalize('NFD').replace(/\p{M}/gu,'').startsWith(query.toLowerCase()))):all
+ const list=scope??all
+ const hits=query?list.filter(c=>query.includes(c)||library.some(x=>x.char===c&&x.pinyin.normalize('NFD').replace(/\p{M}/gu,'').startsWith(query.toLowerCase()))):list
  return <div className="strokes"><div className="row"><b>笔画笔顺</b><label><Search size={17}/><input value={query} onChange={e=>type(e.target.value.trim())} placeholder="搜汉字或拼音" aria-label="搜汉字或拼音"/></label></div>
  <div className="charStrip">{hits.map(c=><button key={c} aria-pressed={char===c} onClick={()=>{pick(c);go(0)}}>{c}</button>)}{!hits.length&&'字库中还没有这个字'}</div>
  {data?<><div className="writing"><svg viewBox="0 0 1024 1024" aria-label={char+'的笔顺'}>
@@ -48,7 +48,7 @@ export function Strokes({initial='水',onLearn}:{initial?:string,onLearn:(id:str
  <div className="transport"><button disabled={!step} onClick={()=>go(step-1)}><ChevronLeft/>上一步</button>
  <button aria-pressed={auto} onClick={()=>{if(!anim&&step===data.names.length-1)show(0);animate(true);run(!auto)}}>{auto?<><Pause/>暂停</>:<><Play/>播放</>}</button>
  <button disabled={step===data.names.length-1} onClick={()=>go(step+1)}>下一步<ChevronRight/></button></div>
- <button className="tryWriting" onClick={()=>{go(step);write(true)}}>{step===data.names.length-1&&!auto?'学完啦，动手写一写':'手写练习'}</button>{step===data.names.length-1&&!auto&&<GameGift/>}
+ <button className="tryWriting" onClick={()=>{go(step);write(true)}}>{step===data.names.length-1&&!auto?'学完啦，动手写一写':'手写练习'}</button>
  <div className="steps">{data.names.map((name,i)=><button key={i} aria-pressed={i===step} onClick={()=>go(i)}>{i+1} {name}</button>)}</div>
  <button onClick={()=>delay(speed===1300?2200:1300)}>{speed===1300?'切换慢速':'恢复常速'}</button>
  </>:fail?'未能加载笔顺，请重新选字':'加载中…'}

@@ -6,6 +6,11 @@ body main .stage:has(.exam){margin-top:12px;padding:20px}
 .examIntro h2{margin:2px auto;color:#256248}
 .exam p{font-size:16px;line-height:1.6;margin:12px 0}
 .exam .start{font-size:21px;padding:12px 24px}
+.unitPicker{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:10px;max-width:510px;margin:18px auto}
+.unitPicker button{margin:0;padding:12px 0;font-size:17px}
+.exam .unitPicker button[aria-pressed=true]{background:#31744f;color:white}
+.unitPicker button[aria-pressed=true]::before{content:'✓ '}
+.exam .start:disabled{opacity:.5}
 .exam .reportRow,.answerLine{display:flex;justify-content:space-between;text-align:left;width:100%;margin:12px 0;padding:14px 18px;background:#eff6e7;border-radius:16px}
 .reportRow small{display:block;font-size:14px;margin-top:6px;font-weight:400}
 .reportRow strong{font-size:22px}

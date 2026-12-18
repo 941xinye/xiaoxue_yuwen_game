@@ -1,12 +1,12 @@
 import {test,expect} from '@playwright/test'
-import {finishMatch} from './exam-test-utils.js'
+import {unlockGift} from './exam-test-utils.js'
 
-test('学习完成后打地鼠、纠错、重玩和返回礼包',async({page})=>{
+test('考试高分后打地鼠、纠错、重玩和返回礼包',async({page})=>{
  await page.setViewportSize({width:360,height:667})
- await finishMatch(page)
+ await unlockGift(page)
  await page.getByText('游戏大礼包').click()
  await page.getByText('拼音打地鼠').click()
- const cue=page.locator('.moleCue strong')
+ const cue=page.locator('.moleCue button')
  const holes=page.locator('.burrows')
  await expect(holes.locator('button')).toHaveCount(4)
  await expect(holes).toBeInViewport({ratio:1})
@@ -19,10 +19,10 @@ test('学习完成后打地鼠、纠错、重玩和返回礼包',async({page})=>
  await page.screenshot({path:test.info().outputPath('mole.png')})
  for(let i=0;i<10;i++){
   await expect(page.locator('.moleCue')).toContainText('第 '+(i+1)+' /')
-  const target=await cue.textContent()
+  const target=await page.evaluate(()=>window.lastCue)
   if(i===0){
    await holes.locator('button:not([aria-label="'+target+'"])').first().click()
-   await expect(page.getByRole('status')).toContainText('再找找')
+   await expect(page.getByRole('status')).toContainText('再听一遍')
   }
   await holes.getByRole('button',{name:target,exact:true}).click()
  }
@@ -33,5 +33,5 @@ test('学习完成后打地鼠、纠错、重玩和返回礼包',async({page})=>
  await page.getByText('返回礼包').click()
  await expect(page.getByText('拼音打地鼠')).toBeVisible()
  await expect(page.locator('.gameGift .flipEntry')).toBeInViewport({ratio:1})
- await expect(page.getByText('全部配对成功！')).toBeVisible()
+ await expect(page.getByText('85 分')).toBeVisible()
 })

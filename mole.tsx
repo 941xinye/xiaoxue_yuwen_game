@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {Hammer,Star} from 'lucide-react'
+import {Volume2,Star} from 'lucide-react'
 import {mix} from './practice'
 import './mole.css'
 
@@ -40,6 +40,8 @@ export function Mole({play}:{play:(name:string)=>void}){
  const [wrong,setWrong]=useState<string[]>([])
  const [hit,setHit]=useState(false)
  const q=questions[index]
+ const replay=()=>play('mole/'+q.target)
+ useEffect(()=>{if(q)replay()},[q])
  useEffect(()=>{
   if(!hit)return
   const timer=setTimeout(()=>{setHit(false);setWrong([]);setIndex(i=>i+1)},540)
@@ -50,20 +52,20 @@ export function Mole({play}:{play:(name:string)=>void}){
  }
  function tap(value:string){
   if(hit||wrong.includes(value))return
-  if(value!==q.target){setWrong([...wrong,value]);play('again');return}
+  if(value!==q.target){setWrong([...wrong,value]);replay();return}
   setHit(true)
   if(!wrong.length)setScore(score+1)
   play(index===questions.length-1?'bonus':'good')
  }
  return <section className="moleGame">
-  <h2><Hammer/>拼音打地鼠</h2>
+  <h2><Volume2/>拼音打地鼠</h2>
   <div>{(Object.keys(groups) as Mode[]).map(m=><button key={m} aria-pressed={mode===m} onClick={()=>{if(m!==mode)restart(m)}}>{m}</button>)}</div>
   {q?<><div className="moleCue">
    <span>第 {index+1} / 10 题</span>
-   <strong>{q.target}</strong>
+   <button disabled={hit} onClick={replay}><Volume2/>再听一次</button>
    <span><Star fill="#ffd54a" color="#b77519"/> {score}</span>
   </div>
-  <div role="status">{hit?'敲对啦！':wrong.length?'再找找看，注意字母的顺序哦！':'敲一敲，谁的脑门上有这个'+(initials.includes(q.target)?'声母':'韵母')+'？'}</div>
+  <div role="status">{hit?'敲对啦！':wrong.length?'再听一遍，换一只地鼠试试！':'听读音，敲对应的地鼠'} </div>
   <div className="burrows" key={index+mode}>{q.holes.map((v,i)=>
    <div key={i}>{v&&<button aria-label={v} disabled={hit||wrong.includes(v)} className={hit&&v===q.target?'bonk':wrong.includes(v)?'missed':''} onClick={()=>tap(v)}><Head label={v}/></button>}</div>
   )}</div></>:<div className="moleEnd"><Star size={72} fill="#ffd54a" color="#b77519"/>

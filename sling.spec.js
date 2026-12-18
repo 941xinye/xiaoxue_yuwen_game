@@ -1,9 +1,9 @@
-import {finishMatch} from './exam-test-utils.js'
+import {unlockGift} from './exam-test-utils.js'
 import {test,expect} from '@playwright/test'
 import dict from './wordPinyin.json' with {type:'json'}
 test('弹弓拖动、重试、结算和切换玩法',async({page:p})=>{
  await p.setViewportSize({width:390,height:844})
- await finishMatch(p)
+ await unlockGift(p)
  await p.getByText('游戏大礼包').click()
  await p.locator('.slingEntry').click()
  const prompt=p.locator('.slingPrompt')

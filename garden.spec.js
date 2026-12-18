@@ -36,7 +36,7 @@ test('认字、答错续玩、奖励和复习',async({page:p})=>{
  await p.waitForTimeout(2500)
  await p.screenshot({path:'reward.png'})
  await p.locator('.stage .start').click()
- await expect(p.locator('.levels button').nth(1)).toBeEnabled()
+ expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('rabbit-garden-v1')).done)).toEqual([0])
  await p.locator('.review').click()
  await expect(p.locator('.choices button')).toHaveCount(3)
 })
@@ -53,67 +53,51 @@ test('减少动态效果时重玩仍能看到花，且不重复发奖',async({pa
  await expect(p.locator('.grow')).toHaveCSS('animation-name','none')
  await expect(p.locator('.grow')).toBeVisible()
  await p.locator('.stage .start').click()
- await expect(p.locator('.row small')).toContainText('1 / 6')
+ await p.getByText('家长').click()
+ await expect(p.locator('.stage')).toContainText('已开花 1 朵')
 })
-test('看图、配对、错选提示、续玩及勋章',async({page:p})=>{
- await p.setViewportSize({width:360,height:780})
+test('单元看图识字错选提示和语音提示',async({page:p})=>{
+ await p.addInitScript(()=>{
+  const play=HTMLMediaElement.prototype.play
+  HTMLMediaElement.prototype.play=function(){window.sound=this.src;return play.call(this)}
+ })
  await p.goto('/')
- const click=t=>p.getByText(t,{exact:true}).click()
+ for(const name of ['同步课本','识字游戏','看图识字'])await p.getByText(name,{exact:true}).click()
+ const cards=JSON.parse(readFileSync('textbook.json')).flatMap(l=>l.cards)
+ for(let i=0;i<5;i++){
+  await p.getByText('听提示').click()
+  const sound=await p.evaluate(()=>window.sound)
+  const c=cards.find(c=>sound.endsWith('/book/'+c.id+'.wav'))
+  const buttons=p.locator('.choices button')
+  if(!i){
+   await buttons.filter({hasNotText:c.char}).first().click()
+   await expect(p.getByRole('status')).toContainText('再试')
+   await expect(p.locator('.choices button:disabled')).toHaveCount(1)
+  }
+  await p.locator('.choices').getByText(c.char,{exact:true}).click()
+ }
+ await expect(p.locator('.bookFinish')).toContainText('看图识字完成')
+ await p.getByText('回首页').click()
+ await p.getByText('错题集').click()
+ await expect(p.locator('.item')).toHaveCount(1)
+})
+test('单元汉字配对答错续玩、完成后记录已学字',async({page:p})=>{
+ const enter=async()=>{
+  await p.goto('/')
+  for(const name of ['同步课本','识字游戏','汉字配对'])await p.getByText(name,{exact:true}).click()
+ }
  const read=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('rabbit-garden-v1')))
- await click('开始学习')
- await click('下一个')
- await click('回花园')
- await click('看图识字')
- await click('抬头看天')
- const first=(await read()).extra.picture
- await p.locator('.choices button').filter({hasNotText:data[first.images[0]].char}).first().click()
- await p.reload()
- await click('看图识字')
- await expect(p.locator('.choices button:disabled')).toHaveCount(1)
- for(const id of first.images)await click(data[id].char)
- await expect(p.locator('.newMedal')).toContainText('火眼金睛')
- await expect(p.locator('.bonusWin')).toContainText('独立完成 4')
- await click('回花园')
- await click('汉字配对')
- await click('动物朋友')
- const pairs=(await read()).extra.pairs
- for(const [i,id] of pairs.images.entries()){
-  await p.locator('.pairs:not(.words) button').nth(i).click()
-  if(i===0){
-   await click(data[pairs.images[1]].char)
-   await click(data[pairs.images[2]].char)
-   await expect(p.locator('.lit')).toHaveText(data[id].char)
-   await p.screenshot({path:'pair.png'})
-  }
-  await click(data[id].char)
+ await enter()
+ const {tiles,ids}=(await read()).boards.pairs
+ const tap=t=>p.locator('.tiles button').nth(tiles.indexOf(t)).click()
+ await tap('a'+ids[0]);await tap('b'+ids[1])
+ await enter()
+ await expect(p.locator('.tiles [aria-pressed=true]')).toHaveCount(1)
+ for(const id of ids){
+  if(id!==ids[0])await tap('a'+id)
+  await tap('b'+id)
  }
- await expect(p.locator('.newMedal')).toContainText('配对小能手')
- await click('回花园')
- await click('我的勋章')
- await expect(p.locator('.earned')).toHaveCount(2)
- await p.screenshot({path:'medals.png'})
- await click('回花园')
- await click('继续学习')
- await expect(p.locator('.learn strong')).toHaveText('月')
-})
-test('全部十二组练习解锁最终勋章，重玩不重复计数',async({page:p})=>{
- test.slow() // 完整走完 14 轮，包含两轮重复挑战
- await p.goto('/')
- const read=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('rabbit-garden-v1')).extra)
- for(const mode of ['picture','pairs']){
-  await p.getByText(mode==='picture'?'看图识字':'汉字配对').click()
-  for(let i=0;i<7;i++){
-   await p.locator('.themes button').nth(i%6).click()
-   const r=(await read())[mode]
-   for(const [index,id] of r.images.entries()){
-    if(mode==='pairs')await p.locator('.pairs:not(.words) button').nth(index).click()
-    await p.getByText(data[id].char,{exact:true}).click()
-   }
-   if(i===6)await expect(p.locator('.newMedal')).toHaveCount(0)
-   if(i===5&&mode==='pairs')await expect(p.locator('.newMedal')).toContainText('识字小达人')
-   await p.getByText('换个主题').click()
-  }
-  await p.getByText('回花园').click()
- }
- expect((await read()).wins).toHaveLength(12)
+ await expect(p.locator('.bookFinish')).toContainText('再试了 1 次')
+ const save=await read()
+ for(const id of ids)expect(save.exams.memory['pairs:'+id]).toBeDefined()
 })

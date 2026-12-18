@@ -1,8 +1,8 @@
 import {test,expect} from '@playwright/test'
-import {finishMatch} from './exam-test-utils.js'
+import {unlockGift} from './exam-test-utils.js'
 test('预览、提前开始、配对消除和重玩',async({page:p})=>{
  await p.setViewportSize({width:390,height:844})
- await finishMatch(p)
+ await unlockGift(p)
  await p.getByText('游戏大礼包').click()
  await p.getByText('识字翻翻乐').click()
  const up=p.locator('.flipGrid .up')
@@ -21,7 +21,7 @@ test('预览、提前开始、配对消除和重玩',async({page:p})=>{
   await card(labels.lastIndexOf(c)).click()
   await expect(up).toHaveCount(0)
  }
- await expect(p.getByText('全部配对成功！').filter({visible:true})).toBeVisible()
+ await expect(p.getByText('全部配对成功！')).toBeVisible()
  await p.getByRole('button',{name:'再玩一轮'}).click()
  await expect(up).toHaveCount(8)
  await start.click()
@@ -29,7 +29,7 @@ test('预览、提前开始、配对消除和重玩',async({page:p})=>{
 })
 test('换难度重新预览，不同牌数在手机和平板上完整显示，5 秒后盖牌',async({page:p})=>{
  await p.setViewportSize({width:360,height:667})
- await finishMatch(p)
+ await unlockGift(p)
  await p.getByText('游戏大礼包').click()
  await p.getByText('识字翻翻乐').click()
  const up=p.locator('.flipGrid .up')

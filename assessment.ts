@@ -1,10 +1,11 @@
 import chars from './characters.json'
+import lessons from './textbook.json'
 import type {Save} from './main'
 import {cards,mix,pieces,record,strokes,labels,type Source,type Log} from './practice'
 
 type Entry={source:Source,id:string,level:number,due:number}
 export type Question={tiles?:string[],step?:number,part?:boolean,pair?:boolean,source:Source,id:string,options:string[],choice?:string,reason:'错题'|'到期'|'巩固'}
-type Paper={questions:Question[],index:number,started:number}
+type Paper={questions:Question[],index:number,started:number,units?:number[]}
 export type Report=Paper&{time:number,score:number}
 export type Exams={memory:Record<string,Entry>,draft?:Paper,history:Report[]}
 
@@ -124,6 +125,33 @@ export function makePaper(exams:Exams,log:Log,now=Date.now()):Paper{
  return {questions,index:0,started:now}
 }
 
+export const bookUnits=[...new Set(lessons.map(l=>l.unit))]
+export function unitPool(units:number[]){
+ const groups=units.map(unit=>lessons.filter(l=>l.unit===unit).flatMap(l=>l.cards.map(c=>'book/'+c.id)))
+ const chars=[...new Set(groups.flat().map(id=>cards[id].char))]
+ return {groups,chars,size:Math.min(20,chars.length)}
+}
+export function makeUnitPaper(units:number[]):Paper{
+ const {groups,chars,size}=unitPool(units)
+ const queues=mix(groups.map(ids=>mix(ids)))
+ const used=new Set<string>()
+ const questions:Question[]=[]
+ // Take turns across units, skipping characters already tested in another unit.
+ while(questions.length<size){
+  for(const queue of queues){
+   while(queue.length&&used.has(cards[queue[0]].char))queue.shift()
+   if(!queue.length)continue
+   const id=queue.shift()!,c=cards[id]
+   used.add(c.char)
+   const homophones=new Set(groups.flat().map(k=>cards[k]).filter(x=>x.pinyin===c.pinyin).map(x=>x.char))
+   const others=chars.filter(ch=>!homophones.has(ch)&&!c.word.includes(ch))
+   questions.push({source:'book',id,reason:'巩固',options:mix([c.char,...mix(others).slice(0,2)])})
+   if(questions.length===size)break
+  }
+ }
+ return {units,questions:mix(questions),index:0,started:Date.now()}
+}
+
 export function submit(v:Save,now=Date.now()):Partial<Save>{
  const e=v.exams!,draft=e.draft!
  if(!draft.questions.length||draft.questions.some(q=>!q.choice))throw new Error('请完成全部题目')
@@ -140,8 +168,8 @@ export function submit(v:Save,now=Date.now()):Partial<Save>{
    else bookErrors.add(id.slice(5))
   }
   // Early retesting never pushes a pending review further into the future.
-  if(!right||old.due<=now){
-   const level=right?Math.min(old.level+1,intervals.length-1):0
+  if(!old||!right||old.due<=now){
+   const level=right&&old?Math.min(old.level+1,intervals.length-1):0
    memory[k]={source,id,level,due:now+intervals[level]*day}
   }
  }

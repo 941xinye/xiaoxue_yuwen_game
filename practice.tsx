@@ -1,15 +1,14 @@
-import {GameGift} from './gift'
 import React,{useState} from 'react'
 import {Check,RotateCcw,Star,Volume2} from 'lucide-react'
 import chars from './characters.json'
 import lessons from './textbook.json'
-import {Pic} from './extras'
+import {image,hasImage} from './extras'
 import './practice.css'
 
 import strokeNames from './strokeNames.json'
 export const strokes:Record<string,string[]>=strokeNames
 export const labels={stroke:'笔画笔顺',garden:'听音识字',picture:'看图识字',pairs:'汉字配对',book:'同步课本',sound:'拼音配对',part:'偏旁合字',clear:'消消乐'}
-export type Mode='sound'|'part'|'clear'
+export type Mode='pairs'|'sound'|'part'|'clear'
 export type Source=keyof typeof labels
 type Mistake={source:Source,id:string,count:number,fixed:boolean,exam?:boolean,step?:number}
 export type Log=Mistake[]
@@ -22,20 +21,20 @@ export const library=[...chars,...lessons.flatMap(l=>l.cards.map(c=>({...c,id:'b
 export const cards=Object.fromEntries(library.map(c=>[c.id,c]))
 const ids=library.map(c=>c.id)
 const sets=[
- ['禾火秋','日月明','女子好','木木林'],
- ['亻牛件','氵工江','讠兑说','扌丁打'],
- ['女未妹','日免晚','艹化花','木兆桃'],
- ['纟工红','扌巴把','犭句狗','口十叶'],
- ['土也地','氵青清','讠吾语','月月朋'],
- ['门口问','宀玉宝','艹早草','木乔桥'],
- ['禾口和','亻乍作','女乃奶','⺮毛笔'],
- ['门人闪','宀豕家','囗玉国','艹连莲']
+ ['一大天','土也地','亻尔你','囗一日'],
+ ['父巴爸','女马妈','⻊各路','木交校','夕口名','女生姓'],
+ ['艹化花','扌丁打','木其棋','禾只积','宀子字','讠司词','讠卖读','甲鸟鸭','牙鸟鸦'],
+ ['木乔桥','木卯柳','雨彐雪','日免晚','日乍昨','日月明','艹早草'],
+ ['禾火秋','木对树','口十叶','氵工江','艹连莲','门日间','宀豕家','讠兑说','虫圭蛙'],
+ ['氵青清','纟录绿','木兆桃','纟工红','小大尖','小土尘','木木林','⺮毛笔','宀玉宝'],
+ ['门人闪','犭句狗','女子好','月月朋','亻牛件','女乃奶','女未妹'],
+ ['扌巴把','扌戈找','氵去法','辶井进','穴工空','门口问','扌并拼','⺮合答'],
+ ['讠吾语','禾口和','亻乍作','囗玉国']
 ]
 export const pieces:Record<string,string>={}
 for(const set of sets)for(const row of set)pieces[row[2]]=row.slice(0,2)
 export const syllable=(p:string)=>'syllable/'+Array.from(p,x=>x.charCodeAt(0).toString(16)).join('-')
-const garden=chars.map(c=>c.id)
-const img=(id:string)=> <Pic id={garden.indexOf(id)}/>
+const img=(id:string)=>image(cards[id].char)
 export function mix<T,>(a:T[]){
  const copy=a.slice()
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
@@ -46,29 +45,32 @@ export function record(log:Log=[],source:Source,id:string,fixed=false,exam=false
  if(fixed&&!previous)return log
  return [{source,id,count:(previous?.count??0)+Number(!fixed),fixed,exam:exam||previous?.exam,step:step??previous?.step},...log.filter(m=>m!==previous)]
 }
-const pool=(mode:Mode)=>mode==='clear'?garden:ids.filter(id=>mode==='part'?parts[cards[id].char]:!['长','地','数','着','行','只','好','没','的','了','空','间','少','看','还','更','和','几','中','乐','参','谁','处','会','为','觉','答','得','大','不','种','分','干'].includes(cards[id].char))
-function create(mode:Mode,previous?:Board):Board{
- if(mode==='part'){
-  const next=previous?mix(sets.filter(set=>!previous.ids.some(id=>set.some(row=>row[2]===cards[id].char))))[0]:sets[0]
-  const ids=next.map(row=>library.find(c=>c.char===row[2])!.id)
-  const a=mix(ids),b=mix(ids)
-  if(a.every((id,i)=>id===b[i]))b.push(b.shift()!)
-  return {combine:true,ids,tiles:[...a.map(id=>'a'+id),...b.map(id=>'b'+id)],gone:[],errors:0}
- }
+function create(mode:Mode,scope:string[]):Board{
  const group:string[]=[]
- for(const id of mix(pool(mode))){
-  const c=cards[id]
-
-  if(group.some(x=>cards[x].char===c.char||(mode==='sound'&&cards[x].pinyin===c.pinyin)))continue
+ for(const id of mix(scope)){
+  const c=cards[id],pair=pieces[c.char]
+  if(mode==='part'&&!pair)continue
+  if((mode==='pairs'||mode==='clear')&&!hasImage(c.char))continue
+  if(group.some(x=>{
+   const other=cards[x]
+   if(other.char===c.char)return true
+   if(mode==='sound')return other.pinyin===c.pinyin
+   if(mode==='part'){
+    const p=pieces[other.char]
+    return p[0]===pair[0]||p[1]===pair[1]
+   }
+   return false
+  }))continue
   group.push(id)
   if(group.length===(mode==='clear'?6:4))break
  }
  const a=group.map(id=>'a'+id),b=mix(group.map(id=>'b'+id))
- return {ids:group,tiles:mode==='clear'?mix([...a,...b]):[...a,...b],gone:[],errors:0}
+ if(b.every((t,i)=>t.slice(1)===group[i]))b.reverse()
+ return {combine:mode==='part',ids:group,tiles:mode==='clear'?mix([...a,...b]):[...a,...b],gone:[],errors:0}
 }
 function clue(mode:Mode,id:string){
  const c=cards[id]
- if(mode==='clear')return img(id)
+ if(mode==='clear'||mode==='pairs')return img(id)
  if(mode==='sound')return <span className="syllable">{c.pinyin}</span>
  const part=parts[c.char]
  return <span className="rad">{part[0]}<small>{part.slice(1)}</small></span>
@@ -80,7 +82,18 @@ function Results({gone}:{gone:string[]}){
  return <span key={id}>{pair[0]} + {pair[1]} = <strong>{c.char}</strong></span>
  })}</div>
 }
-export function Match({mode,board,log,commit,play}:Props&{mode:Mode,board:Board,commit:(b:Board,l:Log)=>void}){
+export type UnitProps=Props&{scope:string[],boards?:Boards,commitGame:(log:Log,mode:Mode|'picture',id?:string,board?:Board)=>void}
+export function Match({mode,scope,boards,log,commitGame,play}:UnitProps&{mode:Mode}){
+ const [board,setBoard]=useState(()=>{
+  const saved=boards?.[mode]
+  if(saved?.gone&&saved.gone.length<saved.ids.length&&saved.ids.every(id=>scope.includes(id)))return saved
+  return create(mode,scope)
+ })
+ React.useEffect(()=>{commitGame(log,mode,undefined,board)},[])
+ function commit(next:Board,updated:Log){
+  setBoard(next)
+  commitGame(updated,mode,next.gone.length>board.gone.length?next.gone[next.gone.length-1]:undefined,next)
+ }
  const {ids,tiles,gone,pick,miss}=board
  const clear=mode==='clear',combine=mode==='part'
  const pronounce=(tile:string,next?:string)=>{
@@ -108,13 +121,13 @@ export function Match({mode,board,log,commit,play}:Props&{mode:Mode,board:Board,
   else play(solved.length===ids.length?'bonus':id)
   commit({...board,gone:solved,pick:undefined,miss:undefined},log)
  }
- function again(){hint(false);commit(create(mode,board),log)}
- if(gone.length===ids.length)return <div className="bookFinish"><Star fill="#ffce45" color="#ed9827" size={84}/><h2>{clear?'全部消掉啦！':combine?'四个字都拼出来啦！':'全部配对成功！'}</h2>{combine&&<Results gone={gone}/>}<p>完成 {ids.length} 对 · {board.errors?'再试了 '+board.errors+' 次':'一次全对！'}</p><GameGift/>
+ function again(){hint(false);commit(create(mode,scope),log)}
+ if(gone.length===ids.length)return <div className="bookFinish"><Star fill="#ffce45" color="#ed9827" size={84}/><h2>{clear?'全部消掉啦！':combine?'全部拼出来啦！':'全部配对成功！'}</h2>{combine&&<Results gone={gone}/>}<p>完成 {ids.length} 对 · {board.errors?'再试了 '+board.errors+' 次':'一次全对！'}</p>
  <button className="start" onClick={again}>再玩一轮</button></div>
  return <div className="match"><div className="row"><b>{labels[mode]}</b><small>{gone.length} / {ids.length} 对</small></div>
- <h3 aria-live="polite">{miss?'再找找，换一张试试':clear?'点图片和对应的字，消掉它们':combine?'上下各选一张，拼出目标字':'把拼音和汉字配成对'}</h3>
+ <h3 aria-live="polite">{miss?'再找找，换一张试试':clear||mode==='pairs'?'点图片和对应的字，消掉它们':combine?'上下各选一张，拼出目标字':'把拼音和汉字配成对'}</h3>
  {combine&&<div className="targets">目标字 {ids.map(id=><b key={id} className={gone.includes(id)?'made':''}>{cards[id].char}</b>)}</div>}
- <div className={'tiles '+mode}>{tiles.map(t=>{
+ <div className={'tiles '+mode} style={clear?undefined:{gridTemplateColumns:'repeat('+ids.length+',minmax(0,1fr))'}}>{tiles.map(t=>{
  const id=t.slice(1),done=gone.includes(id)
  return <button key={t} aria-pressed={pick===t} disabled={done&&!(mode==='sound'&&t[0]==='a')} className={done?'gone':miss===t?'miss':tip&&id===(picked??ids.find(x=>!gone.includes(x)))?'hint':''} onClick={()=>tap(t)}>
  {combine?pieces[cards[id].char][t[0]==='a'?0:1]:t[0]==='a'?clue(mode,id):cards[id].char}{done&&!clear&&<Check size={18}/>}</button>
@@ -122,7 +135,29 @@ export function Match({mode,board,log,commit,play}:Props&{mode:Mode,board:Board,
  {combine&&<Results gone={gone}/>}
  <div className="tools"><button onClick={()=>hint(!tip)}>{tip?'收起提示':'提示一对'}</button><button onClick={again}><RotateCcw size={17}/>换一轮</button></div></div>
 }
-export {create as newBoard}
+
+export function Picture({scope,log,play,commitGame}:UnitProps){
+ const [round,reset]=useState(deal)
+ const [pos,next]=useState(0)
+ const [wrong,miss]=useState<string[]>([])
+ function deal(){
+  const pool=mix(scope.filter(id=>hasImage(cards[id].char)))
+  return pool.slice(0,5).map(id=>({id,choices:mix([id,...mix(pool.filter(x=>cards[x].char!==cards[id].char)).slice(0,2)])}))
+ }
+ const q=round[pos]
+ if(!q)return <div className="bookFinish"><h2>看图识字完成啦！</h2><button onClick={()=>{reset(deal());next(0)}}>再玩一轮</button></div>
+ function answer(id:string){
+  if(id!==q.id){
+   miss([...wrong,id]);commitGame(record(log,'picture',q.id),'picture');play('more');return
+  }
+  commitGame(log,'picture',id);play(id);miss([]);next(pos+1)
+ }
+ return <div className="extraGame"><h2>看图识字 · {pos+1} / {round.length}</h2>
+ <div className="bigPic">{img(q.id)}</div>
+ <div role="status">{wrong.length?'再试一下！':'看图选出汉字'}</div>
+ <div className="choices">{q.choices.map(id=><button key={id} disabled={wrong.includes(id)} onClick={()=>answer(id)}>{cards[id].char}</button>)}</div>
+ <button onClick={()=>play(q.id)}><Volume2/>听提示</button></div>
+}
 function choices(m:Mistake){
  const c=cards[m.id], part=m.source==='part'
  if(part&&pieces[c.char]){
@@ -169,7 +204,7 @@ export function Notebook({log,play,save,silent}:Props&{save:(l:Log,m:Mistake)=>v
  }
  return <div className="notes"><div className="row"><b>错题集</b><select aria-label="题目来源" value={source} onChange={e=>filter(e.target.value)}><option value="">全部来源</option><option value="exam">考试错题</option>{Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></div>
  {[false,true].map(x=><button key={String(x)} aria-pressed={x===fixed} onClick={()=>{tab(x);say('')}}>{x?'已订正':'待订正'} {log.filter(m=>m.fixed===x&&(!source||m.source===source||source==='exam'&&m.exam)).length}</button>)}
- <div role="status">{message}</div>{message.startsWith('已订正')&&<GameGift/>}
+ <div role="status">{message}</div>
  {!list.length?<p>{fixed?'还没有订正记录':'这里没有待订正的题啦！'}</p>:<>
  <button className="practiceNow" onClick={()=>begin(list[list.length-1])}>{fixed?'再练一次':'开始订正'}</button>
  {list.map(m=>{const c=cards[m.id];return <div className="item" key={m.source+m.id}>

@@ -1,23 +1,22 @@
-import {GameGift,GameContext,type Game} from './gift'
+import {GameContext,type Game} from './gift'
 import {Mole} from './mole'
 import {Flip} from './flip'
 import React,{useLayoutEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {ArrowLeft,Volume2,VolumeX,LockKeyhole,UsersRound,Play,Droplet,Flower2,RotateCcw,ChevronRight,BookOpen,UserRound,Images,Puzzle,Award,ClipboardCheck,NotebookPen,Languages,Blocks,Sparkles,PenLine} from 'lucide-react'
+import {ArrowLeft,Volume2,VolumeX,UsersRound,Play,Droplet,RotateCcw,ChevronRight,BookOpen,UserRound,ClipboardCheck,NotebookPen,PenLine} from 'lucide-react'
 import {WordTrail} from './WordTrail'
 import {Sling} from './sling'
-import {Bunny,Meadow,Flower,Watering} from './art'
+import {Bunny,Meadow,Watering} from './art'
 import chars from './characters.json'
 import './style.css'
 import './tablet.css'
 import {Exam} from './exam'
 import {collect,learn,type Exams} from './assessment'
-import {Match,Notebook,record,newBoard,type Boards,type Log,type Mode} from './practice'
+import {Notebook,record,type Boards,type Log} from './practice'
 import {Strokes} from './strokes'
 import {Book,progress,type BookSave} from './book'
 
-import {Badges,ExtraGame,Pic,titles,type Extras} from './extras'
-const icons=Array.from('☀⛰🌳🐱🖐🎒')
+import {Pic,titles,type Extras} from './extras'
 
 const flowers=['太阳花','小雏菊','牵牛花','郁金香','蒲公英','小荷花']
 import {Profiles,readDirectory,type Directory} from './profiles'
@@ -55,13 +54,9 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
   gift?.querySelector('summary')?.focus({preventScroll:true})
   gift?.scrollIntoView({block:'center'})
  },[game])
- const [page,go]=useState<'home'|'phonics'|'words'|'game'|'win'|'parents'|'picture'|'pairs'|'badges'|'book'|'notes'|'exam'|'profiles'|'strokes'|Mode>('home')
+ const [page,go]=useState<'home'|'game'|'win'|'parents'|'book'|'notes'|'exam'|'profiles'|'strokes'>('home')
  const [letter,setLetter]=useState('水')
  const log=save.log??[]
- function startMatch(mode:Mode){
-  if(!save.boards?.[mode]||(mode==='part'&&!save.boards.part?.combine))update({boards:{...save.boards,[mode]:newBoard(mode)}})
-  go(mode);play(mode)
- }
  function onStroke(id:string){learn(save.exams!,'stroke',id);update({})}
  function write(c:string){player.pause();player.onended=null;setLetter(c);go('strokes')}
  const [feedback,show]=useState('')
@@ -109,7 +104,7 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  }
  return <main>
  <Meadow/><div className="cloud"/><div className="cloud second"/>
- <header>{garden?<button className="who" onClick={()=>go('profiles')} aria-label={'切换用户，当前为'+who}><UserRound size={20}/><span>{who}</span><small>切换</small></button>:<button disabled={locked} onClick={home}><ArrowLeft/> 回花园</button>}
+ <header>{garden?<button className="who" onClick={()=>go('profiles')} aria-label={'切换用户，当前为'+who}><UserRound size={20}/><span>{who}</span><small>切换</small></button>:<button disabled={locked} onClick={home}><ArrowLeft/> 回首页</button>}
  {game&&<button onClick={()=>switchGame()}>返回礼包</button>}
  <aside>{!garden&&<b className="activeName">{who}</b>}{garden&&<button aria-label={save.mute?'开启声音':'静音'} onClick={()=>{player.pause();update({mute:!save.mute})}}>{save.mute?<VolumeX/>:<Volume2/>}</button>}
  {garden&&<button onClick={()=>go('parents')}><UsersRound/>家长</button>}</aside></header>
@@ -121,24 +116,13 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  {due.length>0&&<button className="review" onClick={()=>{if(!s||confirm('结束当前一轮，开始复习吗？'))enter(round(0,due.slice(0,5),true))}}>💧 复习 {due.length} 字</button>}
  </div><div className="rabbit"><Bunny/></div></section>
  <section className="panel gardenPanel">
- <nav className="modes">
- <button className="bookEntry" onClick={()=>go('book')}><BookOpen/>同步课本{save.book?.quiz&&<i/>}</button>
- <button onClick={()=>{go('picture');play('picture')}}><Images/>看图识字{save.extra?.picture&&<i/>}</button>
- <button onClick={()=>{go('pairs');play('pairs')}}><Puzzle/>汉字配对{save.extra?.pairs&&<i/>}</button>
- <button onClick={()=>startMatch('sound')}><Languages/>拼音配对</button>
- <button onClick={()=>startMatch('part')}><Blocks/>偏旁配对</button>
- <button onClick={()=>startMatch('clear')}><Sparkles/>消消乐</button>
- <button onClick={()=>write(letter)}><PenLine/>笔画笔顺</button>
- <button onClick={()=>go('notes')}><NotebookPen/>错题集{log.some(m=>!m.fixed)&&<i/>}</button>
+ <nav className="modes homeMenu">
  <button className="examEntry" onClick={()=>go('exam')}><ClipboardCheck/>识字考试{save.exams?.draft&&<i/>}</button>
- <button className="wordsEntry" onClick={()=>go('words')}><Blocks/>组词游戏{save.book?.words&&save.book.words.pos<save.book.words.ids.length&&<i/>}</button>
- <button className="phonicsEntry" onClick={()=>go('phonics')}><Languages/>拼音选词{save.book?.phonics&&save.book.phonics.pos<save.book.phonics.ids.length&&<i/>}</button>
- <button onClick={()=>go('badges')}><Award/>我的勋章</button>
- </nav><div className="row"><b><Flower2 color="#f49751"/> 我的花园</b><small>已开花 {save.done.length} / 6</small></div>
- <div className="levels">{titles.map((title,i)=><button key={i} disabled={i>save.done.length} onClick={()=>start(i)} className={i===save.done.length?'current':''}>
- <small>第 {i+1} 关</small>{save.done.includes(i)?<svg viewBox="-42 -40 84 110"><Flower n={i}/></svg>:<em>{icons[i]}</em>}
- {title}{i>save.done.length&&<LockKeyhole size={16}/>}</button>)}</div></section></>:
+ <button className="bookEntry" onClick={()=>go('book')}><BookOpen/>同步课本{save.book?.quiz&&<i/>}</button>
+ <button onClick={()=>go('notes')}><NotebookPen/>错题集{log.some(m=>!m.fixed)&&<i/>}</button>
+ </nav></section></>:
  <GameContext.Provider value={switchGame}>
+ {game&&(game==='mole'||game==='trail')&&(save.mute||blocked)&&<button onClick={()=>{update({mute:false});block(false)}}>开启声音后点“再听一次”</button>}
  {game==='flip'?<Flip play={play}/>:game==='trail'?<WordTrail play={play}/>:game==='sling'?<Sling play={play}/>:game==='mole'?<Mole play={play}/>:null}
  <section ref={stage} className="panel stage" style={game?{display:'none'}:undefined}>
  {page==='profiles'?<Profiles directory={directory} apply={d=>{home();change(d)}}/>:page==='exam'?<Exam v={save} update={update} play={play} stop={()=>{player.pause();player.onended=null}} blocked={blocked} notes={()=>go('notes')}/>:page==='strokes'?<Strokes onLearn={onStroke} initial={letter}/>:page==='notes'?<Notebook log={log} silent={!!save.mute||blocked} play={play} save={(next,m)=>{
@@ -147,18 +131,18 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  if(m.source==='garden'&&fixed)dates[chars.findIndex(c=>c.id===m.id)]=[today]
  update({log:next,dates,book:m.source==='book'?{...book,mistakes:fixed?(book.mistakes??[]).filter(x=>x!==id):[...new Set([...(book.mistakes??[]),id])]}:save.book})
  }}/>:
- page==='sound'||page==='part'||page==='clear'?<Match mode={page} board={save.boards![page]!} log={log} play={play} commit={(board,log)=>update({boards:{...save.boards,[page]:board},log})}/>:
- (page==='book'||page==='words'||page==='phonics')?<Book phonics={page==='phonics'} wordsMode={page!=='book'} onStroke={onStroke} onRead={id=>{learn(save.exams!,'book','book/'+id);update({})}} book={save.book??{}} save={(book,id,fixed)=>update({book,log:id?record(log,'book','book/'+id,fixed):log})} play={play} silent={!!save.mute||blocked}/>:page==='badges'?<Badges extra={save.extra??{}} flowers={save.done.length}/>:
- page==='picture'||page==='pairs'?<ExtraGame key={page} mode={page} extra={save.extra??{}} flowers={save.done.length} save={(extra,id)=>update({extra,log:id===undefined?log:record(log,page,chars[id].id)})} play={play}/>:
+ page==='book'?<Book boards={save.boards} log={log} commitGame={(log,mode,id,board)=>{
+  if(id)learn(save.exams!,mode,id)
+  update({log,boards:board?{...save.boards,[mode]:board}:save.boards})
+ }} onStroke={onStroke} onRead={id=>{learn(save.exams!,'book','book/'+id);update({})}} book={save.book??{}} save={(book,id,fixed)=>update({book,log:id?record(log,'book','book/'+id,fixed):log})} play={play} silent={!!save.mute||blocked}/>:
  page==='parents'?<><h2>学习记录</h2><button onClick={()=>go('profiles')}><UserRound/>切换用户</button><p>{save.last||'完成第一轮后，在这里查看记录。'}</p>
  <p>已开花 {save.done.length} 朵　跨天复认 {Object.values(save.dates).filter(d=>d.length>=2).length} 字</p>
  <button onClick={()=>go('book')}>一上已练 {progress(save.book??{})} · 错字 {save.book?.mistakes?.length??0}</button>
  <button onClick={()=>go('exam')}>考试记录 · {save.exams?.history.length??0} 次</button>
  <h3>今天可以复习</h3><div>{due.map(i=><button key={i} onClick={()=>play(chars[i].id+'learn')}>{chars[i].char}</button>)}{!due.length&&'暂无待练字'}</div>
- <p>仅保存在本机浏览器。静音时按拼音或字形跟练。</p><button onClick={()=>{if(confirm('仅清除「'+who+'」的学习进度、考试记录、花朵和勋章？')&&confirm('清除后无法恢复，确定吗？')){update({...blank,exams:undefined,log:[],boards:undefined,book:undefined,extra:undefined,session:undefined,last:undefined,mute:false});home()}}}><RotateCcw/> 清空进度</button></>:
+ <p>仅保存在本机浏览器。静音时按拼音或字形跟练。</p><button onClick={()=>{if(confirm('仅清除「'+who+'」的学习进度、考试记录和花朵？')&&confirm('清除后无法恢复，确定吗？')){update({...blank,exams:undefined,log:[],boards:undefined,book:undefined,extra:undefined,session:undefined,last:undefined,mute:false});home()}}}><RotateCcw/> 清空进度</button></>:
  page==='win'?<>{result.review?<div className="coach"><Bunny mode="happy"/></div>:<Watering level={result.l}/>} <h2>{result.review?'复习完成！':flowers[result.l]+(result.fresh?'开啦！':'又喝到水啦！')}</h2>
- {result.fresh&&[1,3,6].includes(save.done.length)&&<div className="newMedal"><Award/> 新勋章 · {({1:'初次开花',3:'阳光园丁',6:'花园小能手'} as Record<number,string>)[save.done.length]}</div>}
- <p>独立认出 {result.score} / {result.count} 个字</p><GameGift/><button className="start" onClick={home}>回花园</button></>:
+ <p>独立认出 {result.score} / {result.count} 个字</p><button className="start" onClick={home}>回首页</button></>:
  s&&q&&<><div className="row"><b>{s.review?'错字复习':titles[s.l]}</b><span>{s.pos+1} / {s.qs.length}</span></div>
  {s.learn?<><button className="learn" onClick={()=>play(c.id+'learn')}><em><Pic id={id!}/></em><div><span>{c.pinyin}</span><strong>{c.char}</strong></div><Volume2/></button>
  <button onClick={()=>write(c.char)}><PenLine size={18}/>看笔顺</button><h2>{c.word}</h2><p>{c.sentence}</p>

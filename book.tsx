@@ -1,21 +1,23 @@
-import {GameGift} from './gift'
 import React,{useState} from 'react'
 import {BookOpen,Check,ChevronRight,Volume2,Star} from 'lucide-react'
-import lessons from './textbook.json'
+import {Match,Picture,type UnitProps} from './practice'
+import chapters from './textbook.json'
 import readings from './wordPinyin.json'
 import './book.css'
 import './words.css'
 import {Strokes} from './strokes'
 
 const pronunciation:Record<string,string>=readings
-const cards=lessons.flatMap(l=>l.cards)
+const cards=chapters.flatMap(l=>l.cards)
 const byId=Object.fromEntries(cards.map(c=>[c.id,c]))
 const units=['一','二','三','四','五','六','七','八']
+const lessons=[...chapters,...units.map((n,i)=>({title:'第'+n+'单元',unit:i+1,cards:chapters.filter(l=>l.unit===i+1).flatMap(l=>l.cards)}))]
+const games={picture:'看图识字',pairs:'汉字配对',sound:'拼音配对',part:'偏旁配对',clear:'消消乐',strokes:'笔画笔顺',words:'组词游戏',phonics:'拼音选词'}
 const total=new Set(cards.map(c=>c.char)).size
 type Quiz={lesson:number,ids:string[],pos:number,choices:string[],wrong:string[],score:number}
 type WordRound=Omit<Quiz,"score">&{missed:string[],solved:boolean}
 export type BookSave={phonics?:WordRound,words?:WordRound,unit?:number,done?:string[],mistakes?:string[],quiz?:Quiz}
-type Props={phonics?:boolean,wordsMode?:boolean,onStroke:(id:string)=>void,onRead:(id:string)=>void,book:BookSave,save:(b:BookSave,id?:string,fixed?:boolean)=>void,play:(name:string,next?:string)=>void,silent:boolean}
+type Props={boards?:UnitProps['boards'],log:UnitProps['log'],commitGame:UnitProps['commitGame'],onStroke:(id:string)=>void,onRead:(id:string)=>void,book:BookSave,save:(b:BookSave,id?:string,fixed?:boolean)=>void,play:(name:string,next?:string)=>void,silent:boolean}
 export function progress(book:BookSave){
  return new Set((book.done??[]).map(id=>byId[id].char)).size+' / '+total+' 字'
 }
@@ -35,7 +37,10 @@ function options(id:string,lesson:number){
  }
  return shuffle(choices)
 }
-export function Book({phonics,wordsMode,onStroke,onRead,book,save,play,silent}:Props){
+export function Book({boards,log,commitGame,onStroke,onRead,book,save,play,silent}:Props){
+ const [menu,toggle]=useState(false)
+ const [active,select]=useState<keyof typeof games>()
+ const phonics=active==='phonics'
  const [screen,setScreen]=useState<'list'|'words'|'read'|'quiz'|'finish'>('list')
  const [lesson,choose]=useState(0)
  const [focus,point]=useState('')
@@ -67,11 +72,12 @@ export function Book({phonics,wordsMode,onStroke,onRead,book,save,play,silent}:P
   if(next)play('good','book/'+next)
   else{finish({score,n:pos});setScreen('finish');play('bonus')}
  }
+ const unitIndex=chapters.length+unit-1
+ const unitCards=lessons[unitIndex].cards
  const game=phonics?'phonics':'words'
- const gameName=phonics?'拼音选词':'组词游戏'
  const w=book[game]
- function wordOptions(id:string,i:number){
-  if(!phonics)return options(id,i)
+ function wordOptions(id:string,i:number,bySound=phonics){
+  if(!bySound)return options(id,i)
   const choices=[id],seen=new Set([pronunciation[byId[id].word]])
   for(const c of [...shuffle(lessons[i].cards),...shuffle(cards)]){
    const sound=pronunciation[c.word]
@@ -82,27 +88,30 @@ export function Book({phonics,wordsMode,onStroke,onRead,book,save,play,silent}:P
   }
   return shuffle(choices)
  }
- function startWords(i:number,ids=lessons[i].cards.map(c=>c.id)){
-  if(w&&w.pos<w.ids.length&&!confirm('重新开始'+gameName+'？当前进度会被替换。'))return
+ function startWords(i:number,ids=lessons[i].cards.map(c=>c.id),gameKey:'words'|'phonics'=game){
+  const w=book[gameKey],phonics=gameKey==='phonics'
+  if(w&&w.pos<w.ids.length&&!confirm('重新开始'+games[gameKey]+'？当前进度会被替换。'))return
   const order=shuffle(ids)
-  save({...book,unit:lessons[i].unit,[game]:{lesson:i,ids:order,pos:0,choices:wordOptions(order[0],i),wrong:[],missed:[],solved:false}})
-  setScreen('words');if(!phonics)say(order[0])
+  save({...book,unit:lessons[i].unit,[gameKey]:{lesson:i,ids:order,pos:0,choices:wordOptions(order[0],i,phonics),wrong:[],missed:[],solved:false}})
+  select(gameKey);setScreen('words');if(!phonics)say(order[0])
  }
- function resumeWords(){
+ function resumeWords(key:typeof game=game){
+  const w=book[key],phonics=key==='phonics'
+  select(key)
   if(!w)return
   setScreen('words')
   if(w.pos<w.ids.length&&(!phonics||w.solved))say(w.ids[w.pos])
  }
- const back=<button className="toc" onClick={()=>setScreen('list')}><BookOpen size={18}/>目录</button>
+ const back=<button className="toc" onClick={()=>{select(undefined);setScreen('list')}}><BookOpen size={18}/>目录</button>
  if(screen==='words'&&w){
   const {lesson:i,pos,ids,wrong,missed,solved}=w
   const id=ids[pos],card=byId[id]
   if(!card)return <div className="bookFinish"><Star size={72} fill="#ffda54" color="#df971e"/>
-   <h2>《{title(i)}》{phonics?'选词':'组词'}完成！</h2><p>一次答对 {ids.length-missed.length} / {ids.length} 题</p><GameGift/>
+   <h2>《{title(i)}》{phonics?'选词':'组词'}完成！</h2><p>一次答对 {ids.length-missed.length} / {ids.length} 题</p>
    <div className="wordRecap">{ids.map(k=><button key={k} className={missed.includes(k)?'retryWord':''} onClick={()=>say(k)}>{phonics&&<small>{pronunciation[byId[k].word]}</small>}{byId[k].word}</button>)}</div>
    {missed.length>0&&<button className="continueBook" onClick={()=>startWords(i,missed)}>重练错题（{missed.length}）</button>}
-   <button onClick={()=>startWords(i)}>再玩本课</button>
-   {lessons[i+1]&&<button onClick={()=>startWords(i+1)}>下一课<ChevronRight/></button>}{back}</div>
+   <button onClick={()=>startWords(i)}>{i>=chapters.length?'再玩本单元':'再玩本课'}</button>
+   {chapters[i+1]&&<button onClick={()=>startWords(i+1)}>下一课<ChevronRight/></button>}{back}</div>
   function pick(k:string){
    if(solved||wrong.includes(k))return
    if(k===id){
@@ -148,9 +157,9 @@ export function Book({phonics,wordsMode,onStroke,onRead,book,save,play,silent}:P
   <small>本轮独立认出 {q.score} 字</small></div>
  }
  if(screen==='finish')return <div className="bookFinish"><Star size={86} color="#e5a124" fill="#ffda54"/><h2>{title(lesson)}练完啦！</h2>
- <p>独立认出 {result.score} / {result.n} 字</p><GameGift/>
+ <p>独立认出 {result.score} / {result.n} 字</p>
  {mistakes.length>0&&<button onClick={()=>start(-1,mistakes.slice(0,5))}>复习错字</button>}
- {back}{lesson>=0&&lesson+1<lessons.length&&<button onClick={()=>{save({...book,unit:lessons[lesson+1].unit});open(lesson+1)}}>下一课<ChevronRight/></button>}</div>
+ {back}{lesson>=0&&lesson+1<chapters.length&&<button onClick={()=>{save({...book,unit:lessons[lesson+1].unit});open(lesson+1)}}>下一课<ChevronRight/></button>}</div>
  if(stroke)return <><button onClick={()=>write('')}>返回本课</button><Strokes onLearn={onStroke} initial={stroke}/></>
  if(screen==='read'){
   const items=lessons[lesson].cards
@@ -158,17 +167,36 @@ export function Book({phonics,wordsMode,onStroke,onRead,book,save,play,silent}:P
   <div className="wordGrid">{items.map(c=><button key={c.id} aria-pressed={focus===c.id} onClick={()=>{point(c.id);onRead(c.id);say(c.id)}}>
   <small>{c.pinyin}</small><strong>{c.char}</strong><span>{c.word}</span>{done.includes(c.id)&&<Check size={16}/>}</button>)}</div>
   {focus&&<button onClick={()=>write(byId[focus].char)}>查看「{byId[focus].char}」笔顺</button>}
-  <button className="continueBook" onClick={()=>w?.lesson===lesson&&w.pos<w.ids.length?resumeWords():startWords(lesson)}>组词游戏</button>
+  {(['words','phonics'] as const).map(key=>{
+   const saved=book[key]
+   return <button key={key} className="continueBook" onClick={()=>saved?.lesson===lesson&&saved.pos<saved.ids.length?resumeWords(key):startWords(lesson,undefined,key)}>{games[key]}</button>
+  })}
   <button className="start" onClick={()=>q?.lesson===lesson?resume(q):start(lesson,items.map(c=>c.id))}>{q?.lesson===lesson?'继续挑战':'听词挑战'}</button></div>
  }
- return <div className="bookList"><div className="row"><b>{wordsMode?gameName:'一年级上册'}</b>{!wordsMode&&<small>已练 {progress(book)}</small>}</div>
+ if(active&&active!=='words'&&active!=='phonics'){
+  const scope=unitCards.map(c=>'book/'+c.id)
+  const props={scope,boards,log,commitGame,play}
+  return <><div className="row">{back}<b>{title(unitIndex)} · {games[active]}</b></div>
+   {active==='strokes'?<Strokes initial={unitCards[0].char} scope={[...new Set(unitCards.map(c=>c.char))]} onLearn={onStroke}/>:
+    active==='picture'?<Picture {...props}/>:<Match {...props} mode={active}/>}</>
+ }
+ function launch(key:keyof typeof games){
+  if(key==='words'||key==='phonics'){
+   const saved=book[key]
+   if(saved?.lesson===unitIndex&&saved.pos<saved.ids.length)resumeWords(key)
+   else startWords(unitIndex,undefined,key)
+  }else select(key)
+ }
+ return <div className="bookList"><div className="row"><b>一年级上册</b><small>已练 {progress(book)}</small></div>
  <div className="edition">统编语文 · 2024 秋版 · 识字表</div>
- {wordsMode&&w&&<button className="continueBook" onClick={resumeWords}>{w.pos===w.ids.length?'查看成绩':phonics?'继续选词':'继续组词'}《{title(w.lesson)}》</button>}
- {!wordsMode&&q&&<button className="continueBook" onClick={()=>resume(q)}>继续《{title(q.lesson)}》 {q.pos+1}/{q.ids.length}</button>}
- {!wordsMode&&mistakes.length>0&&<button onClick={()=>start(-1,mistakes.slice(0,5))}>复习错字（{mistakes.length}）</button>}
+ {q&&<button className="continueBook" onClick={()=>resume(q)}>继续《{title(q.lesson)}》 {q.pos+1}/{q.ids.length}</button>}
+ {mistakes.length>0&&<button onClick={()=>start(-1,mistakes.slice(0,5))}>复习错字（{mistakes.length}）</button>}
  <div className="units">{units.map((n,i)=><button key={n} aria-pressed={unit===i+1} onClick={()=>save({...book,unit:i+1})}>{n}单元</button>)}</div>
- {lessons.map((l,i)=>l.unit===unit&&<button className="lesson" key={i} onClick={()=>wordsMode?w?.lesson===i&&w.pos<w.ids.length?resumeWords():startWords(i):open(i)}>
+ <button className="continueBook" aria-expanded={menu} onClick={()=>toggle(!menu)}>识字游戏</button>
+ {menu&&<div className="unitGames">{(Object.keys(games) as (keyof typeof games)[]).map(key=>
+  <button key={key} onClick={()=>launch(key)}>{games[key]}</button>)}</div>}
+ {chapters.map((l,i)=>l.unit===unit&&<button className="lesson" key={i} onClick={()=>open(i)}>
  <span><b>{l.title}</b><small>{l.cards.map(c=>c.char).join(' ')}</small></span>
- {wordsMode?<small>{l.cards.length} 题</small>:<small>{l.cards.filter(c=>done.includes(c.id)).length}/{l.cards.length}</small>}<ChevronRight size={18}/></button>)}
- <small>{phonics?'选一课，看完整拼音，找出对应的词语。':wordsMode?'选一课，听词语、看拼音，补上缺少的字。':'多音字分课练习，全册进度按汉字去重。'}</small></div>
+ <small>{l.cards.filter(c=>done.includes(c.id)).length}/{l.cards.length}</small><ChevronRight size={18}/></button>)}
+ <small>多音字分课练习，全册进度按汉字去重。</small></div>
 }

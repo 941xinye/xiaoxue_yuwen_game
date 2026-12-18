@@ -31,3 +31,13 @@
  .lesson small{font-size:14px}
  .wordGrid strong{font-size:38px}
 }
+
+body main .gardenPanel .modes.homeMenu{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+body main .gardenPanel .modes.homeMenu button{grid-column:auto;min-height:64px;font-size:clamp(16px,2vw,22px)}
+.unitGames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px auto 20px}
+.unitGames button{margin:0;padding:12px 0;background:#d8f4e8;color:#186248;box-shadow:0 4px #a1d9bf}
+.unitGames button:nth-child(even){background:#e1f1ff;color:#205a86;box-shadow:0 4px #afcfea}
+@media(max-width:600px){
+ .unitGames{grid-template-columns:1fr 1fr}
+ body main .gardenPanel .modes.homeMenu button{flex-direction:column;padding:6px 0}
+}

@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
 const garden=JSON.parse(readFileSync('characters.json'))
-const textbook=JSON.parse(readFileSync('textbook.json')).flatMap(l=>l.cards.map(c=>({...c,id:'book/'+c.id})))
+const textbook=JSON.parse(readFileSync('textbook.json')).flatMap(l=>l.cards.map(c=>({...c,id:'book/'+c.id,unit:l.unit})))
 const byId=Object.fromEntries([...garden,...textbook].map(c=>[c.id,c]))
 const key='rabbit-garden-v1'
 async function setup(p,save){
@@ -12,7 +12,41 @@ async function setup(p,save){
  }
  await p.getByText('识字考试',{exact:true}).click()
 }
-const state=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)
+const state=p=>p.evaluate(k=>{
+ const active=JSON.parse(localStorage.getItem('rabbit-garden-users'))?.active??k
+ return JSON.parse(localStorage.getItem(active))??{done:[]}
+},key)
+test('自定义卷按所选课本单元出题，支持新用户暂存和交卷',async({page:p})=>{
+ await p.setViewportSize({width:360,height:780})
+ const click=t=>p.getByText(t,{exact:true}).click()
+ await setup(p)
+ await click('自定义')
+ await expect(p.getByText('开始考试')).toBeDisabled()
+ await click('二单元')
+ await expect(p.getByText(/出 14 题/)).toBeVisible()
+ await click('三单元')
+ await click('开始考试')
+ const {questions}= (await state(p)).exams.draft
+ expect(questions).toHaveLength(20)
+ const allowed=textbook.filter(c=>[2,3].includes(c.unit)).map(c=>c.char)
+ expect(new Set(questions.map(q=>byId[q.id].unit))).toEqual(new Set([2,3]))
+ expect(new Set(questions.map(q=>byId[q.id].char)).size).toBe(20)
+ for(const q of questions)expect(q.options.every(ch=>allowed.includes(ch))).toBeTruthy()
+ await click('暂存退出')
+ await click('自定义')
+ await click('一单元')
+ await click('开始考试') // Playwright dismisses the replacement confirmation.
+ await click('取消')
+ await click('继续考试')
+ for(const [i,q] of questions.entries()){
+  if(i)await click('下一题')
+  await solve(p,q)
+ }
+ await click('交卷');await click('确认交卷')
+ const exams=(await state(p)).exams
+ expect(exams.history[0]).toMatchObject({score:100,units:[2,3]})
+ expect(Object.keys(exams.memory)).toHaveLength(20)
+})
 async function solve(p,q){
  const char=byId[q.id].char
  if(q.tiles){
@@ -28,9 +62,9 @@ test('空字库不出题，只考已学，暂存、打分、订正、历史快�
  const click=t=>p.getByText(t,{exact:true}).click()
  await setup(p)
  await expect(p.getByText('开始考试')).toHaveCount(0)
- await click('回花园');await click('开始学习')
+ await click('回首页');await click('开始学习')
  for(let i=0;i<4;i++)await click('下一个')
- await click('回花园');await click('识字考试')
+ await click('回首页');await click('识字考试')
  await click('开始考试')
  const draft=(await state(p)).exams.draft
  expect(draft.questions.length).toBe(5)
@@ -53,7 +87,7 @@ test('空字库不出题，只考已学，暂存、打分、订正、历史快�
  await p.locator('select').selectOption('exam')
  await expect(p.locator('.item')).toHaveCount(1)
  await click('开始订正');await click(byId[draft.questions[0].id].char)
- await click('回花园');await click('识字考试')
+ await click('回首页');await click('识字考试')
  await p.locator('.reportRow').click()
  await expect(p.locator('.grade')).toHaveText('80 分')
  expect((await state(p)).exams.history).toEqual([result])
@@ -92,7 +126,7 @@ test('按名称切换，旧存档改名、试卷和成绩互不影响',async({pa
  await click('开始考试')
  const q=(await state(p)).exams.draft.questions[0]
  await click(byId[q.id].char)
- await click('回花园')
+ await click('回首页')
  await who();await click('改名')
  await p.getByRole('textbox').fill('乐乐')
  await click('保存名称');await who()
@@ -104,25 +138,25 @@ test('按名称切换，旧存档改名、试卷和成绩互不影响',async({pa
  await click('创建并切换')
  await p.reload()
  await expect(p.locator('.who')).toContainText('小满')
- await expect(p.locator('main')).toContainText('已开花 0 / 6')
+ expect((await state(p)).done).toHaveLength(0)
  await click('错题集');await expect(p.locator('.item')).toHaveCount(0)
- await click('回花园');await click('识字考试')
+ await click('回首页');await click('识字考试')
  await expect(p.getByText('继续考试')).toHaveCount(0)
- await click('回花园');await click('开始学习');await click('下一个');await click('回花园')
+ await click('回首页');await click('开始学习');await click('下一个');await click('回首页')
  await click('识字考试');await click('开始考试')
  await p.locator('.choices button').first().click()
  await click('下一题')
  await p.locator('.choices button').first().click()
  await click('交卷');await click('确认交卷')
- await click('回花园');await who()
+ await click('回首页');await who()
  await p.screenshot({path:'users.png'})
  await p.locator('.person').filter({hasText:'乐乐'}).locator('button').first().click()
- await expect(p.locator('main')).toContainText('已开花 1 / 6')
+ expect((await state(p)).done).toHaveLength(1)
  await click('识字考试')
  await expect(p.locator('.reportRow')).toHaveCount(0)
  await click('继续考试')
  await expect(p.locator('.choices button[aria-pressed=true]')).toHaveText(byId[q.id].char)
- await click('回花园');await who()
+ await click('回首页');await who()
  await p.locator('.person').filter({hasText:'小满'}).locator('button').first().click()
  await click('识字考试')
  await expect(p.locator('.reportRow')).toHaveCount(1)
@@ -135,9 +169,9 @@ test('七类同卷、笔顺错题订正及消消乐重选',async({page:p})=>{
  const source={done:[0],dates:{},extra:{wins:['picture1','pairs2']},
  boards:{part:{combine:true,gone:cards('秋明好林')},sound:{gone:cards('猫狗兔鱼')},clear:{gone:cards('足手耳目口')}}}
  await setup(p,source)
- await click('回花园');await click('笔画笔顺')
+ await click('回首页');await click('同步课本');await click('识字游戏');await click('笔画笔顺')
  await p.locator('.steps button').last().click()
- await click('回花园');await click('识字考试')
+ await click('回首页');await click('识字考试')
  await expect(p.locator('.examKinds .ready')).toHaveCount(7)
  await click('开始考试')
  const qs=(await state(p)).exams.draft.questions
@@ -146,7 +180,7 @@ test('七类同卷、笔顺错题订正及消消乐重选',async({page:p})=>{
  for(const [i,q] of qs.entries()){
   if(q.source==='stroke'){
    step=q.step
-   const value=JSON.parse(readFileSync('strokeNames.json'))['水'][step]
+   const value=JSON.parse(readFileSync('strokeNames.json'))['天'][step]
    await p.locator('.choices button').nth(q.options.findIndex(x=>x!==value)).click()
   }else{
    await solve(p,q)
@@ -158,7 +192,7 @@ test('七类同卷、笔顺错题订正及消消乐重选',async({page:p})=>{
  await expect(p.locator('.grade')).toHaveText('95 分')
  await click('去错题集');await click('开始订正')
  await expect(p.locator('.stepLabel')).toContainText('第 '+(step+1)+' 笔')
- await click(JSON.parse(readFileSync('strokeNames.json'))['水'][step])
+ await click(JSON.parse(readFileSync('strokeNames.json'))['天'][step])
  await expect(p.getByText('已订正 1')).toBeVisible()
 })
 
