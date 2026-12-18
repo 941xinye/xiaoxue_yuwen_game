@@ -1,3 +1,4 @@
+import {volume,unitNumber} from './curriculum'
 import {GameGift} from './gift'
 import React,{useEffect,useState} from 'react'
 import {ArrowLeft,ClipboardCheck,History,Volume2} from 'lucide-react'
@@ -9,15 +10,17 @@ import './exam.css'
 import {FocusGames} from './focus'
 import {bookUnits,unitPool,makeUnitPaper} from './assessment'
 
-const unitName=(u:number)=>'一二三四五六七八'[u-1]+'单元'
-const scope=(units:number[])=>'第'+units.join('、')+'单元'
-function UnitPicker({back,start}:{back:()=>void,start:(units:number[])=>void}){
+const unitName=(u:number)=>'一二三四五六七八'[unitNumber(u)-1]+'单元'
+const scope=(units:number[])=>volume(units[0])+' · 第'+units.map(unitNumber).join('、')+'单元'
+function UnitPicker({initial,back,start}:{initial:number,back:()=>void,start:(units:number[])=>void}){
+ const [lower,switchVolume]=useState(initial>8)
  const [selected,select]=useState<number[]>([])
  const {size,chars}=unitPool(selected)
  return <div className="examIntro">
   <h2>选择课本单元</h2>
-  <p>可多选，未学过的字也会考。每个字只考一次。</p>
-  <div className="unitPicker">{bookUnits.map(u=>{
+  <p>可多选，含所选单元的识字题和 3 道日积月累题，未学内容也可能考到。</p>
+  <div className="volumes">{[1,9].map(n=><button key={n} aria-pressed={lower===(n>8)} onClick={()=>{if(lower!==(n>8)){switchVolume(n>8);select([])}}}>{volume(n)}</button>)}</div>
+  <div className="unitPicker">{bookUnits.filter(u=>(u>8)===lower).map(u=>{
    const active=selected.includes(u)
    return <button key={u} aria-pressed={active} onClick={()=>select(active?selected.filter(n=>n!==u):[...selected,u].sort((a,b)=>a-b))}>{unitName(u)}</button>
   })}</div>
@@ -67,7 +70,7 @@ export function Exam({v,update,play,stop,blocked,notes}:Props){
    <div className="indexGrid">{questions.map((x,i)=><button key={i} aria-current={i===index} className={x.choice?'answered':''} onClick={()=>move(i)}>{i+1}</button>)}</div>
   </div>
  }
- if(custom)return <div className="exam"><UnitPicker back={()=>customize(false)} start={units=>{
+ if(custom)return <div className="exam"><UnitPicker initial={v.book?.unit??1} back={()=>customize(false)} start={units=>{
   if(draft&&!window.confirm('开始自定义考试将替换暂存的试卷，确定继续吗？'))return
   update({exams:{...v.exams!,draft:makeUnitPaper(units)}})
   customize(false);view('paper')
@@ -79,12 +82,12 @@ export function Exam({v,update,play,stop,blocked,notes}:Props){
  <div className="row"><b><ClipboardCheck/>识字考试</b><small>满分 100 分</small></div>
  <div className="examIntro">
  <h2>{n?(100%n?n+' 题 · 共 100 分':n+' 题 × '+100/n+' 分'):'先认识几个字吧'}</h2>
- {draft?.units?<p>自定义 · {scope(draft.units)}</p>:<><div className="examKinds">{(['garden','picture','pairs','sound','part','clear','stroke'] as const).map(s=>
+ {draft?.units?<p>自定义 · {scope(draft.units)}</p>:<><div className="examKinds">{(['garden','picture','pairs','sound','part','clear','stroke','daily'] as const).map(s=>
  <span key={s} className={kinds.includes(s)?'ready':''}>{nameOf(s)}{kinds.includes(s)?' ✓':' · 待练'}</span>)}</div>
- <p>已学 {known.length} 字 · 待订正 {num(x=>!!x.wrong)} 字 · 到期 {num(x=>x.overdue&&!x.wrong)} 字</p></>}
+ <p>已学 {known.length} 字 · 日积月累 {num(x=>x.source==='daily')} 题 · 待订正 {num(x=>!!x.wrong)} 项 · 到期 {num(x=>x.overdue&&!x.wrong)} 项</p></>}
  {n?<><p>{draft?'已答 '+draft.questions.filter(q=>q.choice).length+' 题，继续原来的试卷。':'优先考错题，再穿插已学内容。交卷前可以改答案。'}</p>
  <button className="start" onClick={()=>{if(!draft)store(makePaper(v.exams!,v.log??[]));view('paper')}}>{draft?'继续考试':'开始考试'}</button></>:
- <p>标准卷至少需要两个能区分的已学字，也可以自定义课本范围。</p>}
+ <p>标准卷至少需要两道可出的已学题，也可以自定义课本范围。</p>}
  <button className="start submit" onClick={()=>customize(true)}>自定义</button>
  </div>
  <details className="rules"><summary>艾宾浩斯复习计划 · 怎么出题？</summary>
@@ -113,7 +116,7 @@ function Review({report:r,back,notes,audio,submitted}:{submitted:boolean,audio:R
   if(only&&right)return null
   return <article key={i} className={'answerLine '+(right?'':'incorrect')}>
    <small>{i+1}. {nameOf(q.source)} · {q.reason}</small>
-   <div>{q.step!==undefined?c.char+' 的第 '+(q.step+1)+' 笔':q.source==='part'?pieces[c.char].split('').join(' + ')+' = '+c.char:c.word}（{c.pinyin}）</div>
+   {q.daily?<div>{volume(q.daily.unit)} · 第 {unitNumber(q.daily.unit)} 单元 · {q.daily.format} · {q.daily.prompt}</div>:<div>{q.step!==undefined?c.char+' 的第 '+(q.step+1)+' 笔':q.source==='part'?pieces[c.char].split('').join(' + ')+' = '+c.char:c.word}（{c.pinyin}）</div>}
    <div>你的答案 <b>{q.choice}</b>　正确答案 <b>{answer(q)}</b>　{right?'+'+points(r.questions.length,i):'0'} 分</div>
   </article>
  })}
@@ -122,6 +125,9 @@ function Review({report:r,back,notes,audio,submitted}:{submitted:boolean,audio:R
 function Task({q,silent,play,choose}:{q:Question,silent:boolean,play:(id:string)=>void,choose:(ch:string)=>void}){
  const [first,pick]=useState('')
  const c=cards[q.id]
+ if(q.daily)return <><h3>{volume(q.daily.unit)} · 第 {unitNumber(q.daily.unit)} 单元 · {q.daily.format}</h3>
+  <div className="dailyPrompt">{q.daily.prompt}</div>
+  <div className="dailyOptions">{q.options.map(v=><button key={v} aria-pressed={v===q.choice} onClick={()=>choose(v)}>{v}</button>)}</div></>
  if(q.tiles){
   function tap(tile:string){
    if(!first||tile[0]===first[0]){pick(first===tile?'':tile);return}

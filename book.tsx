@@ -1,25 +1,38 @@
+import {DailyStudy} from './DailyStudy'
+import {readings} from './daily'
 import React,{useState} from 'react'
-import {BookOpen,Check,ChevronRight,Volume2,Star} from 'lucide-react'
-import {Match,Picture,type UnitProps} from './practice'
-import chapters from './textbook.json'
-import readings from './wordPinyin.json'
+import {LockKeyhole,Gamepad2,BookOpen,Check,ChevronRight,Volume2,Star} from 'lucide-react'
+import {Handwriting} from './handwriting'
+import {Match,strokes,type UnitProps} from './practice'
+import {chapters,lessons,units,volume,unitNumber,unitIndexOf,isChapter} from './curriculum'
+import lowerPinyin from './lowerPinyin.json'
+import wordReadings from './wordPinyin.json'
 import './book.css'
 import './words.css'
 import {Strokes} from './strokes'
 
-const pronunciation:Record<string,string>=readings
+const pronunciation:Record<string,string>={...wordReadings,...lowerPinyin}
 const cards=chapters.flatMap(l=>l.cards)
+const unitById=Object.fromEntries(chapters.flatMap(l=>l.cards.map(c=>[c.id,l.unit])))
+const sameVolume=(id:string,unit:number)=>volume(unitById[id])===volume(unit)
+const distractors=(id:string)=>shuffle(cards.filter(c=>sameVolume(c.id,unitById[id])))
 const byId=Object.fromEntries(cards.map(c=>[c.id,c]))
-const units=['一','二','三','四','五','六','七','八']
-const lessons=[...chapters,...units.map((n,i)=>({title:'第'+n+'单元',unit:i+1,cards:chapters.filter(l=>l.unit===i+1).flatMap(l=>l.cards)}))]
-const games={picture:'看图识字',pairs:'汉字配对',sound:'拼音配对',part:'偏旁配对',clear:'消消乐',strokes:'笔画笔顺',words:'组词游戏',phonics:'拼音选词'}
-const total=new Set(cards.map(c=>c.char)).size
+const games={sound:'拼音配对',part:'偏旁配对',clear:'消消乐',strokes:'笔画笔顺',dictation:'拼音写字',words:'组词游戏',phonics:'拼音选词'}
 type Quiz={lesson:number,ids:string[],pos:number,choices:string[],wrong:string[],score:number}
 type WordRound=Omit<Quiz,"score">&{missed:string[],solved:boolean}
-export type BookSave={phonics?:WordRound,words?:WordRound,unit?:number,done?:string[],mistakes?:string[],quiz?:Quiz}
+type Sessions={unit?:number,quiz?:Quiz,words?:WordRound,phonics?:WordRound}
+export type BookSave=Sessions&{other?:Sessions,daily?:string[],done?:string[],mistakes?:string[]}
 type Props={boards?:UnitProps['boards'],log:UnitProps['log'],commitGame:UnitProps['commitGame'],onStroke:(id:string)=>void,onRead:(id:string)=>void,book:BookSave,save:(b:BookSave,id?:string,fixed?:boolean)=>void,play:(name:string,next?:string)=>void,silent:boolean}
+export function bookSummary(book:BookSave){
+ const done=new Set(book.done)
+ const list=chapters.filter(l=>volume(l.unit)===volume(book.unit??1))
+ const total=new Set(list.flatMap(l=>l.cards.map(c=>c.char))).size
+ const remaining=list.filter(l=>l.cards.some(c=>!done.has(c.id)))
+ return {mistakes:(book.mistakes??[]).filter(id=>sameVolume(id,book.unit??1)).length,count:new Set(list.flatMap(l=>l.cards.filter(c=>done.has(c.id)).map(c=>c.char))).size,total,finished:list.length-remaining.length,lessons:list.length,next:remaining[0]?.title}
+}
 export function progress(book:BookSave){
- return new Set((book.done??[]).map(id=>byId[id].char)).size+' / '+total+' 字'
+ const {count,total}=bookSummary(book)
+ return count+' / '+total+' 字'
 }
 function shuffle<T,>(input:T[]){
  const a=input.slice()
@@ -28,7 +41,7 @@ function shuffle<T,>(input:T[]){
 }
 function options(id:string,lesson:number){
  const target=byId[id],seen=new Set([target.pinyin])
- const pool=[...shuffle(lessons[lesson]?.cards??[]),...shuffle(cards)]
+ const pool=[...shuffle(lessons[lesson]?.cards??[]),...distractors(id)]
  const choices=[id]
  for(const c of pool){
   if(target.word.includes(c.char)||seen.has(c.pinyin)||choices.some(x=>byId[x].char===c.char))continue
@@ -38,6 +51,7 @@ function options(id:string,lesson:number){
  return shuffle(choices)
 }
 export function Book({boards,log,commitGame,onStroke,onRead,book,save,play,silent}:Props){
+ const [studying,study]=useState(false)
  const [menu,toggle]=useState(false)
  const [active,select]=useState<keyof typeof games>()
  const phonics=active==='phonics'
@@ -47,6 +61,13 @@ export function Book({boards,log,commitGame,onStroke,onRead,book,save,play,silen
  const [stroke,write]=useState('')
  const [result,finish]=useState({score:0,n:0})
  const unit=book.unit??1,done=book.done??[],mistakes=book.mistakes??[],q=book.quiz
+ const review=mistakes.filter(id=>sameVolume(id,unit))
+ function switchBook(n:number){
+  if(volume(unit)===volume(n))return
+  toggle(false)
+  const other={unit,quiz:q,words:book.words,phonics:book.phonics}
+  save({...book,other,unit:book.other?.unit??n,quiz:book.other?.quiz,words:book.other?.words,phonics:book.other?.phonics})
+ }
  const say=(id:string)=>play('book/'+id)
  const title=(i:number)=>i===-1?'课本错字':lessons[i].title
  function open(i:number){choose(i);setScreen('read');point('')}
@@ -72,14 +93,15 @@ export function Book({boards,log,commitGame,onStroke,onRead,book,save,play,silen
   if(next)play('good','book/'+next)
   else{finish({score,n:pos});setScreen('finish');play('bonus')}
  }
- const unitIndex=chapters.length+unit-1
+ const offset=unit>8?8:0
+ const unitIndex=unitIndexOf(unit)
  const unitCards=lessons[unitIndex].cards
  const game=phonics?'phonics':'words'
  const w=book[game]
  function wordOptions(id:string,i:number,bySound=phonics){
   if(!bySound)return options(id,i)
   const choices=[id],seen=new Set([pronunciation[byId[id].word]])
-  for(const c of [...shuffle(lessons[i].cards),...shuffle(cards)]){
+  for(const c of [...shuffle(lessons[i].cards),...distractors(id)]){
    const sound=pronunciation[c.word]
    if(seen.has(sound))continue
    seen.add(sound)
@@ -110,8 +132,8 @@ export function Book({boards,log,commitGame,onStroke,onRead,book,save,play,silen
    <h2>《{title(i)}》{phonics?'选词':'组词'}完成！</h2><p>一次答对 {ids.length-missed.length} / {ids.length} 题</p>
    <div className="wordRecap">{ids.map(k=><button key={k} className={missed.includes(k)?'retryWord':''} onClick={()=>say(k)}>{phonics&&<small>{pronunciation[byId[k].word]}</small>}{byId[k].word}</button>)}</div>
    {missed.length>0&&<button className="continueBook" onClick={()=>startWords(i,missed)}>重练错题（{missed.length}）</button>}
-   <button onClick={()=>startWords(i)}>{i>=chapters.length?'再玩本单元':'再玩本课'}</button>
-   {chapters[i+1]&&<button onClick={()=>startWords(i+1)}>下一课<ChevronRight/></button>}{back}</div>
+   <button onClick={()=>startWords(i)}>{!isChapter(i)?'再玩本单元':'再玩本课'}</button>
+   {isChapter(i)&&isChapter(i+1)&&<button onClick={()=>startWords(i+1)}>下一课<ChevronRight/></button>}{back}</div>
   function pick(k:string){
    if(solved||wrong.includes(k))return
    if(k===id){
@@ -158,19 +180,36 @@ export function Book({boards,log,commitGame,onStroke,onRead,book,save,play,silen
  }
  if(screen==='finish')return <div className="bookFinish"><Star size={86} color="#e5a124" fill="#ffda54"/><h2>{title(lesson)}练完啦！</h2>
  <p>独立认出 {result.score} / {result.n} 字</p>
- {mistakes.length>0&&<button onClick={()=>start(-1,mistakes.slice(0,5))}>复习错字</button>}
- {back}{lesson>=0&&lesson+1<chapters.length&&<button onClick={()=>{save({...book,unit:lessons[lesson+1].unit});open(lesson+1)}}>下一课<ChevronRight/></button>}</div>
- if(stroke)return <><button onClick={()=>write('')}>返回本课</button><Strokes onLearn={onStroke} initial={stroke}/></>
+ {review.length>0&&<button onClick={()=>start(-1,review.slice(0,5))}>复习错字</button>}
+ {back}{lesson>=0&&isChapter(lesson+1)&&<button onClick={()=>{save({...book,unit:lessons[lesson+1].unit});open(lesson+1)}}>下一课<ChevronRight/></button>}</div>
+ if(stroke)return <><button onClick={()=>write('')}>返回本课</button><Strokes onLearn={onStroke} initial={stroke} scope={[...new Set(lessons[lesson].cards.map(c=>c.char))]}/></>
+ if(active==='dictation'){
+  const inLesson=screen==='read'
+  return <Dictation lesson={lessons[inLesson?lesson:unitIndex]} inLesson={inLesson} exit={()=>select(undefined)}/>
+ }
+ if(studying)return <DailyStudy unit={lessons[lesson].unit} done={book.daily??[]} back={()=>study(false)}
+  mark={(id,correct)=>{
+   const learned=new Set(book.daily)
+   if(correct)learned.add(id)
+   else learned.delete(id)
+   save({...book,daily:[...learned]},id,correct)
+  }}/>
  if(screen==='read'){
   const items=lessons[lesson].cards
   return <div className="bookRead"><div className="row">{back}<b>{title(lesson)}</b><small>{items.length} 字</small></div>
+  {title(lesson).startsWith('语文园地')&&<button className="dailyEntry" onClick={()=>study(true)}>
+   <BookOpen/><b>日积月累</b><small>{readings[lessons[lesson].unit-1][0].split(' · ')[0]}</small><ChevronRight/></button>}
   <div className="wordGrid">{items.map(c=><button key={c.id} aria-pressed={focus===c.id} onClick={()=>{point(c.id);onRead(c.id);say(c.id)}}>
   <small>{c.pinyin}</small><strong>{c.char}</strong><span>{c.word}</span>{done.includes(c.id)&&<Check size={16}/>}</button>)}</div>
   {focus&&<button onClick={()=>write(byId[focus].char)}>查看「{byId[focus].char}」笔顺</button>}
+  <div className="lessonPractice">
   {(['words','phonics'] as const).map(key=>{
    const saved=book[key]
    return <button key={key} className="continueBook" onClick={()=>saved?.lesson===lesson&&saved.pos<saved.ids.length?resumeWords(key):startWords(lesson,undefined,key)}>{games[key]}</button>
   })}
+  <button className="continueBook" onClick={()=>write(focus?byId[focus].char:items[0].char)}>笔画笔顺</button>
+  <button className="continueBook" onClick={()=>select('dictation')}>拼音写字</button>
+  </div>
   <button className="start" onClick={()=>q?.lesson===lesson?resume(q):start(lesson,items.map(c=>c.id))}>{q?.lesson===lesson?'继续挑战':'听词挑战'}</button></div>
  }
  if(active&&active!=='words'&&active!=='phonics'){
@@ -178,7 +217,22 @@ export function Book({boards,log,commitGame,onStroke,onRead,book,save,play,silen
   const props={scope,boards,log,commitGame,play}
   return <><div className="row">{back}<b>{title(unitIndex)} · {games[active]}</b></div>
    {active==='strokes'?<Strokes initial={unitCards[0].char} scope={[...new Set(unitCards.map(c=>c.char))]} onLearn={onStroke}/>:
-    active==='picture'?<Picture {...props}/>:<Match {...props} mode={active}/>}</>
+    <Match {...props} mode={active}/>}</>
+ }
+ const completed=new Set(done),pending=new Set(mistakes)
+ function stats(items:typeof cards){
+  const count=items.filter(c=>completed.has(c.id)).length
+  const passed=items.filter(c=>completed.has(c.id)&&!pending.has(c.id)).length
+  return {count,total:items.length,complete:count===items.length,rate:Math.round(100*passed/items.length)}
+ }
+ const unitStats=units.map((_,i)=>stats(lessons[unitIndexOf(offset+i+1)].cards))
+ const current=unitStats[unitNumber(unit)-1]
+ function toggleGames(){
+  if(!current.complete){
+   alert('请先完成第'+units[unitNumber(unit)-1]+'单元所有课的听词挑战，还有 '+(current.total-current.count)+' 个字未完成。')
+   return
+  }
+  toggle(!menu)
  }
  function launch(key:keyof typeof games){
   if(key==='words'||key==='phonics'){
@@ -187,16 +241,52 @@ export function Book({boards,log,commitGame,onStroke,onRead,book,save,play,silen
    else startWords(unitIndex,undefined,key)
   }else select(key)
  }
- return <div className="bookList"><div className="row"><b>一年级上册</b><small>已练 {progress(book)}</small></div>
- <div className="edition">统编语文 · 2024 秋版 · 识字表</div>
+ return <div className="bookList"><div className="row"><div className="volumes">{[1,9].map(n=><button key={n} aria-pressed={offset===n-1} onClick={()=>switchBook(n)}>{volume(n)}</button>)}</div><small>已练 {progress(book)}</small></div>
+ <div className="edition">统编语文 · {offset?'2025 春版':'2024 秋版'} · 识字表</div>
  {q&&<button className="continueBook" onClick={()=>resume(q)}>继续《{title(q.lesson)}》 {q.pos+1}/{q.ids.length}</button>}
- {mistakes.length>0&&<button onClick={()=>start(-1,mistakes.slice(0,5))}>复习错字（{mistakes.length}）</button>}
- <div className="units">{units.map((n,i)=><button key={n} aria-pressed={unit===i+1} onClick={()=>save({...book,unit:i+1})}>{n}单元</button>)}</div>
- <button className="continueBook" aria-expanded={menu} onClick={()=>toggle(!menu)}>识字游戏</button>
- {menu&&<div className="unitGames">{(Object.keys(games) as (keyof typeof games)[]).map(key=>
+ {review.length>0&&<button onClick={()=>start(-1,review.slice(0,5))}>复习错字（{review.length}）</button>}
+ <div className="units">{units.map((n,i)=>{
+  const info=unitStats[i]
+  return <button key={n} aria-label={n+'单元'} className={info.complete?'completed':''} aria-pressed={unit===offset+i+1}
+   onClick={()=>{if(unit!==offset+i+1)toggle(false);save({...book,unit:offset+i+1})}}>
+   <b>{n}单元</b><BookMeter {...info}/>
+  </button>
+ })}</div>
+ <button className="continueBook gameGate" aria-label="识字游戏" aria-expanded={menu&&current.complete} onClick={toggleGames}>
+  {current.complete?<Gamepad2/>:<LockKeyhole size={19}/>}<b>识字游戏</b>
+  <small>{current.complete?menu?'收起游戏':'已解锁 · 7 种玩法':'还差 '+(current.total-current.count)+' 字'}</small>
+ </button>
+ {menu&&current.complete&&<div className="unitGames">{(Object.keys(games) as (keyof typeof games)[]).map(key=>
   <button key={key} onClick={()=>launch(key)}>{games[key]}</button>)}</div>}
- {chapters.map((l,i)=>l.unit===unit&&<button className="lesson" key={i} onClick={()=>open(i)}>
- <span><b>{l.title}</b><small>{l.cards.map(c=>c.char).join(' ')}</small></span>
- <small>{l.cards.filter(c=>done.includes(c.id)).length}/{l.cards.length}</small><ChevronRight size={18}/></button>)}
- <small>多音字分课练习，全册进度按汉字去重。</small></div>
+ <div className="lessonHeader"><b>第{units[unitNumber(unit)-1]}单元</b><span>已完成 {current.count} / {current.total} 字</span></div>
+ {lessons.map((l,i)=>{
+  if(l.unit!==unit||!isChapter(i))return null
+  const info=stats(l.cards)
+  return <button className={'lesson'+(info.complete?' completed':'')} key={i} onClick={()=>open(i)}>
+   <span><b>{l.title}</b>{l.title.startsWith('语文园地')&&<em className="dailyBadge">日积月累</em>}<small>{l.cards.map(c=>c.char).join(' ')}</small></span>
+   <BookMeter {...info}/><ChevronRight size={18}/>
+  </button>
+ })}
+ <small>听词挑战答对即完成，已完成且无待订正错题的字计入合格度。<br/>多音字分课练习，全册进度按汉字去重。</small></div>
+}
+
+function BookMeter({count,total,rate}:{count:number,total:number,rate:number}){
+ return <span className="bookMeter">
+  <span>{count}/{total}</span>
+  <progress aria-label="完成度" value={count} max={total}/>
+  <span>合格度 {rate}%</span>
+ </span>
+}
+
+function Dictation({lesson,inLesson,exit}:{lesson:typeof lessons[number],inLesson:boolean,exit:()=>void}){
+ const [index,advance]=useState(0)
+ const card=lesson.cards[index],count=lesson.cards.length
+ const label=inLesson?'返回本课':'目录'
+ if(!card)return <div className="bookFinish"><h2>写完 {count} 个字啦！</h2>
+  <button onClick={()=>advance(0)}>再写一轮</button><button onClick={exit}>{label}</button></div>
+ return <div className="dictation">
+  <div className="row"><b>{lesson.title} · 拼音写字</b><small>{index+1} / {count}</small></div>
+  <Handwriting key={card.id} char={card.char} back={exit}
+   prompt={{strokeCount:strokes[card.char].length,pinyin:card.pinyin,word:card.word,last:index+1===count,next:()=>advance(index+1),exit:label}}/>
+ </div>
 }

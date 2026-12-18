@@ -1,7 +1,9 @@
+import {completeBook} from './book-test-utils.js'
 import {test,expect} from '@playwright/test'
 test('MatePad 横竖屏首页和旋转续玩',async({browser})=>{
  const p=await browser.newPage({viewport:{width:1173,height:708},hasTouch:true,isMobile:true})
  await p.goto('http://localhost:5173/')
+ await completeBook(p)
  for(const [width,height] of [[1173,708],[768,1113]]){
   await p.setViewportSize({width,height})
   await p.locator('.modes').waitFor()

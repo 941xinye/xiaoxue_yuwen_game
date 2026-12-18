@@ -1,0 +1,33 @@
+.bookRead .dailyEntry,.dailyStudy .dailyMode{
+ display:flex;align-items:center;width:100%;gap:10px;margin:14px 0;
+ padding:14px 18px;border-radius:18px;text-align:left;
+ background:#fff0c8;color:#80521c;box-shadow:0 4px #efd39a
+}
+.dailyEntry small,.dailyMode small{margin-left:auto;font-size:14px;font-weight:500}
+.dailyBadge{display:inline-block;border-radius:10px;padding:2px 7px;margin-left:6px;background:#fff0bd;color:#724617;font:600 12px "Microsoft YaHei",sans-serif}
+.reading,.dailyPrompt{
+ background:linear-gradient(120deg,#fff5d5,#fffaf0);color:#63401b;
+ border:1px solid #efd9a9;border-radius:22px;margin:20px auto;padding:22px 12px;
+ font:600 clamp(21px,4vw,31px)/1.75 KaiTi,"Microsoft YaHei",sans-serif;
+ text-align:center;letter-spacing:.05em;text-wrap:balance
+}
+.reading h2{font:700 clamp(18px,3vw,22px)/1.5 "Microsoft YaHei",sans-serif;color:#93611f;margin:0 0 12px}
+.dailyStudy .dailyMode{background:#e4f4ff;color:#175883;box-shadow:0 4px #bfdbed}
+.dailyMode span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff}
+.dailyStudy .dailyMode:nth-of-type(2){background:#e6f5e2;color:#256545;box-shadow:0 4px #bedfba}
+.dailyStudy .dailyMode:last-child{background:#efeaff;color:#58458f;box-shadow:0 4px #dad0f7}
+.dailyStudy progress{width:100%;height:12px;accent-color:#278153;margin-top:14px}
+.dailyPrompt{font-family:"Microsoft YaHei",sans-serif;letter-spacing:normal;overflow-wrap:anywhere}
+.dailyOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px auto}
+.dailyOptions button{background:white;box-shadow:0 4px #c5dbcf;margin:0;padding:17px 3px;font-size:clamp(19px,3vw,26px)}
+.dailyOptions button:disabled{opacity:.45}
+.dailyOptions button[aria-pressed=true]{opacity:1;background:#1968b5;color:white;box-shadow:0 4px #104e8b}
+@media(max-width:540px){
+ .dailyOptions{grid-template-columns:1fr}
+ .dailyOptions button{padding:12px}
+ .dailyStudy .dailyMode,.bookRead .dailyEntry{padding:12px 9px;gap:5px;font-size:16px}
+ .dailyStudy .row{gap:4px}
+ .dailyStudy .row button,.dailyStudy .row small{font-size:14px;padding:9px 7px}
+ .dailyEntry small{font-size:12px}
+ .reading{font-size:clamp(17px,5vw,23px);padding-inline:6px}
+}

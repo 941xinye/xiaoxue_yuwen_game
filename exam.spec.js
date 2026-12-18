@@ -1,3 +1,4 @@
+import {firstUnit} from './book-test-utils.js'
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
 const garden=JSON.parse(readFileSync('characters.json'))
@@ -23,15 +24,19 @@ test('自定义卷按所选课本单元出题，支持新用户暂存和交卷',
  await click('自定义')
  await expect(p.getByText('开始考试')).toBeDisabled()
  await click('二单元')
- await expect(p.getByText(/出 14 题/)).toBeVisible()
+ await expect(p.getByText(/出 17 题/)).toBeVisible()
  await click('三单元')
  await click('开始考试')
  const {questions}= (await state(p)).exams.draft
  expect(questions).toHaveLength(20)
  const allowed=textbook.filter(c=>[2,3].includes(c.unit)).map(c=>c.char)
- expect(new Set(questions.map(q=>byId[q.id].unit))).toEqual(new Set([2,3]))
- expect(new Set(questions.map(q=>byId[q.id].char)).size).toBe(20)
- for(const q of questions)expect(q.options.every(ch=>allowed.includes(ch))).toBeTruthy()
+ const literacy=questions.filter(q=>!q.daily)
+ const tasks=questions.filter(q=>q.daily)
+ expect(tasks.map(q=>q.daily.format).sort()).toEqual(['选词填空','选词填句','拼音选词'].sort())
+ for(const q of tasks)expect([2,3]).toContain(q.daily.unit)
+ expect(new Set(literacy.map(q=>byId[q.id].unit))).toEqual(new Set([2,3]))
+ expect(new Set(literacy.map(q=>byId[q.id].char)).size).toBe(17)
+ for(const q of literacy)expect(q.options.every(ch=>allowed.includes(ch))).toBeTruthy()
  await click('暂存退出')
  await click('自定义')
  await click('一单元')
@@ -48,6 +53,7 @@ test('自定义卷按所选课本单元出题，支持新用户暂存和交卷',
  expect(Object.keys(exams.memory)).toHaveLength(20)
 })
 async function solve(p,q){
+ if(q.daily)return p.locator(".dailyOptions button").nth(q.options.indexOf(q.daily.answer)).click()
  const char=byId[q.id].char
  if(q.tiles){
   for(const t of ['i'+char,'c'+char])await p.locator('.examTiles button').nth(q.tiles.indexOf(t)).click()
@@ -166,7 +172,7 @@ test('七类同卷、笔顺错题订正及消消乐重选',async({page:p})=>{
  const click=t=>p.getByText(t,{exact:true}).click()
  const byChar=char=>Object.values(byId).find(c=>c.char===char).id
  const cards=str=>Array.from(str,byChar)
- const source={done:[0],dates:{},extra:{wins:['picture1','pairs2']},
+ const source={done:[0],dates:{},book:{done:firstUnit},extra:{wins:['picture1','pairs2']},
  boards:{part:{combine:true,gone:cards('秋明好林')},sound:{gone:cards('猫狗兔鱼')},clear:{gone:cards('足手耳目口')}}}
  await setup(p,source)
  await click('回首页');await click('同步课本');await click('识字游戏');await click('笔画笔顺')
@@ -175,7 +181,7 @@ test('七类同卷、笔顺错题订正及消消乐重选',async({page:p})=>{
  await expect(p.locator('.examKinds .ready')).toHaveCount(7)
  await click('开始考试')
  const qs=(await state(p)).exams.draft.questions
- expect(new Set(qs.map(q=>q.source)).size).toBe(7)
+ expect(new Set(qs.map(q=>q.source==='book'?'garden':q.source)).size).toBe(7)
  let step
  for(const [i,q] of qs.entries()){
   if(q.source==='stroke'){

@@ -1,10 +1,11 @@
+import {daily,dailyById,formats} from './daily'
 import chars from './characters.json'
-import lessons from './textbook.json'
+import {chapters as lessons} from './curriculum'
 import type {Save} from './main'
 import {cards,mix,pieces,record,strokes,labels,type Source,type Log} from './practice'
 
 type Entry={source:Source,id:string,level:number,due:number}
-export type Question={tiles?:string[],step?:number,part?:boolean,pair?:boolean,source:Source,id:string,options:string[],choice?:string,reason:'错题'|'到期'|'巩固'}
+export type Question={daily?:{format:string,prompt:string,answer:string,unit:number},tiles?:string[],step?:number,part?:boolean,pair?:boolean,source:Source,id:string,options:string[],choice?:string,reason:'错题'|'到期'|'巩固'}
 type Paper={questions:Question[],index:number,started:number,units?:number[]}
 export type Report=Paper&{time:number,score:number}
 export type Exams={memory:Record<string,Entry>,draft?:Paper,history:Report[]}
@@ -12,6 +13,7 @@ export type Exams={memory:Record<string,Entry>,draft?:Paper,history:Report[]}
 export const kind=(s:Source)=>s==='book'?'garden':s
 export const nameOf=(s:Source)=>s==='part'?'偏旁配对':labels[kind(s)]
 export function answer(q:Question){
+ if(q.daily)return q.daily.answer
  const c=cards[q.id]
  if(q.step!==undefined)return strokes[c.char][q.step]
  if(q.part)return pieces[c.char][1]
@@ -24,7 +26,7 @@ const intervals=[1,2,4,7,15,30]
 const key=(source:Source,id:string)=>source+':'+id
 export const itemCount=(n:number)=>[20,10,5,4,2].find(size=>size<=n)??0
 export function learn(exams:Exams,source:Source,id:string,when=Date.now()){
- if(!cards[id])return
+ if(!cards[id]&&!dailyById[id])return
  const k=key(source,id)
  exams.memory[k]??={source,id,level:0,due:when+day}
 }
@@ -36,6 +38,7 @@ export function collect(v:Save){
  const garden=(i:number)=>learn(e,'garden',chars[i].id,v.exams?firstSeen:Date.parse(v.dates[i]?.slice(-1)[0]??'')||0)
  Object.keys(v.dates).forEach(i=>garden(Number(i)))
  v.done.forEach(l=>chars.forEach((c,i)=>{if(c.level===l+1)garden(i)}))
+ for(const id of v.book?.daily??[])learn(e,'daily',id,firstSeen)
  for(const id of v.book?.done??[])learn(e,'book','book/'+id,firstSeen)
  for(const source of ['picture','pairs'] as const){
   for(const i of v.extra?.[source]?.matched??[])learn(e,source,chars[i].id)
@@ -73,6 +76,10 @@ export function pool(exams:Exams,log:Log,now=Date.now()){
    (!['garden','book'].includes(e.source)||!c.word.includes(ch)))
   return {...e,char:c.char,distractors,wrong:errors.get(key(e.source,e.id))??0,overdue:e.due<=now}
  }).filter(e=>e.distractors.length>=(e.source==='clear'?2:1)&&(e.source!=='part'||pieces[e.char]))
+ for(const e of Object.values(exams.memory)){
+  const d=dailyById[e.id]
+  if(d)items.push({...e,char:e.id,distractors:d.options.filter(x=>x!==d.answer),wrong:errors.get(key(e.source,e.id))??0,overdue:e.due<=now})
+ }
  const kinds=new Set(items.map(e=>kind(e.source)))
  const size=Math.max(kinds.size,itemCount(new Set(items.map(e=>e.char)).size))
  return {items,known,kinds:[...kinds],size:size>=2?size:0}
@@ -101,6 +108,7 @@ export function makePaper(exams:Exams,log:Log,now=Date.now()):Paper{
  }
  for(const e of selected){
   const q:Question={source:e.source,id:e.id,reason:e.wrong?'错题':e.overdue?'到期':'巩固',options:[]}
+  if(e.source==='daily')q.daily=snapshot(e.id)
   if(e.source==='part')q.part=true
   if(e.source==='stroke'){
    const prior=log.find(m=>m.source==='stroke'&&m.id===e.id&&!m.fixed)
@@ -125,17 +133,27 @@ export function makePaper(exams:Exams,log:Log,now=Date.now()):Paper{
  return {questions,index:0,started:now}
 }
 
+function snapshot(id:string){
+ const {format,prompt,answer,unit}=dailyById[id]
+ return {format,prompt,answer,unit}
+}
 export const bookUnits=[...new Set(lessons.map(l=>l.unit))]
 export function unitPool(units:number[]){
  const groups=units.map(unit=>lessons.filter(l=>l.unit===unit).flatMap(l=>l.cards.map(c=>'book/'+c.id)))
  const chars=[...new Set(groups.flat().map(id=>cards[id].char))]
- return {groups,chars,size:Math.min(20,chars.length)}
+ return {groups,chars,size:Math.min(20,chars.length+(units.length?formats.length:0))}
 }
 export function makeUnitPaper(units:number[]):Paper{
  const {groups,chars,size}=unitPool(units)
  const queues=mix(groups.map(ids=>mix(ids)))
  const used=new Set<string>()
  const questions:Question[]=[]
+ const order=mix(units)
+ if(order.length)formats.forEach((format,i)=>{
+  const unit=order[i%order.length]
+  const d=mix(daily.filter(x=>x.unit===unit&&x.format===format))[0]
+  questions.push({source:'daily',id:d.id,daily:snapshot(d.id),reason:'巩固',options:mix([d.answer,...mix(d.options.filter(x=>x!==d.answer)).slice(0,2)])})
+ })
  // Take turns across units, skipping characters already tested in another unit.
  while(questions.length<size){
   for(const queue of queues){
@@ -157,12 +175,17 @@ export function submit(v:Save,now=Date.now()):Partial<Save>{
  if(!draft.questions.length||draft.questions.some(q=>!q.choice))throw new Error('请完成全部题目')
  const memory={...e.memory}
  let log=v.log??[],score=0
+ const dailyDone=new Set(v.book?.daily)
  const bookErrors=new Set(v.book?.mistakes??[])
  for(const [i,q] of draft.questions.entries()){
   const {source,id}=q,k=key(source,id),old=memory[k]
   const right=q.choice===answer(q)
   if(right)score+=points(draft.questions.length,i)
   log=record(log,source,id,right,!right,q.step)
+  if(source==='daily'){
+   if(right)dailyDone.add(id)
+   else dailyDone.delete(id)
+  }
   if(source==='book'){
    if(right)bookErrors.delete(id.slice(5))
    else bookErrors.add(id.slice(5))
@@ -174,5 +197,5 @@ export function submit(v:Save,now=Date.now()):Partial<Save>{
   }
  }
  const report={...draft,time:now,score}
- return {exams:{memory,history:[report,...e.history]},log,book:{...v.book,mistakes:[...bookErrors]}}
+ return {exams:{memory,history:[report,...e.history]},log,book:{...v.book,daily:[...dailyDone],mistakes:[...bookErrors]}}
 }

@@ -1,3 +1,4 @@
+import {completeBook} from './book-test-utils.js'
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
 const read=f=>JSON.parse(readFileSync(f))
@@ -14,8 +15,10 @@ test('全部字的笔画轮廓、轨迹、拆解名称完整',()=>{
  }
 })
 test('三种配对、错题重练、订正归档与存档',async({page:p})=>{
+ test.setTimeout(65000)
  await p.setViewportSize({width:360,height:780})
  await p.goto('/')
+ await completeBook(p)
  const click=t=>p.getByText(t,{exact:true}).click()
  const save=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('rabbit-garden-v1')))
  for(const [mode,title] of Object.entries({sound:'拼音配对',part:'偏旁配对',clear:'消消乐'})){
@@ -47,6 +50,7 @@ test('三种配对、错题重练、订正归档与存档',async({page:p})=>{
 test('笔顺逐笔播放、暂停、选字、课本内返回',async({page:p})=>{
  await p.setViewportSize({width:360,height:780})
  await p.goto('/')
+ await completeBook(p)
  const click=t=>p.getByText(t,{exact:true}).click()
  await click('同步课本');await click('识字游戏');await click('笔画笔顺')
  await click('下一步')
@@ -89,7 +93,7 @@ test('旧版课本错题导入，错答记次，独立订正同步清除待复�
 test('新版合字、错题订正、旧局切换',async({page:p})=>{
  await p.goto('/')
  await p.evaluate(()=>localStorage.setItem('rabbit-garden-v1',JSON.stringify({done:[0],dates:{},boards:{part:{ids:['hz001']}}})))
- await p.reload()
+ await completeBook(p)
  const click=t=>p.getByText(t,{exact:true}).click()
  await click('同步课本');await click('识字游戏');await click('偏旁配对')
  await click('亻');await click('大');await click('尔')
@@ -102,6 +106,7 @@ test('新版合字、错题订正、旧局切换',async({page:p})=>{
 test('点拼音播放匹配的独立音节',async({page:p})=>{
  await p.addInitScript(()=>{window.Audio=class extends Audio{constructor(){super();this.onplaying=()=>window.heard=this.src}}})
  await p.goto('/')
+ await completeBook(p)
  await p.getByText('同步课本').click();await p.getByText('识字游戏').click()
  await p.getByText('拼音配对',{exact:true}).click()
  const tile=p.locator('.syllable').first()
@@ -112,6 +117,7 @@ test('点拼音播放匹配的独立音节',async({page:p})=>{
 test('手写、撤销、显隐、重写、返回笔顺',async({page:p})=>{
  await p.setViewportSize({width:768,height:1100})
  await p.goto('/')
+ await completeBook(p)
  const click=t=>p.getByText(t,{exact:true}).click()
  await click('同步课本');await click('识字游戏');await click('笔画笔顺')
  await click('手写练习')

@@ -1,0 +1,17 @@
+.stage:has(.workbooks){margin-top:14px;padding-block:18px}
+.workbooks{overflow-wrap:anywhere}
+.workbooks .row{display:flex;flex-wrap:wrap;justify-content:space-between}
+.stage .workbooks h2{margin:12px 0}
+.workbooks select,.workbooks input,.workbooks textarea{display:block;width:100%;margin:12px auto;padding:12px;border:2px solid #c5dfcb;border-radius:14px;color:#245a49;background:white;font:inherit;font-size:17px}
+.workbooks textarea{text-align:left;font-family:monospace}
+.workbooks .units{margin:14px auto}
+.workbooks .units button{font-size:15px;padding:11px}
+.workbooks button[aria-pressed=true],.workbooks .primary{background:#246c56;color:white}
+.workbooks .sheet{display:flex;width:100%;margin:10px 0;border-radius:16px;background:#eaf6de;min-height:58px;text-align:left}
+.workbooks .sheet small{margin-left:auto;white-space:nowrap}
+.workbooks [role=alert]{color:#a23619}
+.workbooks .writePrompt{white-space:pre-wrap;max-width:100%}
+@media(max-width:420px){body main .gardenPanel .modes.homeMenu button{font-size:14px}}
+.workbooks .units button{margin:0;padding-inline:2px}
+.workbooks .hand .row{justify-content:center}
+.workbooks .hand .writePrompt{font-size:clamp(22px,5vw,30px)}

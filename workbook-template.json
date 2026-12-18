@@ -1,0 +1,14 @@
+{
+  "title": "示例 · 一年级上",
+  "sheets": [
+    {
+      "unit": "第一单元",
+      "title": "天地人",
+      "questions": [
+        {"prompt": "tiān　蓝□", "answer": "天"},
+        {"prompt": "选出“人”的读音", "choices": ["rén", "rì"], "answer": "rén"},
+        {"prompt": "写词语　dà dì", "answer": "大地"}
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 .units button,.wordGrid button{margin:0;padding:12px 0;font-size:16px;border-radius:16px}
 .units [aria-pressed=true],.continueBook{background:#397953;color:white}
 .stage .lesson{width:100%;margin:0 0 10px;border-radius:16px;padding:10px 14px;text-align:left;background:#e9f6df}
-.lesson span{flex:1}
+.lesson>span:first-child{flex:1}
 .lesson small{display:block;font-size:15px;font-weight:400;margin-top:4px;color:#496b50}
 .bookList>small{font-size:13px}
 .wordGrid button{position:relative;flex-direction:column;gap:1px;border:2px solid #f0e9d4;background:white}
@@ -32,7 +32,7 @@
  .wordGrid strong{font-size:38px}
 }
 
-body main .gardenPanel .modes.homeMenu{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+body main .gardenPanel .modes.homeMenu{grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
 body main .gardenPanel .modes.homeMenu button{grid-column:auto;min-height:64px;font-size:clamp(16px,2vw,22px)}
 .unitGames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px auto 20px}
 .unitGames button{margin:0;padding:12px 0;background:#d8f4e8;color:#186248;box-shadow:0 4px #a1d9bf}
@@ -40,4 +40,60 @@ body main .gardenPanel .modes.homeMenu button{grid-column:auto;min-height:64px;f
 @media(max-width:600px){
  .unitGames{grid-template-columns:1fr 1fr}
  body main .gardenPanel .modes.homeMenu button{flex-direction:column;padding:6px 0}
+}
+
+.bookList .units button{display:flex;flex-direction:column;gap:4px;margin:0;padding:9px 3px}
+.bookList .completed{background:#1968b5;color:white;box-shadow:0 4px #104e8b}
+.bookList .completed small{color:white}
+.units [aria-pressed=true]{outline:2px solid #285440;outline-offset:1px}
+.units .completed[aria-pressed=true]{outline-color:#104e8b}
+.bookMeter{display:grid;gap:4px;text-align:center;font-size:clamp(11px,3vw,13px);line-height:1.25;white-space:nowrap}
+.units .bookMeter{width:96%}
+.lesson .bookMeter{width:82px}
+.bookMeter progress{width:100%;height:7px;border:none;border-radius:8px;overflow:hidden;background:#c9ded1;accent-color:#278153}
+.bookMeter progress::-webkit-progress-bar{background:#c9ded1}
+.bookMeter progress::-webkit-progress-value{background:#278153;border-radius:8px}
+.completed progress::-webkit-progress-value,.units [aria-pressed=true] progress::-webkit-progress-value{background:#ffdc72}
+.units [aria-pressed=true] progress::-webkit-progress-bar{background:#ffffff42}
+@media(max-width:390px){
+ .bookList .units{column-gap:5px}
+ .bookList .units button{padding-inline:0}
+ .bookMeter{font-size:11px}
+ .lesson .bookMeter{width:70px}
+}
+
+.lessonPractice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.lessonPractice button.continueBook{padding:12px 0;margin:0;font-size:clamp(14px,4vw,17px)}
+
+@media(max-width:480px){.lessonPractice{grid-template-columns:1fr 1fr}}
+.dictation .hand{margin-top:14px}
+.dictation .writePrompt{font-size:32px;color:#1968b5}
+.writeSample{font: bold 54px KaiTi,serif;vertical-align:middle;color:#1968b5}
+.dictation .paper{width:min(100%,43vh,410px)}
+
+.bookList .gameGate{margin:0;width:100%;border-radius:16px;gap:9px;background:#256a51;padding:13px 16px}
+.gameGate small{margin-left:auto;font-size:14px;font-weight:500}
+.bookList .gameGate:has(.lucide-lock-keyhole){background:#e1edf6;color:#2e536d;box-shadow:0 4px #c9dfef}
+.lessonHeader{display:flex;align-items:center;justify-content:space-between;margin:22px 3px 12px;font-size:18px}
+.lessonHeader span{font-size:14px;color:#526e60}
+.bookList .lesson{margin:0 0 13px;gap:9px;min-height:72px}
+.bookList .lesson:not(.completed){background:#edf7e7;box-shadow:0 3px #d4e7c8}
+.bookList .lesson small{line-height:1.55}
+.bookList .units button{gap:7px;padding-block:11px}
+.bookMeter progress{appearance:none}
+.unitGames button:last-child{grid-column:span 2}
+@media(min-width:900px){.bookList .units{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:400px){
+ .bookList .lesson{gap:4px;padding-inline:9px}
+ .bookList .lesson b{font-size:16px}
+ .dailyBadge{font-size:11px;margin-left:3px;padding:3px 5px}
+}
+
+.volumes{display:inline-flex;background:#e2eedb;padding:4px;border-radius:16px}
+.volumes button{margin:0;padding:10px 14px;border-radius:13px;font-size:16px;background:transparent;box-shadow:none}
+.volumes [aria-pressed=true]{background:#21694e;color:white;box-shadow:0 2px #134d37}
+@media(max-width:560px){
+ .bookList>.row{flex-wrap:wrap;justify-content:center;gap:8px}
+ .volumes button{padding:10px 12px;font-size:15px}
+ .edition{text-align:center}
 }

@@ -1,3 +1,5 @@
+import {Workbooks,type WorkbookProgress} from './Workbooks'
+import {volume} from './curriculum'
 import {GameContext,type Game} from './gift'
 import {Mole} from './mole'
 import {Flip} from './flip'
@@ -14,7 +16,7 @@ import {Exam} from './exam'
 import {collect,learn,type Exams} from './assessment'
 import {Notebook,record,type Boards,type Log} from './practice'
 import {Strokes} from './strokes'
-import {Book,progress,type BookSave} from './book'
+import {Book,bookSummary,progress,type BookSave} from './book'
 
 import {Pic,titles,type Extras} from './extras'
 
@@ -24,7 +26,7 @@ const group=(l:number)=>chars.flatMap((c,i)=>c.level===l+1?[i]:[])
 function shuffle(a:number[]){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function question(i:number){return {i,options:shuffle([i,...shuffle(group(chars[i].level-1).filter(j=>j!==i)).slice(0,2)])}}
 function round(l:number,ids=group(l),review=false){return {l,review,learn:!review,pos:0,qs:shuffle(ids).map(question),wrong:[] as number[],score:0}}
-export type Save={exams?:Exams,log?:Log,boards?:Boards,book?:BookSave,extra?:Extras,done:number[],dates:Record<number,string[]>,session?:ReturnType<typeof round>,last?:string,mute?:boolean}
+export type Save={workbooks?:WorkbookProgress,exams?:Exams,log?:Log,boards?:Boards,book?:BookSave,extra?:Extras,done:number[],dates:Record<number,string[]>,session?:ReturnType<typeof round>,last?:string,mute?:boolean}
 const blank:Save={done:[],dates:{}}
 let temporary=false
 function read(key:string):Save{try{
@@ -35,7 +37,7 @@ function read(key:string):Save{try{
   if(v.session?.wrong.length)v.log=record(v.log,'garden',chars[v.session.qs[v.session.pos].i].id)
  }
  collect(v);return v
-}catch{temporary=true;return {...blank,exams:{memory:{},history:[]}}}}
+}catch{temporary=true;return {...blank,workbooks:undefined,exams:{memory:{},history:[]}}}}
 const player=new Audio()
 window.addEventListener('gardenpause',()=>player.pause())
 function Root(){
@@ -54,7 +56,7 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
   gift?.querySelector('summary')?.focus({preventScroll:true})
   gift?.scrollIntoView({block:'center'})
  },[game])
- const [page,go]=useState<'home'|'game'|'win'|'parents'|'book'|'notes'|'exam'|'profiles'|'strokes'>('home')
+ const [page,go]=useState<'workbooks'|'home'|'game'|'win'|'parents'|'book'|'notes'|'exam'|'profiles'|'strokes'>('home')
  const [letter,setLetter]=useState('水')
  const log=save.log??[]
  function onStroke(id:string){learn(save.exams!,'stroke',id);update({})}
@@ -120,13 +122,21 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  <button className="examEntry" onClick={()=>go('exam')}><ClipboardCheck/>识字考试{save.exams?.draft&&<i/>}</button>
  <button className="bookEntry" onClick={()=>go('book')}><BookOpen/>同步课本{save.book?.quiz&&<i/>}</button>
  <button onClick={()=>go('notes')}><NotebookPen/>错题集{log.some(m=>!m.fixed)&&<i/>}</button>
- </nav></section></>:
+ <button onClick={()=>go('workbooks')}><PenLine/>习题册</button>
+ </nav><LearningReport save={save}/></section></>:
  <GameContext.Provider value={switchGame}>
  {game&&(game==='mole'||game==='trail')&&(save.mute||blocked)&&<button onClick={()=>{update({mute:false});block(false)}}>开启声音后点“再听一次”</button>}
  {game==='flip'?<Flip play={play}/>:game==='trail'?<WordTrail play={play}/>:game==='sling'?<Sling play={play}/>:game==='mole'?<Mole play={play}/>:null}
  <section ref={stage} className="panel stage" style={game?{display:'none'}:undefined}>
- {page==='profiles'?<Profiles directory={directory} apply={d=>{home();change(d)}}/>:page==='exam'?<Exam v={save} update={update} play={play} stop={()=>{player.pause();player.onended=null}} blocked={blocked} notes={()=>go('notes')}/>:page==='strokes'?<Strokes onLearn={onStroke} initial={letter}/>:page==='notes'?<Notebook log={log} silent={!!save.mute||blocked} play={play} save={(next,m)=>{
+ {page==='workbooks'?<Workbooks progress={save.workbooks??{}} save={workbooks=>update({workbooks})}/>:page==='profiles'?<Profiles directory={directory} apply={d=>{home();change(d)}}/>:page==='exam'?<Exam v={save} update={update} play={play} stop={()=>{player.pause();player.onended=null}} blocked={blocked} notes={()=>go('notes')}/>:page==='strokes'?<Strokes onLearn={onStroke} initial={letter}/>:page==='notes'?<Notebook log={log} silent={!!save.mute||blocked} play={play} save={(next,m)=>{
  const id=m.id.slice(5),book=save.book??{},fixed=next[0].fixed
+ if(m.source==='daily'){
+  const daily=new Set(book.daily)
+  if(fixed)daily.add(m.id)
+  else daily.delete(m.id)
+  update({log:next,book:{...book,daily:[...daily]}})
+  return
+ }
  const dates={...save.dates}
  if(m.source==='garden'&&fixed)dates[chars.findIndex(c=>c.id===m.id)]=[today]
  update({log:next,dates,book:m.source==='book'?{...book,mistakes:fixed?(book.mistakes??[]).filter(x=>x!==id):[...new Set([...(book.mistakes??[]),id])]}:save.book})
@@ -134,13 +144,13 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  page==='book'?<Book boards={save.boards} log={log} commitGame={(log,mode,id,board)=>{
   if(id)learn(save.exams!,mode,id)
   update({log,boards:board?{...save.boards,[mode]:board}:save.boards})
- }} onStroke={onStroke} onRead={id=>{learn(save.exams!,'book','book/'+id);update({})}} book={save.book??{}} save={(book,id,fixed)=>update({book,log:id?record(log,'book','book/'+id,fixed):log})} play={play} silent={!!save.mute||blocked}/>:
+ }} onStroke={onStroke} onRead={id=>{learn(save.exams!,'book','book/'+id);update({})}} book={save.book??{}} save={(book,id,fixed)=>update({book,log:id?.startsWith('daily/')?record(log,'daily',id,fixed):id?record(log,'book','book/'+id,fixed):log})} play={play} silent={!!save.mute||blocked}/>:
  page==='parents'?<><h2>学习记录</h2><button onClick={()=>go('profiles')}><UserRound/>切换用户</button><p>{save.last||'完成第一轮后，在这里查看记录。'}</p>
  <p>已开花 {save.done.length} 朵　跨天复认 {Object.values(save.dates).filter(d=>d.length>=2).length} 字</p>
- <button onClick={()=>go('book')}>一上已练 {progress(save.book??{})} · 错字 {save.book?.mistakes?.length??0}</button>
+ <button onClick={()=>go('book')}>{(save.book?.unit??1)>8?'一下':'一上'}已练 {progress(save.book??{})} · 错字 {bookSummary(save.book??{}).mistakes}</button>
  <button onClick={()=>go('exam')}>考试记录 · {save.exams?.history.length??0} 次</button>
  <h3>今天可以复习</h3><div>{due.map(i=><button key={i} onClick={()=>play(chars[i].id+'learn')}>{chars[i].char}</button>)}{!due.length&&'暂无待练字'}</div>
- <p>仅保存在本机浏览器。静音时按拼音或字形跟练。</p><button onClick={()=>{if(confirm('仅清除「'+who+'」的学习进度、考试记录和花朵？')&&confirm('清除后无法恢复，确定吗？')){update({...blank,exams:undefined,log:[],boards:undefined,book:undefined,extra:undefined,session:undefined,last:undefined,mute:false});home()}}}><RotateCcw/> 清空进度</button></>:
+ <p>仅保存在本机浏览器。静音时按拼音或字形跟练。</p><button onClick={()=>{if(confirm('仅清除「'+who+'」的学习进度、考试记录和花朵？')&&confirm('清除后无法恢复，确定吗？')){update({...blank,workbooks:undefined,exams:undefined,log:[],boards:undefined,book:undefined,extra:undefined,session:undefined,last:undefined,mute:false});home()}}}><RotateCcw/> 清空进度</button></>:
  page==='win'?<>{result.review?<div className="coach"><Bunny mode="happy"/></div>:<Watering level={result.l}/>} <h2>{result.review?'复习完成！':flowers[result.l]+(result.fresh?'开啦！':'又喝到水啦！')}</h2>
  <p>独立认出 {result.score} / {result.count} 个字</p><button className="start" onClick={home}>回首页</button></>:
  s&&q&&<><div className="row"><b>{s.review?'错字复习':titles[s.l]}</b><span>{s.pos+1} / {s.qs.length}</span></div>
@@ -157,3 +167,28 @@ function App({directory,change}:{directory:Directory,change:(d:Directory)=>void}
  </main>
 }
 createRoot(document.getElementById('root')!).render(<Root/>)
+
+function LearningReport({save}:{save:Save}){
+ const book=bookSummary(save.book??{})
+ const history=save.exams?.history??[],recent=history.slice(0,3)
+ const pending=(save.log??[]).filter(m=>!m.fixed).length
+ const percent=book.count===book.total?100:Math.floor(book.count*100/book.total)
+ return <section className="learningReport">
+  <div>
+   <h3><BookOpen size={19}/>课本学习进度</h3>
+   <small>{volume(save.book?.unit??1)}</small>
+   <div className="reportCounts"><span>{book.count} / {book.total} 字</span><strong>{percent}%</strong></div>
+   <progress aria-label="全册识字进度" value={book.count} max={book.total}/>
+  </div>
+  <div>
+   <h3><ClipboardCheck size={19}/>近 3 次考试成绩</h3>
+   {recent.length?<div className="recentScores">{recent.map((r,i)=>
+    <div key={r.time}><small>第 {history.length-i} 次</small><strong>{r.score} 分</strong></div>)}</div>:<span>首次交卷后，这里会显示成绩。</span>}
+  </div>
+  <div>
+   <h3><NotebookPen size={19}/>学习报告</h3>
+   <div>已完成 {book.finished} / {book.lessons} 课 · 待订正 {pending} 题</div>
+   <span>{pending?'建议先去错题集订正。':book.next?'接下来练习《'+book.next+'》。':'全册已完成，试试识字考试吧！'}</span>
+  </div>
+ </section>
+}

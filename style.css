@@ -72,3 +72,31 @@ h1{font-size:12vw}.copy p{font-size:16px;margin:14px 0 0}.copy{position:static;p
  @keyframes shine{0%{transform:scale(0) rotate(-45deg)}48%{transform:scale(1.3)}100%{transform:scale(.72)}}
 }
 @media(max-height:690px){.stage:has(.coach,.watering){padding-block:12px}.choices{margin:12px auto}.coach{width:70px}}
+
+.learningReport{display:grid;margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left;font-size:15px;line-height:1.55}
+.learningReport>div{padding:14px 16px;border-radius:18px;background:#eaf7e3}
+.learningReport>div:nth-child(2){background:#e7f5ff;color:#255d87}
+.learningReport>div:last-child{background:#f2ecff;color:#5a4686}
+.learningReport h3{display:flex;gap:7px;align-items:center;margin:0 0 7px;font-size:17px}
+.reportCounts,.recentScores{display:flex;justify-content:space-between}
+.recentScores>div{flex:1;text-align:center}
+.recentScores strong{display:block;font-size:18px}
+.learningReport progress{width:100%;height:10px;accent-color:#338450}
+@media(max-width:900px){
+ .learningReport{grid-template-columns:1fr 1fr;gap:9px}
+ .learningReport>div:last-child{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .learningReport{grid-template-columns:1fr;font-size:14px}
+ .learningReport>div{padding:10px 14px}
+ .learningReport h3{margin-bottom:4px;font-size:16px}
+}
+
+.learningReport>div{border:1px solid #ffffffb0;box-shadow:inset 0 2px 0 #ffffff72;padding-block:18px}
+.learningReport h3{font-size:18px;margin-bottom:10px}
+.learningReport progress{appearance:none;border:0;border-radius:10px;overflow:hidden;margin-top:9px}
+.learningReport progress::-webkit-progress-bar{background:#cbe2c4}
+.learningReport progress::-webkit-progress-value{background:#34865a;border-radius:10px}
+.recentScores strong{font-size:21px}
+.recentScores>div+div{border-left:1px solid #c3ddf0}
+@media(max-width:560px){.learningReport>div{padding-block:12px}.learningReport h3{font-size:16px;margin-bottom:6px}}

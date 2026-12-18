@@ -1,0 +1,2732 @@
+[
+ {
+  "title": "春夏秋冬",
+  "unit": 9,
+  "cards": [
+   {
+    "id": "b1_1",
+    "char": "霜",
+    "word": "白霜",
+    "pinyin": "shuāng"
+   },
+   {
+    "id": "b1_2",
+    "char": "吹",
+    "word": "吹气",
+    "pinyin": "chuī"
+   },
+   {
+    "id": "b1_3",
+    "char": "落",
+    "word": "飘落",
+    "pinyin": "luò"
+   },
+   {
+    "id": "b1_4",
+    "char": "降",
+    "word": "降雨",
+    "pinyin": "jiàng"
+   },
+   {
+    "id": "b1_5",
+    "char": "飘",
+    "word": "飘动",
+    "pinyin": "piāo"
+   },
+   {
+    "id": "b1_6",
+    "char": "游",
+    "word": "游水",
+    "pinyin": "yóu"
+   },
+   {
+    "id": "b1_7",
+    "char": "池",
+    "word": "小池",
+    "pinyin": "chí"
+   },
+   {
+    "id": "b1_8",
+    "char": "入",
+    "word": "入口",
+    "pinyin": "rù"
+   }
+  ]
+ },
+ {
+  "title": "姓氏歌",
+  "unit": 9,
+  "cards": [
+   {
+    "id": "b2_1",
+    "char": "氏",
+    "word": "姓氏",
+    "pinyin": "shì"
+   },
+   {
+    "id": "b2_2",
+    "char": "什",
+    "word": "什么",
+    "pinyin": "shén"
+   },
+   {
+    "id": "b2_3",
+    "char": "李",
+    "word": "李子",
+    "pinyin": "lǐ"
+   },
+   {
+    "id": "b2_4",
+    "char": "张",
+    "word": "张开",
+    "pinyin": "zhāng"
+   },
+   {
+    "id": "b2_5",
+    "char": "弓",
+    "word": "弓箭",
+    "pinyin": "gōng"
+   },
+   {
+    "id": "b2_6",
+    "char": "古",
+    "word": "古人",
+    "pinyin": "gǔ"
+   },
+   {
+    "id": "b2_7",
+    "char": "胡",
+    "word": "胡子",
+    "pinyin": "hú"
+   },
+   {
+    "id": "b2_8",
+    "char": "吴",
+    "word": "吴国",
+    "pinyin": "wú"
+   },
+   {
+    "id": "b2_9",
+    "char": "言",
+    "word": "语言",
+    "pinyin": "yán"
+   },
+   {
+    "id": "b2_10",
+    "char": "孙",
+    "word": "子孙",
+    "pinyin": "sūn"
+   }
+  ]
+ },
+ {
+  "title": "小青蛙",
+  "unit": 9,
+  "cards": [
+   {
+    "id": "b3_1",
+    "char": "河",
+    "word": "河水",
+    "pinyin": "hé"
+   },
+   {
+    "id": "b3_2",
+    "char": "晴",
+    "word": "晴天",
+    "pinyin": "qíng"
+   },
+   {
+    "id": "b3_3",
+    "char": "眼",
+    "word": "眼泪",
+    "pinyin": "yǎn"
+   },
+   {
+    "id": "b3_4",
+    "char": "睛",
+    "word": "眼睛",
+    "pinyin": "jīng"
+   },
+   {
+    "id": "b3_5",
+    "char": "保",
+    "word": "保安",
+    "pinyin": "bǎo"
+   },
+   {
+    "id": "b3_6",
+    "char": "护",
+    "word": "护士",
+    "pinyin": "hù"
+   },
+   {
+    "id": "b3_7",
+    "char": "苗",
+    "word": "禾苗",
+    "pinyin": "miáo"
+   },
+   {
+    "id": "b3_8",
+    "char": "吃",
+    "word": "吃饭",
+    "pinyin": "chī"
+   },
+   {
+    "id": "b3_9",
+    "char": "事",
+    "word": "故事",
+    "pinyin": "shì"
+   },
+   {
+    "id": "b3_10",
+    "char": "情",
+    "word": "心情",
+    "pinyin": "qíng"
+   },
+   {
+    "id": "b3_11",
+    "char": "请",
+    "word": "请坐",
+    "pinyin": "qǐng"
+   },
+   {
+    "id": "b3_12",
+    "char": "让",
+    "word": "让路",
+    "pinyin": "ràng"
+   }
+  ]
+ },
+ {
+  "title": "猜字谜",
+  "unit": 9,
+  "cards": [
+   {
+    "id": "b4_1",
+    "char": "猜",
+    "word": "猜谜",
+    "pinyin": "cāi"
+   },
+   {
+    "id": "b4_2",
+    "char": "边",
+    "word": "身边",
+    "pinyin": "biān"
+   },
+   {
+    "id": "b4_3",
+    "char": "凉",
+    "word": "凉水",
+    "pinyin": "liáng"
+   },
+   {
+    "id": "b4_4",
+    "char": "喜",
+    "word": "喜爱",
+    "pinyin": "xǐ"
+   },
+   {
+    "id": "b4_5",
+    "char": "欢",
+    "word": "欢乐",
+    "pinyin": "huān"
+   },
+   {
+    "id": "b4_6",
+    "char": "时",
+    "word": "时间",
+    "pinyin": "shí"
+   },
+   {
+    "id": "b4_7",
+    "char": "怕",
+    "word": "害怕",
+    "pinyin": "pà"
+   },
+   {
+    "id": "b4_8",
+    "char": "攻",
+    "word": "进攻",
+    "pinyin": "gōng"
+   },
+   {
+    "id": "b4_9",
+    "char": "令",
+    "word": "口令",
+    "pinyin": "lìng"
+   },
+   {
+    "id": "b4_10",
+    "char": "感",
+    "word": "感动",
+    "pinyin": "gǎn"
+   },
+   {
+    "id": "b4_11",
+    "char": "动",
+    "word": "动物",
+    "pinyin": "dòng"
+   },
+   {
+    "id": "b4_12",
+    "char": "万",
+    "word": "千万",
+    "pinyin": "wàn"
+   },
+   {
+    "id": "b4_13",
+    "char": "无",
+    "word": "无声",
+    "pinyin": "wú"
+   }
+  ]
+ },
+ {
+  "title": "语文园地一",
+  "unit": 9,
+  "cards": [
+   {
+    "id": "b5_1",
+    "char": "识",
+    "word": "识字",
+    "pinyin": "shí"
+   },
+   {
+    "id": "b5_2",
+    "char": "组",
+    "word": "小组",
+    "pinyin": "zǔ"
+   },
+   {
+    "id": "b5_3",
+    "char": "计",
+    "word": "计划",
+    "pinyin": "jì"
+   },
+   {
+    "id": "b5_4",
+    "char": "算",
+    "word": "算术",
+    "pinyin": "suàn"
+   },
+   {
+    "id": "b5_5",
+    "char": "减",
+    "word": "减法",
+    "pinyin": "jiǎn"
+   },
+   {
+    "id": "b5_6",
+    "char": "式",
+    "word": "方式",
+    "pinyin": "shì"
+   },
+   {
+    "id": "b5_7",
+    "char": "图",
+    "word": "图片",
+    "pinyin": "tú"
+   },
+   {
+    "id": "b5_8",
+    "char": "形",
+    "word": "图形",
+    "pinyin": "xíng"
+   },
+   {
+    "id": "b5_9",
+    "char": "卡",
+    "word": "卡片",
+    "pinyin": "kǎ"
+   },
+   {
+    "id": "b5_10",
+    "char": "合",
+    "word": "合作",
+    "pinyin": "hé"
+   },
+   {
+    "id": "b5_11",
+    "char": "唱",
+    "word": "唱歌",
+    "pinyin": "chàng"
+   },
+   {
+    "id": "b5_12",
+    "char": "团",
+    "word": "团圆",
+    "pinyin": "tuán"
+   }
+  ]
+ },
+ {
+  "title": "热爱中国共产党",
+  "unit": 10,
+  "cards": [
+   {
+    "id": "b6_1",
+    "char": "热",
+    "word": "热水",
+    "pinyin": "rè"
+   },
+   {
+    "id": "b6_2",
+    "char": "爱",
+    "word": "爱心",
+    "pinyin": "ài"
+   },
+   {
+    "id": "b6_3",
+    "char": "共",
+    "word": "共同",
+    "pinyin": "gòng"
+   },
+   {
+    "id": "b6_4",
+    "char": "产",
+    "word": "生产",
+    "pinyin": "chǎn"
+   },
+   {
+    "id": "b6_5",
+    "char": "党",
+    "word": "党员",
+    "pinyin": "dǎng"
+   },
+   {
+    "id": "b6_6",
+    "char": "太",
+    "word": "太阳",
+    "pinyin": "tài"
+   },
+   {
+    "id": "b6_7",
+    "char": "阳",
+    "word": "阳光",
+    "pinyin": "yáng"
+   },
+   {
+    "id": "b6_8",
+    "char": "光",
+    "word": "月光",
+    "pinyin": "guāng"
+   },
+   {
+    "id": "b6_9",
+    "char": "怀",
+    "word": "怀里",
+    "pinyin": "huái"
+   },
+   {
+    "id": "b6_10",
+    "char": "抱",
+    "word": "拥抱",
+    "pinyin": "bào"
+   },
+   {
+    "id": "b6_11",
+    "char": "幸",
+    "word": "幸运",
+    "pinyin": "xìng"
+   },
+   {
+    "id": "b6_12",
+    "char": "福",
+    "word": "祝福",
+    "pinyin": "fú"
+   },
+   {
+    "id": "b6_13",
+    "char": "成",
+    "word": "成长",
+    "pinyin": "chéng"
+   }
+  ]
+ },
+ {
+  "title": "吃水不忘挖井人",
+  "unit": 10,
+  "cards": [
+   {
+    "id": "b7_1",
+    "char": "井",
+    "word": "水井",
+    "pinyin": "jǐng"
+   },
+   {
+    "id": "b7_2",
+    "char": "城",
+    "word": "城市",
+    "pinyin": "chéng"
+   },
+   {
+    "id": "b7_3",
+    "char": "村",
+    "word": "村子",
+    "pinyin": "cūn"
+   },
+   {
+    "id": "b7_4",
+    "char": "毛",
+    "word": "毛笔",
+    "pinyin": "máo"
+   },
+   {
+    "id": "b7_5",
+    "char": "主",
+    "word": "主人",
+    "pinyin": "zhǔ"
+   },
+   {
+    "id": "b7_6",
+    "char": "席",
+    "word": "座席",
+    "pinyin": "xí"
+   },
+   {
+    "id": "b7_7",
+    "char": "住",
+    "word": "住处",
+    "pinyin": "zhù"
+   },
+   {
+    "id": "b7_8",
+    "char": "乡",
+    "word": "家乡",
+    "pinyin": "xiāng"
+   },
+   {
+    "id": "b7_9",
+    "char": "亲",
+    "word": "亲人",
+    "pinyin": "qīn"
+   },
+   {
+    "id": "b7_10",
+    "char": "战",
+    "word": "战斗",
+    "pinyin": "zhàn"
+   },
+   {
+    "id": "b7_11",
+    "char": "士",
+    "word": "士兵",
+    "pinyin": "shì"
+   },
+   {
+    "id": "b7_12",
+    "char": "想",
+    "word": "想法",
+    "pinyin": "xiǎng"
+   },
+   {
+    "id": "b7_13",
+    "char": "念",
+    "word": "思念",
+    "pinyin": "niàn"
+   }
+  ]
+ },
+ {
+  "title": "我多想去看看",
+  "unit": 10,
+  "cards": [
+   {
+    "id": "b8_1",
+    "char": "告",
+    "word": "告诉",
+    "pinyin": "gào"
+   },
+   {
+    "id": "b8_2",
+    "char": "诉",
+    "word": "诉说",
+    "pinyin": "sù"
+   },
+   {
+    "id": "b8_3",
+    "char": "走",
+    "word": "行走",
+    "pinyin": "zǒu"
+   },
+   {
+    "id": "b8_4",
+    "char": "京",
+    "word": "北京",
+    "pinyin": "jīng"
+   },
+   {
+    "id": "b8_5",
+    "char": "座",
+    "word": "座位",
+    "pinyin": "zuò"
+   },
+   {
+    "id": "b8_6",
+    "char": "安",
+    "word": "平安",
+    "pinyin": "ān"
+   },
+   {
+    "id": "b8_7",
+    "char": "广",
+    "word": "广大",
+    "pinyin": "guǎng"
+   },
+   {
+    "id": "b8_8",
+    "char": "场",
+    "word": "操场",
+    "pinyin": "chǎng"
+   },
+   {
+    "id": "b8_9",
+    "char": "非",
+    "word": "非常",
+    "pinyin": "fēi"
+   },
+   {
+    "id": "b8_10",
+    "char": "宽",
+    "word": "宽广",
+    "pinyin": "kuān"
+   },
+   {
+    "id": "b8_11",
+    "char": "丽",
+    "word": "美丽",
+    "pinyin": "lì"
+   },
+   {
+    "id": "b8_12",
+    "char": "洁",
+    "word": "洁白",
+    "pinyin": "jié"
+   }
+  ]
+ },
+ {
+  "title": "语文园地二",
+  "unit": 10,
+  "cards": [
+   {
+    "id": "b9_1",
+    "char": "认",
+    "word": "认真",
+    "pinyin": "rèn"
+   },
+   {
+    "id": "b9_2",
+    "char": "连",
+    "word": "连线",
+    "pinyin": "lián"
+   },
+   {
+    "id": "b9_3",
+    "char": "选",
+    "word": "选择",
+    "pinyin": "xuǎn"
+   },
+   {
+    "id": "b9_4",
+    "char": "圈",
+    "word": "圆圈",
+    "pinyin": "quān"
+   },
+   {
+    "id": "b9_5",
+    "char": "涂",
+    "word": "涂色",
+    "pinyin": "tú"
+   },
+   {
+    "id": "b9_6",
+    "char": "填",
+    "word": "填空",
+    "pinyin": "tián"
+   },
+   {
+    "id": "b9_7",
+    "char": "试",
+    "word": "考试",
+    "pinyin": "shì"
+   },
+   {
+    "id": "b9_8",
+    "char": "练",
+    "word": "练习",
+    "pinyin": "liàn"
+   }
+  ]
+ },
+ {
+  "title": "小公鸡和小鸭子",
+  "unit": 11,
+  "cards": [
+   {
+    "id": "b10_1",
+    "char": "玩",
+    "word": "玩具",
+    "pinyin": "wán"
+   },
+   {
+    "id": "b10_2",
+    "char": "得",
+    "word": "跑得快",
+    "pinyin": "de"
+   },
+   {
+    "id": "b10_3",
+    "char": "急",
+    "word": "着急",
+    "pinyin": "jí"
+   },
+   {
+    "id": "b10_4",
+    "char": "直",
+    "word": "直线",
+    "pinyin": "zhí"
+   },
+   {
+    "id": "b10_5",
+    "char": "哭",
+    "word": "哭泣",
+    "pinyin": "kū"
+   },
+   {
+    "id": "b10_6",
+    "char": "跟",
+    "word": "跟随",
+    "pinyin": "gēn"
+   },
+   {
+    "id": "b10_7",
+    "char": "忽",
+    "word": "忽然",
+    "pinyin": "hū"
+   },
+   {
+    "id": "b10_8",
+    "char": "然",
+    "word": "自然",
+    "pinyin": "rán"
+   },
+   {
+    "id": "b10_9",
+    "char": "听",
+    "word": "听见",
+    "pinyin": "tīng"
+   },
+   {
+    "id": "b10_10",
+    "char": "喊",
+    "word": "呼喊",
+    "pinyin": "hǎn"
+   },
+   {
+    "id": "b10_11",
+    "char": "快",
+    "word": "快乐",
+    "pinyin": "kuài"
+   },
+   {
+    "id": "b10_12",
+    "char": "己",
+    "word": "自己",
+    "pinyin": "jǐ"
+   },
+   {
+    "id": "b10_13",
+    "char": "背",
+    "word": "后背",
+    "pinyin": "bèi"
+   }
+  ]
+ },
+ {
+  "title": "树和喜鹊",
+  "unit": 11,
+  "cards": [
+   {
+    "id": "b11_1",
+    "char": "只",
+    "word": "一只",
+    "pinyin": "zhī"
+   },
+   {
+    "id": "b11_2",
+    "char": "很",
+    "word": "很好",
+    "pinyin": "hěn"
+   },
+   {
+    "id": "b11_3",
+    "char": "孤",
+    "word": "孤独",
+    "pinyin": "gū"
+   },
+   {
+    "id": "b11_4",
+    "char": "单",
+    "word": "单个",
+    "pinyin": "dān"
+   },
+   {
+    "id": "b11_5",
+    "char": "种",
+    "word": "种树",
+    "pinyin": "zhòng"
+   },
+   {
+    "id": "b11_6",
+    "char": "每",
+    "word": "每天",
+    "pinyin": "měi"
+   },
+   {
+    "id": "b11_7",
+    "char": "都",
+    "word": "都是",
+    "pinyin": "dōu"
+   },
+   {
+    "id": "b11_8",
+    "char": "邻",
+    "word": "邻居",
+    "pinyin": "lín"
+   },
+   {
+    "id": "b11_9",
+    "char": "居",
+    "word": "居住",
+    "pinyin": "jū"
+   },
+   {
+    "id": "b11_10",
+    "char": "叫",
+    "word": "叫声",
+    "pinyin": "jiào"
+   },
+   {
+    "id": "b11_11",
+    "char": "招",
+    "word": "招手",
+    "pinyin": "zhāo"
+   },
+   {
+    "id": "b11_12",
+    "char": "呼",
+    "word": "欢呼",
+    "pinyin": "hū"
+   },
+   {
+    "id": "b11_13",
+    "char": "乐",
+    "word": "欢乐",
+    "pinyin": "lè"
+   }
+  ]
+ },
+ {
+  "title": "怎么都快乐",
+  "unit": 11,
+  "cards": [
+   {
+    "id": "b12_1",
+    "char": "怎",
+    "word": "怎么",
+    "pinyin": "zěn"
+   },
+   {
+    "id": "b12_2",
+    "char": "独",
+    "word": "独自",
+    "pinyin": "dú"
+   },
+   {
+    "id": "b12_3",
+    "char": "跳",
+    "word": "跳高",
+    "pinyin": "tiào"
+   },
+   {
+    "id": "b12_4",
+    "char": "绳",
+    "word": "绳子",
+    "pinyin": "shéng"
+   },
+   {
+    "id": "b12_5",
+    "char": "当",
+    "word": "当心",
+    "pinyin": "dāng"
+   },
+   {
+    "id": "b12_6",
+    "char": "还",
+    "word": "还有",
+    "pinyin": "hái"
+   },
+   {
+    "id": "b12_7",
+    "char": "乐",
+    "word": "音乐",
+    "pinyin": "yuè"
+   },
+   {
+    "id": "b12_8",
+    "char": "得",
+    "word": "得去",
+    "pinyin": "děi"
+   },
+   {
+    "id": "b12_9",
+    "char": "羽",
+    "word": "羽毛",
+    "pinyin": "yǔ"
+   },
+   {
+    "id": "b12_10",
+    "char": "球",
+    "word": "足球",
+    "pinyin": "qiú"
+   },
+   {
+    "id": "b12_11",
+    "char": "劲",
+    "word": "使劲",
+    "pinyin": "jìn"
+   },
+   {
+    "id": "b12_12",
+    "char": "轮",
+    "word": "车轮",
+    "pinyin": "lún"
+   },
+   {
+    "id": "b12_13",
+    "char": "排",
+    "word": "排队",
+    "pinyin": "pái"
+   }
+  ]
+ },
+ {
+  "title": "语文园地三",
+  "unit": 11,
+  "cards": [
+   {
+    "id": "b13_1",
+    "char": "母",
+    "word": "母亲",
+    "pinyin": "mǔ"
+   },
+   {
+    "id": "b13_2",
+    "char": "页",
+    "word": "书页",
+    "pinyin": "yè"
+   },
+   {
+    "id": "b13_3",
+    "char": "止",
+    "word": "停止",
+    "pinyin": "zhǐ"
+   },
+   {
+    "id": "b13_4",
+    "char": "斤",
+    "word": "公斤",
+    "pinyin": "jīn"
+   },
+   {
+    "id": "b13_5",
+    "char": "寸",
+    "word": "尺寸",
+    "pinyin": "cùn"
+   },
+   {
+    "id": "b13_6",
+    "char": "丁",
+    "word": "园丁",
+    "pinyin": "dīng"
+   },
+   {
+    "id": "b13_7",
+    "char": "千",
+    "word": "千米",
+    "pinyin": "qiān"
+   },
+   {
+    "id": "b13_8",
+    "char": "全",
+    "word": "全家",
+    "pinyin": "quán"
+   },
+   {
+    "id": "b13_9",
+    "char": "元",
+    "word": "元旦",
+    "pinyin": "yuán"
+   }
+  ]
+ },
+ {
+  "title": "静夜思",
+  "unit": 12,
+  "cards": [
+   {
+    "id": "b14_1",
+    "char": "静",
+    "word": "安静",
+    "pinyin": "jìng"
+   },
+   {
+    "id": "b14_2",
+    "char": "思",
+    "word": "思乡",
+    "pinyin": "sī"
+   },
+   {
+    "id": "b14_3",
+    "char": "床",
+    "word": "木床",
+    "pinyin": "chuáng"
+   },
+   {
+    "id": "b14_4",
+    "char": "疑",
+    "word": "怀疑",
+    "pinyin": "yí"
+   },
+   {
+    "id": "b14_5",
+    "char": "举",
+    "word": "举手",
+    "pinyin": "jǔ"
+   },
+   {
+    "id": "b14_6",
+    "char": "望",
+    "word": "希望",
+    "pinyin": "wàng"
+   },
+   {
+    "id": "b14_7",
+    "char": "低",
+    "word": "低头",
+    "pinyin": "dī"
+   },
+   {
+    "id": "b14_8",
+    "char": "故",
+    "word": "故乡",
+    "pinyin": "gù"
+   }
+  ]
+ },
+ {
+  "title": "夜色",
+  "unit": 12,
+  "cards": [
+   {
+    "id": "b15_1",
+    "char": "胆",
+    "word": "胆子",
+    "pinyin": "dǎn"
+   },
+   {
+    "id": "b15_2",
+    "char": "敢",
+    "word": "勇敢",
+    "pinyin": "gǎn"
+   },
+   {
+    "id": "b15_3",
+    "char": "勇",
+    "word": "勇气",
+    "pinyin": "yǒng"
+   },
+   {
+    "id": "b15_4",
+    "char": "讲",
+    "word": "讲话",
+    "pinyin": "jiǎng"
+   },
+   {
+    "id": "b15_5",
+    "char": "窗",
+    "word": "窗户",
+    "pinyin": "chuāng"
+   },
+   {
+    "id": "b15_6",
+    "char": "乱",
+    "word": "杂乱",
+    "pinyin": "luàn"
+   },
+   {
+    "id": "b15_7",
+    "char": "拉",
+    "word": "拉手",
+    "pinyin": "lā"
+   },
+   {
+    "id": "b15_8",
+    "char": "样",
+    "word": "样子",
+    "pinyin": "yàng"
+   },
+   {
+    "id": "b15_9",
+    "char": "笑",
+    "word": "微笑",
+    "pinyin": "xiào"
+   },
+   {
+    "id": "b15_10",
+    "char": "再",
+    "word": "再见",
+    "pinyin": "zài"
+   },
+   {
+    "id": "b15_11",
+    "char": "睡",
+    "word": "睡眠",
+    "pinyin": "shuì"
+   },
+   {
+    "id": "b15_12",
+    "char": "觉",
+    "word": "睡觉",
+    "pinyin": "jiào"
+   }
+  ]
+ },
+ {
+  "title": "端午粽",
+  "unit": 12,
+  "cards": [
+   {
+    "id": "b16_1",
+    "char": "端",
+    "word": "端午",
+    "pinyin": "duān"
+   },
+   {
+    "id": "b16_2",
+    "char": "粽",
+    "word": "粽子",
+    "pinyin": "zòng"
+   },
+   {
+    "id": "b16_3",
+    "char": "节",
+    "word": "节日",
+    "pinyin": "jié"
+   },
+   {
+    "id": "b16_4",
+    "char": "总",
+    "word": "总是",
+    "pinyin": "zǒng"
+   },
+   {
+    "id": "b16_5",
+    "char": "煮",
+    "word": "煮饭",
+    "pinyin": "zhǔ"
+   },
+   {
+    "id": "b16_6",
+    "char": "盼",
+    "word": "盼望",
+    "pinyin": "pàn"
+   },
+   {
+    "id": "b16_7",
+    "char": "米",
+    "word": "大米",
+    "pinyin": "mǐ"
+   },
+   {
+    "id": "b16_8",
+    "char": "枣",
+    "word": "红枣",
+    "pinyin": "zǎo"
+   },
+   {
+    "id": "b16_9",
+    "char": "甜",
+    "word": "甜瓜",
+    "pinyin": "tián"
+   },
+   {
+    "id": "b16_10",
+    "char": "分",
+    "word": "分开",
+    "pinyin": "fēn"
+   },
+   {
+    "id": "b16_11",
+    "char": "鲜",
+    "word": "新鲜",
+    "pinyin": "xiān"
+   },
+   {
+    "id": "b16_12",
+    "char": "肉",
+    "word": "牛肉",
+    "pinyin": "ròu"
+   },
+   {
+    "id": "b16_13",
+    "char": "了",
+    "word": "了解",
+    "pinyin": "liǎo"
+   }
+  ]
+ },
+ {
+  "title": "语文园地四",
+  "unit": 12,
+  "cards": [
+   {
+    "id": "b17_1",
+    "char": "册",
+    "word": "画册",
+    "pinyin": "cè"
+   },
+   {
+    "id": "b17_2",
+    "char": "支",
+    "word": "一支",
+    "pinyin": "zhī"
+   },
+   {
+    "id": "b17_3",
+    "char": "台",
+    "word": "台灯",
+    "pinyin": "tái"
+   },
+   {
+    "id": "b17_4",
+    "char": "电",
+    "word": "电话",
+    "pinyin": "diàn"
+   },
+   {
+    "id": "b17_5",
+    "char": "视",
+    "word": "电视",
+    "pinyin": "shì"
+   },
+   {
+    "id": "b17_6",
+    "char": "部",
+    "word": "部分",
+    "pinyin": "bù"
+   },
+   {
+    "id": "b17_7",
+    "char": "机",
+    "word": "飞机",
+    "pinyin": "jī"
+   },
+   {
+    "id": "b17_8",
+    "char": "衣",
+    "word": "衣服",
+    "pinyin": "yī"
+   },
+   {
+    "id": "b17_9",
+    "char": "裤",
+    "word": "裤子",
+    "pinyin": "kù"
+   },
+   {
+    "id": "b17_10",
+    "char": "被",
+    "word": "被子",
+    "pinyin": "bèi"
+   }
+  ]
+ },
+ {
+  "title": "动物儿歌",
+  "unit": 13,
+  "cards": [
+   {
+    "id": "b18_1",
+    "char": "物",
+    "word": "动物",
+    "pinyin": "wù"
+   },
+   {
+    "id": "b18_2",
+    "char": "捉",
+    "word": "捉虫",
+    "pinyin": "zhuō"
+   },
+   {
+    "id": "b18_3",
+    "char": "迷",
+    "word": "迷路",
+    "pinyin": "mí"
+   },
+   {
+    "id": "b18_4",
+    "char": "藏",
+    "word": "躲藏",
+    "pinyin": "cáng"
+   },
+   {
+    "id": "b18_5",
+    "char": "造",
+    "word": "建造",
+    "pinyin": "zào"
+   },
+   {
+    "id": "b18_6",
+    "char": "蚂",
+    "word": "蚂蚁",
+    "pinyin": "mǎ"
+   },
+   {
+    "id": "b18_7",
+    "char": "蚁",
+    "word": "蚁群",
+    "pinyin": "yǐ"
+   },
+   {
+    "id": "b18_8",
+    "char": "运",
+    "word": "运动",
+    "pinyin": "yùn"
+   },
+   {
+    "id": "b18_9",
+    "char": "食",
+    "word": "食物",
+    "pinyin": "shí"
+   },
+   {
+    "id": "b18_10",
+    "char": "粮",
+    "word": "粮食",
+    "pinyin": "liáng"
+   },
+   {
+    "id": "b18_11",
+    "char": "房",
+    "word": "房子",
+    "pinyin": "fáng"
+   },
+   {
+    "id": "b18_12",
+    "char": "结",
+    "word": "结网",
+    "pinyin": "jié"
+   },
+   {
+    "id": "b18_13",
+    "char": "网",
+    "word": "渔网",
+    "pinyin": "wǎng"
+   }
+  ]
+ },
+ {
+  "title": "古对今",
+  "unit": 13,
+  "cards": [
+   {
+    "id": "b19_1",
+    "char": "圆",
+    "word": "圆形",
+    "pinyin": "yuán"
+   },
+   {
+    "id": "b19_2",
+    "char": "严",
+    "word": "严格",
+    "pinyin": "yán"
+   },
+   {
+    "id": "b19_3",
+    "char": "寒",
+    "word": "寒冷",
+    "pinyin": "hán"
+   },
+   {
+    "id": "b19_4",
+    "char": "酷",
+    "word": "酷热",
+    "pinyin": "kù"
+   },
+   {
+    "id": "b19_5",
+    "char": "暑",
+    "word": "暑假",
+    "pinyin": "shǔ"
+   },
+   {
+    "id": "b19_6",
+    "char": "暖",
+    "word": "温暖",
+    "pinyin": "nuǎn"
+   },
+   {
+    "id": "b19_7",
+    "char": "晨",
+    "word": "早晨",
+    "pinyin": "chén"
+   },
+   {
+    "id": "b19_8",
+    "char": "细",
+    "word": "仔细",
+    "pinyin": "xì"
+   },
+   {
+    "id": "b19_9",
+    "char": "朝",
+    "word": "朝阳",
+    "pinyin": "zhāo"
+   },
+   {
+    "id": "b19_10",
+    "char": "霞",
+    "word": "晚霞",
+    "pinyin": "xiá"
+   },
+   {
+    "id": "b19_11",
+    "char": "夕",
+    "word": "夕阳",
+    "pinyin": "xī"
+   },
+   {
+    "id": "b19_12",
+    "char": "杨",
+    "word": "杨树",
+    "pinyin": "yáng"
+   },
+   {
+    "id": "b19_13",
+    "char": "香",
+    "word": "香气",
+    "pinyin": "xiāng"
+   }
+  ]
+ },
+ {
+  "title": "操场上",
+  "unit": 13,
+  "cards": [
+   {
+    "id": "b20_1",
+    "char": "操",
+    "word": "早操",
+    "pinyin": "cāo"
+   },
+   {
+    "id": "b20_2",
+    "char": "拔",
+    "word": "拔草",
+    "pinyin": "bá"
+   },
+   {
+    "id": "b20_3",
+    "char": "拍",
+    "word": "拍手",
+    "pinyin": "pāi"
+   },
+   {
+    "id": "b20_4",
+    "char": "跑",
+    "word": "跑步",
+    "pinyin": "pǎo"
+   },
+   {
+    "id": "b20_5",
+    "char": "踢",
+    "word": "踢球",
+    "pinyin": "tī"
+   },
+   {
+    "id": "b20_6",
+    "char": "铃",
+    "word": "铃声",
+    "pinyin": "líng"
+   },
+   {
+    "id": "b20_7",
+    "char": "真",
+    "word": "真心",
+    "pinyin": "zhēn"
+   },
+   {
+    "id": "b20_8",
+    "char": "闹",
+    "word": "热闹",
+    "pinyin": "nào"
+   },
+   {
+    "id": "b20_9",
+    "char": "丢",
+    "word": "丢失",
+    "pinyin": "diū"
+   },
+   {
+    "id": "b20_10",
+    "char": "沙",
+    "word": "沙子",
+    "pinyin": "shā"
+   },
+   {
+    "id": "b20_11",
+    "char": "身",
+    "word": "身边",
+    "pinyin": "shēn"
+   },
+   {
+    "id": "b20_12",
+    "char": "体",
+    "word": "体育",
+    "pinyin": "tǐ"
+   }
+  ]
+ },
+ {
+  "title": "人之初",
+  "unit": 13,
+  "cards": [
+   {
+    "id": "b21_1",
+    "char": "之",
+    "word": "之前",
+    "pinyin": "zhī"
+   },
+   {
+    "id": "b21_2",
+    "char": "初",
+    "word": "起初",
+    "pinyin": "chū"
+   },
+   {
+    "id": "b21_3",
+    "char": "相",
+    "word": "相同",
+    "pinyin": "xiāng"
+   },
+   {
+    "id": "b21_4",
+    "char": "近",
+    "word": "附近",
+    "pinyin": "jìn"
+   },
+   {
+    "id": "b21_5",
+    "char": "习",
+    "word": "习惯",
+    "pinyin": "xí"
+   },
+   {
+    "id": "b21_6",
+    "char": "远",
+    "word": "远方",
+    "pinyin": "yuǎn"
+   },
+   {
+    "id": "b21_7",
+    "char": "教",
+    "word": "教育",
+    "pinyin": "jiào"
+   },
+   {
+    "id": "b21_8",
+    "char": "道",
+    "word": "道路",
+    "pinyin": "dào"
+   },
+   {
+    "id": "b21_9",
+    "char": "专",
+    "word": "专心",
+    "pinyin": "zhuān"
+   },
+   {
+    "id": "b21_10",
+    "char": "幼",
+    "word": "幼儿",
+    "pinyin": "yòu"
+   },
+   {
+    "id": "b21_11",
+    "char": "玉",
+    "word": "玉米",
+    "pinyin": "yù"
+   },
+   {
+    "id": "b21_12",
+    "char": "知",
+    "word": "知识",
+    "pinyin": "zhī"
+   },
+   {
+    "id": "b21_13",
+    "char": "义",
+    "word": "正义",
+    "pinyin": "yì"
+   }
+  ]
+ },
+ {
+  "title": "语文园地五",
+  "unit": 13,
+  "cards": [
+   {
+    "id": "b22_1",
+    "char": "饭",
+    "word": "米饭",
+    "pinyin": "fàn"
+   },
+   {
+    "id": "b22_2",
+    "char": "饱",
+    "word": "吃饱",
+    "pinyin": "bǎo"
+   },
+   {
+    "id": "b22_3",
+    "char": "茶",
+    "word": "茶叶",
+    "pinyin": "chá"
+   },
+   {
+    "id": "b22_4",
+    "char": "泡",
+    "word": "泡泡",
+    "pinyin": "pào"
+   },
+   {
+    "id": "b22_5",
+    "char": "轻",
+    "word": "轻重",
+    "pinyin": "qīng"
+   },
+   {
+    "id": "b22_6",
+    "char": "穿",
+    "word": "穿衣",
+    "pinyin": "chuān"
+   },
+   {
+    "id": "b22_7",
+    "char": "袍",
+    "word": "长袍",
+    "pinyin": "páo"
+   },
+   {
+    "id": "b22_8",
+    "char": "鞭",
+    "word": "鞭子",
+    "pinyin": "biān"
+   },
+   {
+    "id": "b22_9",
+    "char": "炮",
+    "word": "炮声",
+    "pinyin": "pào"
+   }
+  ]
+ },
+ {
+  "title": "古诗二首",
+  "unit": 14,
+  "cards": [
+   {
+    "id": "b23_1",
+    "char": "诗",
+    "word": "古诗",
+    "pinyin": "shī"
+   },
+   {
+    "id": "b23_2",
+    "char": "首",
+    "word": "首先",
+    "pinyin": "shǒu"
+   },
+   {
+    "id": "b23_3",
+    "char": "偷",
+    "word": "偷看",
+    "pinyin": "tōu"
+   },
+   {
+    "id": "b23_4",
+    "char": "浮",
+    "word": "漂浮",
+    "pinyin": "fú"
+   },
+   {
+    "id": "b23_5",
+    "char": "萍",
+    "word": "浮萍",
+    "pinyin": "píng"
+   },
+   {
+    "id": "b23_6",
+    "char": "泉",
+    "word": "泉水",
+    "pinyin": "quán"
+   },
+   {
+    "id": "b23_7",
+    "char": "惜",
+    "word": "爱惜",
+    "pinyin": "xī"
+   },
+   {
+    "id": "b23_8",
+    "char": "照",
+    "word": "照片",
+    "pinyin": "zhào"
+   },
+   {
+    "id": "b23_9",
+    "char": "柔",
+    "word": "温柔",
+    "pinyin": "róu"
+   },
+   {
+    "id": "b23_10",
+    "char": "荷",
+    "word": "荷花",
+    "pinyin": "hé"
+   },
+   {
+    "id": "b23_11",
+    "char": "露",
+    "word": "露水",
+    "pinyin": "lù"
+   },
+   {
+    "id": "b23_12",
+    "char": "角",
+    "word": "角落",
+    "pinyin": "jiǎo"
+   }
+  ]
+ },
+ {
+  "title": "浪花",
+  "unit": 14,
+  "cards": [
+   {
+    "id": "b24_1",
+    "char": "浪",
+    "word": "海浪",
+    "pinyin": "làng"
+   },
+   {
+    "id": "b24_2",
+    "char": "迈",
+    "word": "迈步",
+    "pinyin": "mài"
+   },
+   {
+    "id": "b24_3",
+    "char": "悄",
+    "word": "悄悄",
+    "pinyin": "qiāo"
+   },
+   {
+    "id": "b24_4",
+    "char": "泪",
+    "word": "泪水",
+    "pinyin": "lèi"
+   },
+   {
+    "id": "b24_5",
+    "char": "次",
+    "word": "次数",
+    "pinyin": "cì"
+   },
+   {
+    "id": "b24_6",
+    "char": "给",
+    "word": "送给",
+    "pinyin": "gěi"
+   },
+   {
+    "id": "b24_7",
+    "char": "壳",
+    "word": "贝壳",
+    "pinyin": "ké"
+   },
+   {
+    "id": "b24_8",
+    "char": "虾",
+    "word": "小虾",
+    "pinyin": "xiā"
+   },
+   {
+    "id": "b24_9",
+    "char": "装",
+    "word": "装满",
+    "pinyin": "zhuāng"
+   },
+   {
+    "id": "b24_10",
+    "char": "像",
+    "word": "好像",
+    "pinyin": "xiàng"
+   },
+   {
+    "id": "b24_11",
+    "char": "淘",
+    "word": "淘气",
+    "pinyin": "táo"
+   },
+   {
+    "id": "b24_12",
+    "char": "娃",
+    "word": "娃娃",
+    "pinyin": "wá"
+   }
+  ]
+ },
+ {
+  "title": "荷叶圆圆",
+  "unit": 14,
+  "cards": [
+   {
+    "id": "b25_1",
+    "char": "珠",
+    "word": "水珠",
+    "pinyin": "zhū"
+   },
+   {
+    "id": "b25_2",
+    "char": "摇",
+    "word": "摇头",
+    "pinyin": "yáo"
+   },
+   {
+    "id": "b25_3",
+    "char": "篮",
+    "word": "篮子",
+    "pinyin": "lán"
+   },
+   {
+    "id": "b25_4",
+    "char": "亮",
+    "word": "明亮",
+    "pinyin": "liàng"
+   },
+   {
+    "id": "b25_5",
+    "char": "晶",
+    "word": "水晶",
+    "pinyin": "jīng"
+   },
+   {
+    "id": "b25_6",
+    "char": "停",
+    "word": "停车",
+    "pinyin": "tíng"
+   },
+   {
+    "id": "b25_7",
+    "char": "坪",
+    "word": "草坪",
+    "pinyin": "píng"
+   },
+   {
+    "id": "b25_8",
+    "char": "展",
+    "word": "展开",
+    "pinyin": "zhǎn"
+   },
+   {
+    "id": "b25_9",
+    "char": "透",
+    "word": "透明",
+    "pinyin": "tòu"
+   },
+   {
+    "id": "b25_10",
+    "char": "翅",
+    "word": "翅膀",
+    "pinyin": "chì"
+   },
+   {
+    "id": "b25_11",
+    "char": "膀",
+    "word": "肩膀",
+    "pinyin": "bǎng"
+   },
+   {
+    "id": "b25_12",
+    "char": "朵",
+    "word": "花朵",
+    "pinyin": "duǒ"
+   }
+  ]
+ },
+ {
+  "title": "要下雨了",
+  "unit": 14,
+  "cards": [
+   {
+    "id": "b26_1",
+    "char": "要",
+    "word": "需要",
+    "pinyin": "yào"
+   },
+   {
+    "id": "b26_2",
+    "char": "腰",
+    "word": "弯腰",
+    "pinyin": "yāo"
+   },
+   {
+    "id": "b26_3",
+    "char": "阴",
+    "word": "阴天",
+    "pinyin": "yīn"
+   },
+   {
+    "id": "b26_4",
+    "char": "沉",
+    "word": "沉重",
+    "pinyin": "chén"
+   },
+   {
+    "id": "b26_5",
+    "char": "呀",
+    "word": "好呀",
+    "pinyin": "ya"
+   },
+   {
+    "id": "b26_6",
+    "char": "忙",
+    "word": "连忙",
+    "pinyin": "máng"
+   },
+   {
+    "id": "b26_7",
+    "char": "呢",
+    "word": "人呢",
+    "pinyin": "ne"
+   },
+   {
+    "id": "b26_8",
+    "char": "吗",
+    "word": "好吗",
+    "pinyin": "ma"
+   },
+   {
+    "id": "b26_9",
+    "char": "面",
+    "word": "水面",
+    "pinyin": "miàn"
+   },
+   {
+    "id": "b26_10",
+    "char": "空",
+    "word": "空地",
+    "pinyin": "kòng"
+   },
+   {
+    "id": "b26_11",
+    "char": "闷",
+    "word": "闷热",
+    "pinyin": "mēn"
+   },
+   {
+    "id": "b26_12",
+    "char": "吧",
+    "word": "走吧",
+    "pinyin": "ba"
+   },
+   {
+    "id": "b26_13",
+    "char": "消",
+    "word": "消失",
+    "pinyin": "xiāo"
+   },
+   {
+    "id": "b26_14",
+    "char": "息",
+    "word": "休息",
+    "pinyin": "xī"
+   }
+  ]
+ },
+ {
+  "title": "语文园地六",
+  "unit": 14,
+  "cards": [
+   {
+    "id": "b27_1",
+    "char": "棍",
+    "word": "木棍",
+    "pinyin": "gùn"
+   },
+   {
+    "id": "b27_2",
+    "char": "豆",
+    "word": "红豆",
+    "pinyin": "dòu"
+   },
+   {
+    "id": "b27_3",
+    "char": "汤",
+    "word": "热汤",
+    "pinyin": "tāng"
+   },
+   {
+    "id": "b27_4",
+    "char": "蚊",
+    "word": "蚊子",
+    "pinyin": "wén"
+   },
+   {
+    "id": "b27_5",
+    "char": "扇",
+    "word": "扇子",
+    "pinyin": "shàn"
+   },
+   {
+    "id": "b27_6",
+    "char": "椅",
+    "word": "椅子",
+    "pinyin": "yǐ"
+   },
+   {
+    "id": "b27_7",
+    "char": "牵",
+    "word": "牵手",
+    "pinyin": "qiān"
+   },
+   {
+    "id": "b27_8",
+    "char": "织",
+    "word": "织布",
+    "pinyin": "zhī"
+   },
+   {
+    "id": "b27_9",
+    "char": "斗",
+    "word": "北斗",
+    "pinyin": "dǒu"
+   }
+  ]
+ },
+ {
+  "title": "文具的家",
+  "unit": 15,
+  "cards": [
+   {
+    "id": "b28_1",
+    "char": "具",
+    "word": "文具",
+    "pinyin": "jù"
+   },
+   {
+    "id": "b28_2",
+    "char": "铅",
+    "word": "铅笔",
+    "pinyin": "qiān"
+   },
+   {
+    "id": "b28_3",
+    "char": "新",
+    "word": "新书",
+    "pinyin": "xīn"
+   },
+   {
+    "id": "b28_4",
+    "char": "平",
+    "word": "平地",
+    "pinyin": "píng"
+   },
+   {
+    "id": "b28_5",
+    "char": "盒",
+    "word": "盒子",
+    "pinyin": "hé"
+   },
+   {
+    "id": "b28_6",
+    "char": "些",
+    "word": "这些",
+    "pinyin": "xiē"
+   },
+   {
+    "id": "b28_7",
+    "char": "此",
+    "word": "此时",
+    "pinyin": "cǐ"
+   },
+   {
+    "id": "b28_8",
+    "char": "仔",
+    "word": "仔细",
+    "pinyin": "zǐ"
+   },
+   {
+    "id": "b28_9",
+    "char": "检",
+    "word": "检查",
+    "pinyin": "jiǎn"
+   },
+   {
+    "id": "b28_10",
+    "char": "查",
+    "word": "查找",
+    "pinyin": "chá"
+   },
+   {
+    "id": "b28_11",
+    "char": "所",
+    "word": "所有",
+    "pinyin": "suǒ"
+   },
+   {
+    "id": "b28_12",
+    "char": "伙",
+    "word": "伙伴",
+    "pinyin": "huǒ"
+   },
+   {
+    "id": "b28_13",
+    "char": "伴",
+    "word": "同伴",
+    "pinyin": "bàn"
+   }
+  ]
+ },
+ {
+  "title": "一分钟",
+  "unit": 15,
+  "cards": [
+   {
+    "id": "b29_1",
+    "char": "钟",
+    "word": "时钟",
+    "pinyin": "zhōng"
+   },
+   {
+    "id": "b29_2",
+    "char": "迟",
+    "word": "迟到",
+    "pinyin": "chí"
+   },
+   {
+    "id": "b29_3",
+    "char": "背",
+    "word": "背包",
+    "pinyin": "bēi"
+   },
+   {
+    "id": "b29_4",
+    "char": "灯",
+    "word": "电灯",
+    "pinyin": "dēng"
+   },
+   {
+    "id": "b29_5",
+    "char": "等",
+    "word": "等待",
+    "pinyin": "děng"
+   },
+   {
+    "id": "b29_6",
+    "char": "啊",
+    "word": "好啊",
+    "pinyin": "a"
+   },
+   {
+    "id": "b29_7",
+    "char": "决",
+    "word": "决心",
+    "pinyin": "jué"
+   },
+   {
+    "id": "b29_8",
+    "char": "定",
+    "word": "一定",
+    "pinyin": "dìng"
+   },
+   {
+    "id": "b29_9",
+    "char": "已",
+    "word": "已经",
+    "pinyin": "yǐ"
+   },
+   {
+    "id": "b29_10",
+    "char": "经",
+    "word": "经过",
+    "pinyin": "jīng"
+   },
+   {
+    "id": "b29_11",
+    "char": "位",
+    "word": "座位",
+    "pinyin": "wèi"
+   },
+   {
+    "id": "b29_12",
+    "char": "表",
+    "word": "手表",
+    "pinyin": "biǎo"
+   }
+  ]
+ },
+ {
+  "title": "动物王国开大会",
+  "unit": 15,
+  "cards": [
+   {
+    "id": "b30_1",
+    "char": "虎",
+    "word": "老虎",
+    "pinyin": "hǔ"
+   },
+   {
+    "id": "b30_2",
+    "char": "熊",
+    "word": "小熊",
+    "pinyin": "xióng"
+   },
+   {
+    "id": "b30_3",
+    "char": "通",
+    "word": "通知",
+    "pinyin": "tōng"
+   },
+   {
+    "id": "b30_4",
+    "char": "注",
+    "word": "注意",
+    "pinyin": "zhù"
+   },
+   {
+    "id": "b30_5",
+    "char": "意",
+    "word": "意思",
+    "pinyin": "yì"
+   },
+   {
+    "id": "b30_6",
+    "char": "遍",
+    "word": "一遍",
+    "pinyin": "biàn"
+   },
+   {
+    "id": "b30_7",
+    "char": "百",
+    "word": "百万",
+    "pinyin": "bǎi"
+   },
+   {
+    "id": "b30_8",
+    "char": "为",
+    "word": "因为",
+    "pinyin": "wèi"
+   },
+   {
+    "id": "b30_9",
+    "char": "因",
+    "word": "原因",
+    "pinyin": "yīn"
+   },
+   {
+    "id": "b30_10",
+    "char": "舌",
+    "word": "舌头",
+    "pinyin": "shé"
+   },
+   {
+    "id": "b30_11",
+    "char": "理",
+    "word": "道理",
+    "pinyin": "lǐ"
+   },
+   {
+    "id": "b30_12",
+    "char": "呀",
+    "word": "哎呀",
+    "pinyin": "yā"
+   },
+   {
+    "id": "b30_13",
+    "char": "忘",
+    "word": "忘记",
+    "pinyin": "wàng"
+   },
+   {
+    "id": "b30_14",
+    "char": "第",
+    "word": "第一",
+    "pinyin": "dì"
+   }
+  ]
+ },
+ {
+  "title": "小猴子下山",
+  "unit": 15,
+  "cards": [
+   {
+    "id": "b31_1",
+    "char": "猴",
+    "word": "猴子",
+    "pinyin": "hóu"
+   },
+   {
+    "id": "b31_2",
+    "char": "块",
+    "word": "石块",
+    "pinyin": "kuài"
+   },
+   {
+    "id": "b31_3",
+    "char": "结",
+    "word": "结果子",
+    "pinyin": "jiē"
+   },
+   {
+    "id": "b31_4",
+    "char": "兴",
+    "word": "高兴",
+    "pinyin": "xìng"
+   },
+   {
+    "id": "b31_5",
+    "char": "掰",
+    "word": "掰开",
+    "pinyin": "bāi"
+   },
+   {
+    "id": "b31_6",
+    "char": "扛",
+    "word": "扛起",
+    "pinyin": "káng"
+   },
+   {
+    "id": "b31_7",
+    "char": "往",
+    "word": "来往",
+    "pinyin": "wǎng"
+   },
+   {
+    "id": "b31_8",
+    "char": "棵",
+    "word": "一棵",
+    "pinyin": "kē"
+   },
+   {
+    "id": "b31_9",
+    "char": "满",
+    "word": "满意",
+    "pinyin": "mǎn"
+   },
+   {
+    "id": "b31_10",
+    "char": "扔",
+    "word": "扔掉",
+    "pinyin": "rēng"
+   },
+   {
+    "id": "b31_11",
+    "char": "摘",
+    "word": "采摘",
+    "pinyin": "zhāi"
+   },
+   {
+    "id": "b31_12",
+    "char": "捧",
+    "word": "捧起",
+    "pinyin": "pěng"
+   },
+   {
+    "id": "b31_13",
+    "char": "追",
+    "word": "追赶",
+    "pinyin": "zhuī"
+   }
+  ]
+ },
+ {
+  "title": "语文园地七",
+  "unit": 15,
+  "cards": [
+   {
+    "id": "b32_1",
+    "char": "刷",
+    "word": "刷牙",
+    "pinyin": "shuā"
+   },
+   {
+    "id": "b32_2",
+    "char": "梳",
+    "word": "梳子",
+    "pinyin": "shū"
+   },
+   {
+    "id": "b32_3",
+    "char": "巾",
+    "word": "毛巾",
+    "pinyin": "jīn"
+   },
+   {
+    "id": "b32_4",
+    "char": "皂",
+    "word": "肥皂",
+    "pinyin": "zào"
+   },
+   {
+    "id": "b32_5",
+    "char": "洗",
+    "word": "洗手",
+    "pinyin": "xǐ"
+   },
+   {
+    "id": "b32_6",
+    "char": "澡",
+    "word": "洗澡",
+    "pinyin": "zǎo"
+   },
+   {
+    "id": "b32_7",
+    "char": "脸",
+    "word": "笑脸",
+    "pinyin": "liǎn"
+   },
+   {
+    "id": "b32_8",
+    "char": "盆",
+    "word": "脸盆",
+    "pinyin": "pén"
+   }
+  ]
+ },
+ {
+  "title": "棉花姑娘",
+  "unit": 16,
+  "cards": [
+   {
+    "id": "b33_1",
+    "char": "棉",
+    "word": "棉花",
+    "pinyin": "mián"
+   },
+   {
+    "id": "b33_2",
+    "char": "姑",
+    "word": "姑姑",
+    "pinyin": "gū"
+   },
+   {
+    "id": "b33_3",
+    "char": "娘",
+    "word": "新娘",
+    "pinyin": "niáng"
+   },
+   {
+    "id": "b33_4",
+    "char": "病",
+    "word": "生病",
+    "pinyin": "bìng"
+   },
+   {
+    "id": "b33_5",
+    "char": "她",
+    "word": "她们",
+    "pinyin": "tā"
+   },
+   {
+    "id": "b33_6",
+    "char": "治",
+    "word": "治病",
+    "pinyin": "zhì"
+   },
+   {
+    "id": "b33_7",
+    "char": "燕",
+    "word": "燕子",
+    "pinyin": "yàn"
+   },
+   {
+    "id": "b33_8",
+    "char": "帮",
+    "word": "帮忙",
+    "pinyin": "bāng"
+   },
+   {
+    "id": "b33_9",
+    "char": "害",
+    "word": "害虫",
+    "pinyin": "hài"
+   },
+   {
+    "id": "b33_10",
+    "char": "别",
+    "word": "别人",
+    "pinyin": "bié"
+   },
+   {
+    "id": "b33_11",
+    "char": "干",
+    "word": "干净",
+    "pinyin": "gān"
+   },
+   {
+    "id": "b33_12",
+    "char": "惊",
+    "word": "惊喜",
+    "pinyin": "jīng"
+   },
+   {
+    "id": "b33_13",
+    "char": "奇",
+    "word": "奇怪",
+    "pinyin": "qí"
+   }
+  ]
+ },
+ {
+  "title": "咕咚",
+  "unit": 16,
+  "cards": [
+   {
+    "id": "b34_1",
+    "char": "咕",
+    "word": "咕噜",
+    "pinyin": "gū"
+   },
+   {
+    "id": "b34_2",
+    "char": "咚",
+    "word": "咚咚",
+    "pinyin": "dōng"
+   },
+   {
+    "id": "b34_3",
+    "char": "熟",
+    "word": "熟悉",
+    "pinyin": "shú"
+   },
+   {
+    "id": "b34_4",
+    "char": "掉",
+    "word": "掉落",
+    "pinyin": "diào"
+   },
+   {
+    "id": "b34_5",
+    "char": "湖",
+    "word": "湖水",
+    "pinyin": "hú"
+   },
+   {
+    "id": "b34_6",
+    "char": "吓",
+    "word": "吓人",
+    "pinyin": "xià"
+   },
+   {
+    "id": "b34_7",
+    "char": "啦",
+    "word": "好啦",
+    "pinyin": "la"
+   },
+   {
+    "id": "b34_8",
+    "char": "鹿",
+    "word": "小鹿",
+    "pinyin": "lù"
+   },
+   {
+    "id": "b34_9",
+    "char": "象",
+    "word": "大象",
+    "pinyin": "xiàng"
+   },
+   {
+    "id": "b34_10",
+    "char": "野",
+    "word": "野外",
+    "pinyin": "yě"
+   },
+   {
+    "id": "b34_11",
+    "char": "拦",
+    "word": "拦住",
+    "pinyin": "lán"
+   },
+   {
+    "id": "b34_12",
+    "char": "哪",
+    "word": "哪里",
+    "pinyin": "nǎ"
+   },
+   {
+    "id": "b34_13",
+    "char": "那",
+    "word": "那里",
+    "pinyin": "nà"
+   },
+   {
+    "id": "b34_14",
+    "char": "领",
+    "word": "带领",
+    "pinyin": "lǐng"
+   }
+  ]
+ },
+ {
+  "title": "小壁虎借尾巴",
+  "unit": 16,
+  "cards": [
+   {
+    "id": "b35_1",
+    "char": "壁",
+    "word": "墙壁",
+    "pinyin": "bì"
+   },
+   {
+    "id": "b35_2",
+    "char": "借",
+    "word": "借书",
+    "pinyin": "jiè"
+   },
+   {
+    "id": "b35_3",
+    "char": "咬",
+    "word": "咬住",
+    "pinyin": "yǎo"
+   },
+   {
+    "id": "b35_4",
+    "char": "难",
+    "word": "困难",
+    "pinyin": "nán"
+   },
+   {
+    "id": "b35_5",
+    "char": "哪",
+    "word": "天哪",
+    "pinyin": "na"
+   },
+   {
+    "id": "b35_6",
+    "char": "爬",
+    "word": "爬山",
+    "pinyin": "pá"
+   },
+   {
+    "id": "b35_7",
+    "char": "您",
+    "word": "您好",
+    "pinyin": "nín"
+   },
+   {
+    "id": "b35_8",
+    "char": "拨",
+    "word": "拨动",
+    "pinyin": "bō"
+   },
+   {
+    "id": "b35_9",
+    "char": "赶",
+    "word": "赶路",
+    "pinyin": "gǎn"
+   },
+   {
+    "id": "b35_10",
+    "char": "摆",
+    "word": "摆动",
+    "pinyin": "bǎi"
+   },
+   {
+    "id": "b35_11",
+    "char": "过",
+    "word": "过去",
+    "pinyin": "guò"
+   },
+   {
+    "id": "b35_12",
+    "char": "孩",
+    "word": "孩子",
+    "pinyin": "hái"
+   },
+   {
+    "id": "b35_13",
+    "char": "转",
+    "word": "转身",
+    "pinyin": "zhuǎn"
+   }
+  ]
+ },
+ {
+  "title": "语文园地八",
+  "unit": 16,
+  "cards": [
+   {
+    "id": "b36_1",
+    "char": "吵",
+    "word": "吵闹",
+    "pinyin": "chǎo"
+   },
+   {
+    "id": "b36_2",
+    "char": "现",
+    "word": "发现",
+    "pinyin": "xiàn"
+   },
+   {
+    "id": "b36_3",
+    "char": "顶",
+    "word": "山顶",
+    "pinyin": "dǐng"
+   },
+   {
+    "id": "b36_4",
+    "char": "胖",
+    "word": "胖子",
+    "pinyin": "pàng"
+   },
+   {
+    "id": "b36_5",
+    "char": "票",
+    "word": "车票",
+    "pinyin": "piào"
+   },
+   {
+    "id": "b36_6",
+    "char": "户",
+    "word": "户外",
+    "pinyin": "hù"
+   },
+   {
+    "id": "b36_7",
+    "char": "交",
+    "word": "交通",
+    "pinyin": "jiāo"
+   },
+   {
+    "id": "b36_8",
+    "char": "父",
+    "word": "父亲",
+    "pinyin": "fù"
+   }
+  ]
+ }
+]

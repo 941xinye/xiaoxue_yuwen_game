@@ -1,14 +1,16 @@
+import {volume,unitNumber} from './curriculum'
+import {dailyById} from './daily'
 import React,{useState} from 'react'
 import {Check,RotateCcw,Star,Volume2} from 'lucide-react'
 import chars from './characters.json'
-import lessons from './textbook.json'
+import {chapters as lessons} from './curriculum'
 import {image,hasImage} from './extras'
 import './practice.css'
 
 import strokeNames from './strokeNames.json'
 export const strokes:Record<string,string[]>=strokeNames
-export const labels={stroke:'笔画笔顺',garden:'听音识字',picture:'看图识字',pairs:'汉字配对',book:'同步课本',sound:'拼音配对',part:'偏旁合字',clear:'消消乐'}
-export type Mode='pairs'|'sound'|'part'|'clear'
+export const labels={daily:'日积月累',stroke:'笔画笔顺',garden:'听音识字',picture:'看图识字',pairs:'汉字配对',book:'同步课本',sound:'拼音配对',part:'偏旁合字',clear:'消消乐'}
+export type Mode='sound'|'part'|'clear'
 export type Source=keyof typeof labels
 type Mistake={source:Source,id:string,count:number,fixed:boolean,exam?:boolean,step?:number}
 export type Log=Mistake[]
@@ -21,6 +23,14 @@ export const library=[...chars,...lessons.flatMap(l=>l.cards.map(c=>({...c,id:'b
 export const cards=Object.fromEntries(library.map(c=>[c.id,c]))
 const ids=library.map(c=>c.id)
 const sets=[
+ ['氵也池','日青晴','讠青请','扌户护','忄青情','口昌唱','亻十什'],
+ ['木寸村','扌包抱','土成城','广坐座','讠人认','氵吉洁'],
+ ['王元玩','忄夬快','口斤听','足兆跳','车仑轮','扌非排'],
+ ['月旦胆','木羊样','扌立拉','米宗粽','目分盼','广木床'],
+ ['扌足捉','虫马蚂','虫义蚁','日爰暖','扌白拍','氵少沙','氵包泡'],
+ ['氵良浪','氵目泪','虫下虾','女圭娃','王朱珠','木奇椅','虫文蚊'],
+ ['亻半伴','火丁灯','木果棵','扌乃扔','氵先洗','月佥脸','女古姑'],
+ ['女良娘','女也她','氵台治','口下吓','氵胡湖','口少吵','月半胖'],
  ['一大天','土也地','亻尔你','囗一日'],
  ['父巴爸','女马妈','⻊各路','木交校','夕口名','女生姓'],
  ['艹化花','扌丁打','木其棋','禾只积','宀子字','讠司词','讠卖读','甲鸟鸭','牙鸟鸦'],
@@ -50,7 +60,7 @@ function create(mode:Mode,scope:string[]):Board{
  for(const id of mix(scope)){
   const c=cards[id],pair=pieces[c.char]
   if(mode==='part'&&!pair)continue
-  if((mode==='pairs'||mode==='clear')&&!hasImage(c.char))continue
+  if(mode==='clear'&&!hasImage(c.char))continue
   if(group.some(x=>{
    const other=cards[x]
    if(other.char===c.char)return true
@@ -70,7 +80,7 @@ function create(mode:Mode,scope:string[]):Board{
 }
 function clue(mode:Mode,id:string){
  const c=cards[id]
- if(mode==='clear'||mode==='pairs')return img(id)
+ if(mode==='clear')return img(id)
  if(mode==='sound')return <span className="syllable">{c.pinyin}</span>
  const part=parts[c.char]
  return <span className="rad">{part[0]}<small>{part.slice(1)}</small></span>
@@ -82,7 +92,7 @@ function Results({gone}:{gone:string[]}){
  return <span key={id}>{pair[0]} + {pair[1]} = <strong>{c.char}</strong></span>
  })}</div>
 }
-export type UnitProps=Props&{scope:string[],boards?:Boards,commitGame:(log:Log,mode:Mode|'picture',id?:string,board?:Board)=>void}
+export type UnitProps=Props&{scope:string[],boards?:Boards,commitGame:(log:Log,mode:Mode,id?:string,board?:Board)=>void}
 export function Match({mode,scope,boards,log,commitGame,play}:UnitProps&{mode:Mode}){
  const [board,setBoard]=useState(()=>{
   const saved=boards?.[mode]
@@ -125,7 +135,7 @@ export function Match({mode,scope,boards,log,commitGame,play}:UnitProps&{mode:Mo
  if(gone.length===ids.length)return <div className="bookFinish"><Star fill="#ffce45" color="#ed9827" size={84}/><h2>{clear?'全部消掉啦！':combine?'全部拼出来啦！':'全部配对成功！'}</h2>{combine&&<Results gone={gone}/>}<p>完成 {ids.length} 对 · {board.errors?'再试了 '+board.errors+' 次':'一次全对！'}</p>
  <button className="start" onClick={again}>再玩一轮</button></div>
  return <div className="match"><div className="row"><b>{labels[mode]}</b><small>{gone.length} / {ids.length} 对</small></div>
- <h3 aria-live="polite">{miss?'再找找，换一张试试':clear||mode==='pairs'?'点图片和对应的字，消掉它们':combine?'上下各选一张，拼出目标字':'把拼音和汉字配成对'}</h3>
+ <h3 aria-live="polite">{miss?'再找找，换一张试试':clear?'点图片和对应的字，消掉它们':combine?'上下各选一张，拼出目标字':'把拼音和汉字配成对'}</h3>
  {combine&&<div className="targets">目标字 {ids.map(id=><b key={id} className={gone.includes(id)?'made':''}>{cards[id].char}</b>)}</div>}
  <div className={'tiles '+mode} style={clear?undefined:{gridTemplateColumns:'repeat('+ids.length+',minmax(0,1fr))'}}>{tiles.map(t=>{
  const id=t.slice(1),done=gone.includes(id)
@@ -136,29 +146,8 @@ export function Match({mode,scope,boards,log,commitGame,play}:UnitProps&{mode:Mo
  <div className="tools"><button onClick={()=>hint(!tip)}>{tip?'收起提示':'提示一对'}</button><button onClick={again}><RotateCcw size={17}/>换一轮</button></div></div>
 }
 
-export function Picture({scope,log,play,commitGame}:UnitProps){
- const [round,reset]=useState(deal)
- const [pos,next]=useState(0)
- const [wrong,miss]=useState<string[]>([])
- function deal(){
-  const pool=mix(scope.filter(id=>hasImage(cards[id].char)))
-  return pool.slice(0,5).map(id=>({id,choices:mix([id,...mix(pool.filter(x=>cards[x].char!==cards[id].char)).slice(0,2)])}))
- }
- const q=round[pos]
- if(!q)return <div className="bookFinish"><h2>看图识字完成啦！</h2><button onClick={()=>{reset(deal());next(0)}}>再玩一轮</button></div>
- function answer(id:string){
-  if(id!==q.id){
-   miss([...wrong,id]);commitGame(record(log,'picture',q.id),'picture');play('more');return
-  }
-  commitGame(log,'picture',id);play(id);miss([]);next(pos+1)
- }
- return <div className="extraGame"><h2>看图识字 · {pos+1} / {round.length}</h2>
- <div className="bigPic">{img(q.id)}</div>
- <div role="status">{wrong.length?'再试一下！':'看图选出汉字'}</div>
- <div className="choices">{q.choices.map(id=><button key={id} disabled={wrong.includes(id)} onClick={()=>answer(id)}>{cards[id].char}</button>)}</div>
- <button onClick={()=>play(q.id)}><Volume2/>听提示</button></div>
-}
 function choices(m:Mistake){
+ if(m.source==='daily')return mix(dailyById[m.id].options)
  const c=cards[m.id], part=m.source==='part'
  if(part&&pieces[c.char]){
   const row=sets.find(set=>set.some(x=>x[2]===c.char))!
@@ -186,16 +175,21 @@ export function Notebook({log,play,save,silent}:Props&{save:(l:Log,m:Mistake)=>v
  }
  if(task){
   const {m,options,wrong}=task,c=cards[m.id],part=m.source==='part'&&!pieces[c.char]
-  const answer=m.source==='stroke'?strokes[c.char][m.step??0]:part?parts[c.char]:c.char
+  const daily=dailyById[m.id]
+  const answer=daily?daily.answer:m.source==='stroke'?strokes[c.char][m.step??0]:part?parts[c.char]:c.char
   function select(v:string){
    if(v===answer){
     const ok=!wrong.length
     if(ok)save(record(log,m.source,m.id,true),m)
-    say(ok?'已订正 · '+c.char:'再独立试一次吧');start(undefined);play('good')
+    say(ok?'已订正 · '+(daily?.answer??c.char):'再独立试一次吧');start(undefined);play('good')
    }else{
     save(record(log,m.source,m.id),m);start({m,options,wrong:[...wrong,v]});play('more')
    }
   }
+  if(daily)return <div><h2>日积月累 · {daily.format}</h2>
+   <div className="dailyPrompt">{daily.prompt}</div>
+   <div className="dailyOptions">{options.map(v=><button key={v} disabled={wrong.includes(v)} onClick={()=>select(v)}>{v}</button>)}</div>
+   <button onClick={()=>start(undefined)}>返回错题集</button></div>
   return <div><h2>{labels[m.source]} · 订正</h2>
   <div className="testClue">{m.source==='stroke'?<span className="stepLabel">{c.char} 的第 {(m.step??0)+1} 笔</span>:part?c.char:m.source==='part'?<span className="equation">{pieces[c.char].split('').join(' + ')}</span>:m.source==='sound'?<button className="readSound" onClick={()=>play(syllable(c.pinyin))}>{c.pinyin}<Volume2/></button>:['picture','pairs','clear'].includes(m.source)?img(m.id):silent?c.pinyin:<button onClick={()=>play(m.id)}><Volume2/>再听一次</button>}</div>
   <div>{wrong.length===2?'选亮起来的答案':wrong.length?'再想一想':part?'找出这个字的偏旁':m.source==='stroke'?'选出正确的笔画':'选出对应的字'}</div>
@@ -207,7 +201,10 @@ export function Notebook({log,play,save,silent}:Props&{save:(l:Log,m:Mistake)=>v
  <div role="status">{message}</div>
  {!list.length?<p>{fixed?'还没有订正记录':'这里没有待订正的题啦！'}</p>:<>
  <button className="practiceNow" onClick={()=>begin(list[list.length-1])}>{fixed?'再练一次':'开始订正'}</button>
- {list.map(m=>{const c=cards[m.id];return <div className="item" key={m.source+m.id}>
+ {list.map(m=>{
+ const d=dailyById[m.id]
+ if(d)return <div className="item" key={m.id}><span>日积月累 · {d.format}<small>{volume(d.unit)} · 第 {unitNumber(d.unit)} 单元 · {d.prompt} · 错 {m.count} 次</small></span><button onClick={()=>begin(m)}>练习</button></div>
+ const c=cards[m.id];return <div className="item" key={m.source+m.id}>
  <button onClick={()=>play(c.id)}>{c.char}<Volume2 size={16}/></button>
  <span>{c.pinyin} · {m.source==='stroke'?'第 '+((m.step??0)+1)+' 笔':m.source==='part'?(pieces[c.char]?.split('').join(' + ')??parts[c.char].slice(1)):c.word}<small>{m.exam?'考试 · ':''}{labels[m.source]} · 错 {m.count} 次</small></span>
  <button onClick={()=>begin(m)}>练习</button></div>})}</>}

@@ -1,6 +1,8 @@
 package com.bunnygarden.literacy;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.os.Bundle;
 import android.os.Build;
 import android.graphics.Color;
@@ -13,6 +15,21 @@ import java.util.Collections;
 public final class GardenActivity extends Activity {
     private static final String ORIGIN="https://appassets.androidplatform.net/";
     private WebView view;
+    private static final int PICK_WORKBOOK = 1;
+    private ValueCallback<Uri[]> pendingFile;
+
+    private void finishPicker(Uri uri){
+        ValueCallback<Uri[]> callback=pendingFile;
+        pendingFile=null;
+        if(callback!=null)callback.onReceiveValue(uri==null?null:new Uri[]{uri});
+    }
+
+    @Override protected void onActivityResult(int request,int result,Intent data){
+        super.onActivityResult(request,result,data);
+        if(request!=PICK_WORKBOOK)return;
+        Uri uri=result==RESULT_OK && data!=null?data.getData():null;
+        finishPicker(uri!=null && "content".equals(uri.getScheme())?uri:null);
+    }
 
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
@@ -34,7 +51,19 @@ public final class GardenActivity extends Activity {
         prefs.setAllowContentAccess(false);
         prefs.setMediaPlaybackRequiresUserGesture(false);
         prefs.setTextZoom(100);
-        view.setWebChromeClient(new WebChromeClient());
+        view.setWebChromeClient(new WebChromeClient(){
+            @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> callback,FileChooserParams params){
+                if(pendingFile!=null || !ORIGIN.equals(v.getUrl()))return false;
+                pendingFile=callback;
+                Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("*/*")
+                    .putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/json","text/plain","application/octet-stream"});
+                try{startActivityForResult(pick,PICK_WORKBOOK);}
+                catch(ActivityNotFoundException e){finishPicker(null);}
+                return true;
+            }
+        });
         view.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req){
                 return !req.getUrl().toString().startsWith(ORIGIN);
@@ -61,11 +90,11 @@ public final class GardenActivity extends Activity {
     }
     @Override public void onBackPressed(){
         if(view.canGoBack()){view.goBack();return;}
-        view.evaluateJavascript("(function(){var b=document.querySelector('header > button');if(!b)return false;b.click();return true})()",value->{
+        view.evaluateJavascript("(function(){var b=document.querySelector('header > button:not(.who)');if(!b)return false;b.click();return true})()",value->{
             if(!"true".equals(value))moveTaskToBack(true);
         });
     }
     @Override protected void onPause(){view.onPause();view.evaluateJavascript("window.dispatchEvent(new Event('gardenpause'))",null);super.onPause();}
     @Override protected void onResume(){super.onResume();view.onResume();}
-    @Override protected void onDestroy(){view.destroy();super.onDestroy();}
+    @Override protected void onDestroy(){finishPicker(null);view.destroy();super.onDestroy();}
 }
